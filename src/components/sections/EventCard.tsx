@@ -20,7 +20,7 @@ import styles from './EventCard.module.css';
  * obrazkami z zewnątrz, tylko wynikiem tych samych obliczeń, które napędzają mapę.
  */
 
-type Palette = { from: string; to: string; ink: string };
+type Palette = { from: string; to: string; ink: string; dot?: string };
 
 const PALETTES: Record<AstroEvent['kind'], Palette> = {
   'moon-phase': { from: 'oklch(0.30 0.055 250)', to: 'oklch(0.17 0.04 262)', ink: 'oklch(0.93 0.02 250)' },
@@ -57,8 +57,12 @@ function MoonArt({ date, size = 74 }: { date: Date; size?: number }) {
     return { fraction: (1 - Math.cos((phase * Math.PI) / 180)) / 2, waxing: phase < 180 };
   }, [date]);
 
+  /* Obrys tarczy: przy nowiu Księżyc jest prawie cały w cieniu i bez obrysu
+   * karta wyglądała, jakby brakowało w niej obrazka. */
   return (
-    <PlanetGlobe body="moon" size={size} illumination={fraction} waxing={waxing} locked still />
+    <span className={styles.moonOutline} style={{ width: size, height: size }}>
+      <PlanetGlobe body="moon" size={size} illumination={fraction} waxing={waxing} locked still />
+    </span>
   );
 }
 
@@ -243,6 +247,13 @@ function Artwork({ event }: { event: AstroEvent }) {
   }
 }
 
+/* Barwa kropki rodzaju: odcień z dawnego tła karty, rozjaśniony do czytelności. */
+function dotFrom(color: string): string {
+  const m = color.match(/oklch\([\d.]+ ([\d.]+) ([\d.]+)\)/);
+  if (!m) return 'var(--accent)';
+  return `oklch(0.76 ${Math.max(0.08, Number(m[1]) * 1.6).toFixed(3)} ${m[2]})`;
+}
+
 export function EventCard({
   event,
   now,
@@ -252,19 +263,20 @@ export function EventCard({
   now: Date;
   onSelect: (event: AstroEvent) => void;
 }) {
-  const palette = PALETTES[event.kind] ?? PALETTES.apsis;
+  const base = PALETTES[event.kind] ?? PALETTES.apsis;
+  const palette = { ...base, dot: base.dot ?? dotFrom(base.from) };
   return (
     <button
       type="button"
       className={styles.card}
-      style={{
-        background: `linear-gradient(118deg, ${palette.from} 0%, ${palette.to} 100%)`,
-        color: palette.ink,
-      }}
       onClick={() => onSelect(event)}
     >
       <span className={styles.text}>
         <span className={styles.when}>
+          {/* Rodzaj zjawiska rozpoznaje się po kropce w jego barwie. Wcześniej całe tło
+            * karty było gradientem w tej barwie, co na liście dawało pas fioletów
+            * i granatów, a akcentem aplikacji jest bursztyn. */}
+          <span className={styles.kindDot} style={{ background: palette.dot }} aria-hidden="true" />
           {formatWeekday(event.date)}, {formatDate(event.date)}
         </span>
         <span className={styles.title}>{event.title}</span>

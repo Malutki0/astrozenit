@@ -74,7 +74,7 @@ function passTargets(all: SatelliteRecord[]): SatelliteRecord[] {
 
 function magnitudeLabel(mag: number | null): string {
   if (mag === null) return 'jasność nieznana';
-  return `${formatNumber(mag, 1)} mag`;
+  return `${formatNumber(mag, 1)} mag`;
 }
 
 export function SatellitesSection({ onClose }: SectionProps) {

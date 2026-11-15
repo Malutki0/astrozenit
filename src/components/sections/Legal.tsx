@@ -64,7 +64,12 @@ export function TermsSection({ onClose }: { onClose: () => void }) {
     <Panel title="Regulamin" onClose={onClose} wide>
       <div className={styles.stack}>
         <Braki />
-        <Administrator />
+        {legalReady && (
+          <p className={styles.explainBody}>
+            Usługodawcą jest {LEGAL.administrator}, kontakt: {LEGAL.contactEmail}. Regulamin
+            obowiązuje od {LEGAL.effectiveFrom}, wersja {LEGAL.version}.
+          </p>
+        )}
 
         <div>
           <Naglowek tytul="1. Czym jest AstroZenit i kto go prowadzi" />

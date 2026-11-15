@@ -355,22 +355,24 @@
 }
 
 .slider::-webkit-slider-runnable-track {
-  height: 3px;
+  height: 4px;
   border-radius: var(--radius-pill);
-  background: var(--surface-raised);
+  /* Tor musi być widoczny sam, bez gałki: wcześniej przy kontraście 1,07:1 widać było
+   * tylko kropkę po prawej i nie było wiadomo, że to suwak. */
+  background: oklch(1 0 0 / 0.2);
 }
 
 .slider::-moz-range-track {
-  height: 3px;
+  height: 4px;
   border-radius: var(--radius-pill);
-  background: var(--surface-raised);
+  background: oklch(1 0 0 / 0.2);
 }
 
 .slider::-webkit-slider-thumb {
   appearance: none;
   width: 15px;
   height: 15px;
-  margin-top: -6px;
+  margin-top: -5.5px;
   border-radius: 50%;
   background: var(--accent);
   border: none;

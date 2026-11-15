@@ -55,7 +55,7 @@ function buildIndex(catalog: CatalogBundle): Candidate[] {
     out.push({
       ref: { kind: 'star', hip: star.hip ?? 0, index: -1 },
       label: star.name ?? designation,
-      meta: [designation !== star.name ? designation : null, star.conPl, `${formatMagnitude(star.mag)} mag`]
+      meta: [designation !== star.name ? designation : null, star.conPl, `${formatMagnitude(star.mag)} mag`]
         .filter(Boolean)
         .join(', '),
       icon: 'star',
@@ -212,7 +212,7 @@ export function CommandPalette({
             className={styles.input}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Szukaj gwiazdy, planety, mgławicy albo gwiazdozbioru"
+            placeholder="Gwiazda, planeta, mgławica…"
             aria-label="Szukaj obiektu na niebie"
             aria-autocomplete="list"
             aria-controls="wyniki-wyszukiwania"
@@ -220,6 +220,10 @@ export function CommandPalette({
             spellCheck={false}
           />
           <kbd className={styles.esc}>Esc</kbd>
+          {/* Na telefonie nie ma klawisza Esc, więc zamiast skrótu stoi zwykłe wyjście. */}
+          <button type="button" className={styles.cancel} onClick={onClose}>
+            Anuluj
+          </button>
         </div>
 
         <div className={styles.results} id="wyniki-wyszukiwania" role="listbox" ref={listRef}>

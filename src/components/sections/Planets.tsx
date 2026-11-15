@@ -71,7 +71,7 @@ export function PlanetsSection({ onClose, catalog }: SectionProps) {
                  * około trzydziestu znaków, a "w gwiazdozbiorze:" zjadało połowę
                  * z nich, przez co jasność i odległość nie mieściły się już wcale. */
                 detail.constellation,
-                detail.magnitude !== null ? `${formatMagnitude(detail.magnitude)} mag` : null,
+                detail.magnitude !== null ? `${formatMagnitude(detail.magnitude)} mag` : null,
               ]
                 .filter(Boolean)
                 .join(', ')}

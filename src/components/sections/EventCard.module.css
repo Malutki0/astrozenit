@@ -1,9 +1,9 @@
 /*
  * Karta wydarzenia astronomicznego.
  *
- * Pełnej szerokości, z ilustracją po prawej i datą nad tytułem. Tło jest jedynym
- * miejscem w całej aplikacji, gdzie dopuszczamy gradient barwny: niesie tu informację,
- * bo po samym kolorze da się rozpoznać rodzaj zjawiska bez czytania tytułu.
+ * Pełnej szerokości, z ilustracją po prawej i datą nad tytułem. Tło jest neutralne,
+ * a rodzaj zjawiska niesie kropka w jego barwie przy dacie. Wcześniejsze tła
+ * w gradientach fioletu i granatu dawały na liście pas kolorów obcych palecie.
  */
 
 .card {
@@ -15,7 +15,9 @@
   min-height: 112px;
   padding: var(--space-4) var(--space-5);
   border-radius: var(--radius-xl);
-  border: 1px solid oklch(1 0 0 / 0.08);
+  border: 1px solid var(--hairline);
+  background: var(--surface-raised);
+  color: var(--text-primary);
   text-align: left;
   overflow: hidden;
   transition:
@@ -34,9 +36,11 @@
   pointer-events: none;
 }
 
-.card:hover {
-  border-color: oklch(1 0 0 / 0.2);
-  box-shadow: 0 12px 30px -14px oklch(0.05 0.02 265 / 0.9);
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    border-color: var(--hairline-strong);
+    box-shadow: 0 12px 30px -14px oklch(0.05 0.02 265 / 0.9);
+  }
 }
 
 .card:active {
@@ -52,10 +56,27 @@
 }
 
 .when {
-  font-size: var(--text-2xs);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.11em;
-  opacity: 0.62;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+.kindDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.moonOutline {
+  display: block;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.18);
 }
 
 .title {
@@ -74,7 +95,7 @@
   font-variant-numeric: tabular-nums;
   font-size: var(--text-base);
   letter-spacing: var(--tracking-body);
-  opacity: 0.62;
+  color: var(--text-secondary);
   margin-top: 3px;
 }
 

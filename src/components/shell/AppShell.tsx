@@ -120,12 +120,16 @@ function Rail() {
     return () => window.removeEventListener('keydown', naKlawisz, true);
   }, [wiecej, zamknijArkusz]);
 
-  const render = (item: SectionRoute) => (
+  /* Przy otwartym arkuszu podświetlony jest tylko przycisk Więcej. Wcześniej świeciły
+   * dwie zakładki naraz, Mapa i Więcej, i nie było wiadomo, gdzie się jest. */
+  const render = (item: SectionRoute, suppressActive = false) => (
     <NavLink
       key={item.path}
       to={item.path}
       end={item.path === '/'}
-      className={({ isActive }) => `${styles.railItem} ${isActive ? styles.railItemActive : ''}`}
+      className={({ isActive }) =>
+        `${styles.railItem} ${isActive && !suppressActive ? styles.railItemActive : ''}`
+      }
       title={item.label}
     >
       <Icon name={item.icon} size={19} />
@@ -136,9 +140,9 @@ function Rail() {
   if (!waski) {
     return (
       <nav className={styles.rail} aria-label="Sekcje aplikacji">
-        {SECTIONS.map(render)}
+        {SECTIONS.map((item) => render(item))}
         <span className={styles.railDivider} aria-hidden="true" />
-        {TOOLS.map(render)}
+        {TOOLS.map((item) => render(item))}
       </nav>
     );
   }
@@ -146,7 +150,8 @@ function Rail() {
   const glowne = GLOWNE.map((p) => SECTIONS.find((s) => s.path === p)).filter(
     (s): s is SectionRoute => Boolean(s),
   );
-  const reszta = [...SECTIONS.filter((s) => !GLOWNE.includes(s.path)), ...TOOLS];
+  const resztaNieba = SECTIONS.filter((s) => !GLOWNE.includes(s.path));
+  const reszta = [...resztaNieba, ...TOOLS];
   /* Podświetlamy przycisk reszty, gdy otwarta sekcja pochodzi właśnie stamtąd.
    * Bez tego pasek pokazywałby, że nie jesteśmy nigdzie. */
   const wResztcie = reszta.some((s) => routerLocation.pathname === s.path);
@@ -154,7 +159,7 @@ function Rail() {
   return (
     <>
       <nav className={styles.rail} aria-label="Sekcje aplikacji">
-        {glowne.map(render)}
+        {glowne.map((item) => render(item, wiecej))}
         <button
           type="button"
           ref={przyciskWiecej}
@@ -180,8 +185,11 @@ function Rail() {
           />
           <nav className={styles.moreSheet} aria-label="Pozostałe sekcje">
             <span className={styles.moreHandle} aria-hidden="true" />
+            <p className={styles.moreGroup}>Niebo</p>
+            <div className={styles.moreGrid}>{resztaNieba.map((item) => render(item))}</div>
+            <p className={styles.moreGroup}>Ustawienia, konto i dokumenty</p>
             <div className={styles.moreGrid}>
-              {reszta.map(render)}
+              {TOOLS.map((item) => render(item))}
               <a className={styles.railItem} href={bugReportHref()}>
                 <Icon name="mail" size={19} />
                 <span className={styles.railLabel}>Zgłoś błąd</span>
@@ -193,6 +201,12 @@ function Rail() {
     </>
   );
 }
+
+/* Skrót wyszukiwarki tak, jak go zapisuje system: na Macu i iPadzie Command, gdzie indziej Ctrl. */
+const SKROT_SZUKANIA =
+  typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
+    ? '⌘K'
+    : 'Ctrl K';
 
 function TopBar({ onSearch }: { onSearch: () => void }) {
   const location = useSkyStore((s) => s.location);
@@ -271,7 +285,7 @@ function TopBar({ onSearch }: { onSearch: () => void }) {
         <button type="button" className={styles.searchButton} onClick={onSearch}>
           <Icon name="search" size={15} />
           <span className={styles.searchLabel}>Szukaj obiektu</span>
-          <kbd className={styles.kbd}>Ctrl K</kbd>
+          <kbd className={styles.kbd}>{SKROT_SZUKANIA}</kbd>
         </button>
         <IconButton
           icon="search"
@@ -388,7 +402,7 @@ export function AppShell({
         <div
           className={`${styles.dock} ${
             sectionOpen ? (sectionWide ? styles.dockHidden : styles.dockAside) : ''
-          }`}
+          } ${selected ? styles.dockUnderDetail : ''}`}
         >
           <NightTimeline />
         </div>

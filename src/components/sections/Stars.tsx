@@ -121,7 +121,7 @@ export function StarsSection({ onClose, catalog }: SectionProps) {
                 icon="star"
                 subtitle={[
                   detail.constellation,
-                  detail.magnitude !== null ? `${formatMagnitude(detail.magnitude)} mag` : null,
+                  detail.magnitude !== null ? `${formatMagnitude(detail.magnitude)} mag` : null,
                   detail.distanceLy !== null ? formatLightYears(detail.distanceLy) : null,
                 ]
                   .filter(Boolean)

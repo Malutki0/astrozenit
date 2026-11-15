@@ -268,7 +268,7 @@ export function ObjectPanel({
               <Stat label="Wysokość" value={formatDegrees(detail.altitude)} />
               <Stat label="Azymut" value={formatAzimuth(detail.azimuth)} />
               {detail.magnitude !== null && (
-                <Stat label="Jasność" value={`${formatMagnitude(detail.magnitude)} mag`} />
+                <Stat label="Jasność" value={`${formatMagnitude(detail.magnitude)} mag`} />
               )}
               {detail.distanceLy !== null && (
                 <Stat label="Odległość" value={formatLightYears(detail.distanceLy)} />

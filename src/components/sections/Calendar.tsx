@@ -220,10 +220,8 @@ export function CalendarSection({ onClose }: SectionProps) {
     >
       <div className={styles.stack}>
         <p className={styles.lead}>
-          Chronologiczny spis tego, co i kiedy wypada na niebie, od dziś do końca{' '}
-          {endYear} roku. Siatka miesiąca pokazuje to samo dzień po dniu, razem z fazą Księżyca.
-          Wyjaśnienia, czym te zjawiska są i na co przy nich patrzeć, znajdziesz w sekcji
-          Zjawiska astronomiczne.
+          Co i kiedy wypada na niebie, od dziś do końca {endYear} roku. Opisy zjawisk są
+          w sekcji Zjawiska astronomiczne.
         </p>
 
         <div className={styles.filters} style={{ borderBottom: 'none', paddingBottom: 0, marginBottom: 0 }}>
@@ -278,10 +276,8 @@ export function CalendarSection({ onClose }: SectionProps) {
           ) : (
             <div className={styles.stack}>
               <p className={styles.hint} style={{ marginTop: 0 }}>
-                Jedyne, czego na tej liście nie ma, to zbliżenia Księżyca z planetami:
-                wypadają co miesiąc i przez szesnaście miesięcy dałyby około dwustu wierszy,
-                pod którymi zginęłoby wszystko inne. Widać je w siatce miesiąca,
-                po kliknięciu dnia.
+                Zbliżenia Księżyca z planetami wypadają co miesiąc, więc pokazuje je tylko siatka
+                miesiąca, po wybraniu dnia.
               </p>
               {horizonGroups.map((group) => (
                 <div key={group.label}>

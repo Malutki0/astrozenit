@@ -105,9 +105,11 @@
     transform var(--dur-press) var(--ease-out);
 }
 
-.filter:hover {
-  color: var(--text-primary);
-  border-color: var(--hairline-strong);
+@media (hover: hover) and (pointer: fine) {
+  .filter:hover {
+    color: var(--text-primary);
+    border-color: var(--hairline-strong);
+  }
 }
 
 .filter:active {
@@ -163,9 +165,11 @@
     transform var(--dur-press) var(--ease-out);
 }
 
-.item:hover {
-  border-color: var(--hairline-strong);
-  background: var(--glass-fill-hover), var(--surface-raised);
+@media (hover: hover) and (pointer: fine) {
+  .item:hover {
+    border-color: var(--hairline-strong);
+    background: var(--glass-fill-hover), var(--surface-raised);
+  }
 }
 
 .item:active {
@@ -594,8 +598,10 @@
   transition: border-color var(--dur-hint) var(--ease-out);
 }
 
-.galleryItem:hover {
-  border-color: var(--hairline-strong);
+@media (hover: hover) and (pointer: fine) {
+  .galleryItem:hover {
+    border-color: var(--hairline-strong);
+  }
 }
 
 .galleryItemActive {

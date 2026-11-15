@@ -106,20 +106,35 @@
   padding: var(--space-3);
   border-radius: var(--radius-md);
   text-align: left;
-  border-bottom: 1px solid var(--hairline);
+  position: relative;
   transition:
     background-color var(--dur-hint) var(--ease-out),
     transform var(--dur-press) var(--ease-out);
 }
 
-.row:last-child {
-  border-bottom: none;
+/*
+ * Kreska między wierszami stoi w marginesie treści, a nie od krawędzi tła. Zwykłe
+ * obramowanie zaginało się na zaokrąglonych rogach i każdy wiersz wyglądał jak osobna
+ * karta, wystająca poza tekst z obu stron.
+ */
+.row::after {
+  content: '';
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: 0;
+  height: 1px;
+  background: var(--hairline);
+  pointer-events: none;
+}
+
+.row:last-child::after {
+  display: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .row:hover {
-    background: var(--glass-fill-hover);
-    box-shadow: var(--glass-edge-soft);
+    background: oklch(1 0 0 / 0.04);
   }
 }
 
@@ -129,7 +144,6 @@
 
 .rowSelected {
   background: var(--accent-faint);
-  box-shadow: var(--glass-edge-soft);
 }
 
 .rowMain {
@@ -198,14 +212,20 @@
 
 .rowValueMuted {
   color: var(--text-tertiary);
+  /* Słowne stany („pod horyzontem”) mniejszym pismem niż liczby obok, żeby nie zabierały
+   * trzeciej części szerokości i nie spychały jasności do nowej linii. */
+  font-size: var(--text-sm);
+  font-weight: 400;
 }
 
 /* Pasek oceny widoczności. Wąski, żeby nie konkurował z treścią. */
 .scoreBar {
   width: 44px;
-  height: 3px;
+  height: 4px;
   border-radius: var(--radius-pill);
-  background: var(--surface-overlay);
+  /* Tor widoczny także przy ocenie zero, żeby pusty pasek czytał się jako zero,
+   * a nie jako coś, co się jeszcze nie wczytało. */
+  background: oklch(1 0 0 / 0.16);
   overflow: hidden;
   flex: none;
 }
@@ -255,11 +275,12 @@
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-3);
-  font-size: var(--text-2xs);
+  font-size: var(--text-xs);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
   color: var(--text-tertiary);
   margin: var(--space-4) 0 var(--space-2);
+  font-weight: 600;
 }
 
 .cards {

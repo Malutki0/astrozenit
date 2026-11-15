@@ -217,6 +217,13 @@ export function TileMap({
     const firstY = Math.floor(centerY - rows / 2);
 
     ctx.imageSmoothingEnabled = true;
+    /*
+     * Kafelki OpenStreetMap są jasne, a jasna plama w nocnej aplikacji psuje oku adaptację
+     * do ciemności. Filtr płótna odwraca je do ciemnej mapy w granacie aplikacji. Działa przy
+     * rysowaniu, więc nie wymaga odczytu pikseli i nie zderza się z zasadami dostępu do
+     * zasobów z innej domeny. Wartości dobrane porównawczo, zapisane w pamięci projektu.
+     */
+    ctx.filter = 'invert(1) hue-rotate(210deg) brightness(0.95) saturate(0.4)';
     for (let row = 0; row <= rows; row++) {
       for (let col = 0; col <= cols; col++) {
         const tx = firstX + col;
@@ -260,6 +267,7 @@ export function TileMap({
         );
       }
     }
+    ctx.filter = 'none';
     const project = (plat: number, plon: number) => ({
       x: half.x + (lonToTileX(plon, intZoom) - centerX) * drawnTile,
       y: half.y + (latToTileY(plat, intZoom) - centerY) * drawnTile,

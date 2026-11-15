@@ -75,7 +75,7 @@ export const RECIPIENTS = [
   },
   {
     name: 'OpenStreetMap',
-    purpose: 'kafelki mapy w sekcji Chmury',
+    purpose: 'kafelki mapy w sekcjach Chmury i Miejsce obserwacji',
     data: 'adres IP i numer oglądanego kafelka, przekazywane przez samą przeglądarkę',
     url: 'https://wiki.osmfoundation.org/wiki/Privacy_Policy',
   },

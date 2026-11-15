@@ -155,7 +155,7 @@ export function resolveStar(star: NamedStar, ctx: ResolveContext): ObjectDetail 
   const facts: { label: string; value: string }[] = [];
   if (star.spect) facts.push({ label: 'Typ widmowy', value: star.spect });
   if (star.color) facts.push({ label: 'Barwa', value: star.color });
-  if (star.absMag !== null) facts.push({ label: 'Jasność absolutna', value: `${num(star.absMag, 2)} mag` });
+  if (star.absMag !== null) facts.push({ label: 'Jasność absolutna', value: `${num(star.absMag, 2)} mag` });
   if (star.alt?.length) facts.push({ label: 'Inne nazwy', value: star.alt.join(', ') });
 
   return {
@@ -316,7 +316,7 @@ export function resolveConstellation(con: ConstellationRecord, ctx: ResolveConte
   if (con.brightest?.name) {
     facts.push({
       label: 'Najjaśniejsza gwiazda',
-      value: `${con.brightest.name}, ${num(con.brightest.mag, 2)} mag`,
+      value: `${con.brightest.name}, ${num(con.brightest.mag, 2)} mag`,
     });
   }
   if (con.season) facts.push({ label: 'Najlepiej widoczny', value: con.season });

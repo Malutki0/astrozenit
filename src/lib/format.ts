@@ -55,13 +55,13 @@ export const formatNumber = (v: number, digits = 0): string => {
 };
 
 /** Stopnie z symbolem, na przykład 42,3°. */
-export const formatDegrees = (v: number, digits = 1): string => `${formatNumber(v, digits)} °`;
+export const formatDegrees = (v: number, digits = 1): string => `${formatNumber(v, digits)}°`;
 
 /** Azymut z kierunkiem świata, na przykład 137,4° (SE). */
 const COMPASS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
 export const compassPoint = (azimuth: number): string =>
   COMPASS[Math.round((((azimuth % 360) + 360) % 360) / 22.5) % 16];
-export const formatAzimuth = (v: number): string => `${formatNumber(v, 1)} ° ${compassPoint(v)}`;
+export const formatAzimuth = (v: number): string => `${formatNumber(v, 1)}° ${compassPoint(v)}`;
 
 /** Rektascensja w zapisie godzinowym, na przykład 18h 36m 56s. */
 export function formatRa(hours: number): string {
@@ -91,8 +91,8 @@ export const formatMagnitude = (v: number): string => `${Math.round(v * 100) > 0
 export function formatLightYears(ly: number): string {
   if (ly >= 1_000_000) return `${n1.format(ly / 1_000_000)} mln lat świetlnych`;
   if (ly >= 10_000) return `${n0.format(ly / 1000)} tys. lat świetlnych`;
-  if (ly >= 100) return `${n0.format(ly)} lat świetlnych`;
-  return `${n1.format(ly)} lat świetlnych`;
+  if (ly >= 100) return `${n0.format(ly)} lat świetlnych`;
+  return `${n1.format(ly)} lat świetlnych`;
 }
 
 /** Odległość w kilometrach, ze skalowaniem do milionów i miliardów. */

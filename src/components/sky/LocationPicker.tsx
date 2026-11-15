@@ -197,7 +197,7 @@ export function LocationPicker() {
         </div>
         <div className={styles.grid}>
           <Stat label="Wysokość" value={`${formatNumber(location.elevation)} m`} />
-          <Stat label="Zasięg oka" value={`${formatNumber(info.limitMag, 1)} mag`} />
+          <Stat label="Zasięg oka" value={`${formatNumber(info.limitMag, 1)} mag`} />
           {/* Opis nieba to słowa, a nie liczba, więc dostaje cały wiersz. W kolumnie
             * szerokiej na liczbę „podmiejskie” łamało się na telefonie w połowie wyrazu. */}
           <div className={styles.gridWide}>

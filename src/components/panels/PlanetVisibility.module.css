@@ -95,8 +95,10 @@
   transition: background-color var(--dur-hint) var(--ease-out);
 }
 
-.row:hover {
-  background: oklch(1 0 0 / 0.05);
+@media (hover: hover) and (pointer: fine) {
+  .row:hover {
+    background: oklch(1 0 0 / 0.05);
+  }
 }
 
 .row:active {
@@ -127,8 +129,10 @@
   text-overflow: ellipsis;
 }
 
-.row:hover .name {
-  color: var(--text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .row:hover .name {
+    color: var(--text-primary);
+  }
 }
 
 .track {

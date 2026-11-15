@@ -46,8 +46,6 @@ export function LayersSection({ onClose }: { onClose: () => void }) {
           </p>
         </div>
 
-        <div className={styles.divider} />
-
         <div>
           <Slider
             label="Najsłabsze pokazywane gwiazdy"
@@ -56,7 +54,7 @@ export function LayersSection({ onClose }: { onClose: () => void }) {
             max={6.5}
             step={0.1}
             onChange={setMagLimit}
-            format={(v) => `${formatNumber(v, 1)} mag`}
+            format={(v) => `${formatNumber(v, 1)} mag`}
           />
           <p className={styles.hint}>
             Katalog sięga wielkości 6,5, czyli granicy widoczności gołym okiem przy bardzo

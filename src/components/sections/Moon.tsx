@@ -148,7 +148,7 @@ export function MoonSection({ onClose, catalog }: SectionProps) {
           <Stat label="Wiek" value={formatDays(state.ageDays)} />
           <Stat label="Odległość" value={formatKm(state.distanceKm)} />
           <Stat label="Średnica" value={`${formatNumber(state.angularSizeArcsec / 60, 1)}′`} />
-          <Stat label="Jasność" value={`${formatMagnitude(state.magnitude)} mag`} />
+          <Stat label="Jasność" value={`${formatMagnitude(state.magnitude)} mag`} />
           <Stat label="Wysokość" value={formatDegrees(state.position.altitude)} />
           <Stat label="Gwiazdozbiór" value={constellationPl} />
         </div>

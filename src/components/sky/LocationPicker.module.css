@@ -25,9 +25,14 @@
     transform var(--dur-press) var(--ease-out);
 }
 
-.result:hover,
 .resultActive {
   background: var(--surface-raised);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .result:hover {
+    background: var(--surface-raised);
+  }
 }
 
 .result:active {
@@ -105,11 +110,12 @@
 }
 
 .sectionLabel {
-  font-size: var(--text-2xs);
+  font-size: var(--text-xs);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
   color: var(--text-tertiary);
   margin-bottom: var(--space-2);
+  font-weight: 600;
 }
 
 .suggestions {
@@ -136,10 +142,12 @@
     transform var(--dur-press) var(--ease-out);
 }
 
-.suggestion:hover {
-  border-color: var(--hairline-strong);
-  color: var(--text-primary);
-  background: var(--surface-raised);
+@media (hover: hover) and (pointer: fine) {
+  .suggestion:hover {
+    border-color: var(--hairline-strong);
+    color: var(--text-primary);
+    background: var(--surface-raised);
+  }
 }
 
 .suggestion:active {
