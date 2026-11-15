@@ -368,9 +368,16 @@
  */
 .dock {
   transition:
+    left var(--dur-sheet) var(--ease-panel),
     opacity var(--dur-panel) var(--ease-out),
     transform var(--dur-panel) var(--ease-out),
     visibility 0s linear 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock {
+    transition: opacity var(--dur-panel) var(--ease-out);
+  }
 }
 
 .dockHidden {

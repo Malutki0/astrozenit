@@ -517,6 +517,8 @@
   letter-spacing: var(--tracking-title);
   line-height: 1.15;
   overflow-wrap: anywhere;
+  /* Przeniesienie z łącznikiem, zanim dojdzie do cięcia w dowolnym miejscu wyrazu. */
+  hyphens: auto;
 }
 
 .statValueLarge {

@@ -189,7 +189,7 @@ export function LocationPicker() {
           <div style={{ minWidth: 0 }}>
             <p className={styles.currentName}>{location.label}</p>
             <p className={styles.currentCoords}>
-              {formatNumber(Math.abs(location.lat), 4)} {location.lat >= 0 ? 'N' : 'S'} ,{' '}
+              {formatNumber(Math.abs(location.lat), 4)} {location.lat >= 0 ? 'N' : 'S'},{' '}
               {formatNumber(Math.abs(location.lon), 4)} {location.lon >= 0 ? 'E' : 'W'}
             </p>
           </div>
@@ -197,8 +197,12 @@ export function LocationPicker() {
         </div>
         <div className={styles.grid}>
           <Stat label="Wysokość" value={`${formatNumber(location.elevation)} m`} />
-          <Stat label="Niebo" value={info.label} />
           <Stat label="Zasięg oka" value={`${formatNumber(info.limitMag, 1)} mag`} />
+          {/* Opis nieba to słowa, a nie liczba, więc dostaje cały wiersz. W kolumnie
+            * szerokiej na liczbę „podmiejskie” łamało się na telefonie w połowie wyrazu. */}
+          <div className={styles.gridWide}>
+            <Stat label="Niebo" value={info.label} />
+          </div>
         </div>
         <p className={styles.currentNote}>{info.note}</p>
       </div>
