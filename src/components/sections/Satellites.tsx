@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Panel } from '@/components/shell/Panel';
 import { Button, Chip, Icon, Segmented, Skeleton, Stat, Toggle } from '@/components/ui';
 import { toObserver } from '@/lib/astro/ephemeris';
-import { compassPoint, formatDate, formatTime } from '@/lib/format';
+import { compassPoint, formatDate, formatNumber, formatTime } from '@/lib/format';
 import { findPasses, mergePasses } from '@/lib/satellites/passes';
 import type { SatellitePass } from '@/lib/satellites/types';
 import { fixesAbove } from '@/lib/satellites/propagate';
@@ -74,7 +74,7 @@ function passTargets(all: SatelliteRecord[]): SatelliteRecord[] {
 
 function magnitudeLabel(mag: number | null): string {
   if (mag === null) return 'jasność nieznana';
-  return `${mag.toFixed(1)} mag`;
+  return `${formatNumber(mag, 1)} mag`;
 }
 
 export function SatellitesSection({ onClose }: SectionProps) {

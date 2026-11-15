@@ -29,6 +29,21 @@ interface Wpis {
   zrodlo: string;
 }
 
+/*
+ * Podpis zdjęcia po polsku. Wikimedia podaje licencję i autora po angielsku, a w polskim
+ * interfejsie „Public domain” i „photo by” wyglądały jak przeoczenie. Zmieniamy tylko
+ * te stałe zwroty, nazwisk ani nazw instytucji nie ruszamy.
+ */
+function polskaLicencja(licencja: string): string {
+  if (/^public domain$/i.test(licencja.trim())) return 'domena publiczna';
+  return licencja.replace(/ us$/i, ' US');
+}
+
+function polskiAutor(autor: string): string {
+  const m = autor.match(/^(.*?)\s+photo by\s+(.+)$/i);
+  return m ? `${m[2]} (${m[1]})` : autor;
+}
+
 let cache: Promise<Record<string, Photo>> | null = null;
 
 export function loadPhotos(base = '/data'): Promise<Record<string, Photo>> {
@@ -44,8 +59,8 @@ export function loadPhotos(base = '/data'): Promise<Record<string, Photo>> {
       for (const [klucz, wpis] of Object.entries(raw)) {
         out[klucz] = {
           src: `/photos/${wpis.plik}`,
-          licencja: wpis.licencja,
-          autor: wpis.autor,
+          licencja: polskaLicencja(wpis.licencja),
+          autor: polskiAutor(wpis.autor),
           zrodlo: wpis.zrodlo,
         };
       }

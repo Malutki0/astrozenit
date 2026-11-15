@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import { Panel } from '@/components/shell/Panel';
-import { EmptyState, Icon, PhotoThumb } from '@/components/ui';
+import { Button, EmptyState, Icon, PhotoThumb } from '@/components/ui';
 import { PlanetGlobe } from '@/components/panels/PlanetGlobe';
 import type { BodyKey } from '@/lib/astro/types';
 import { formatDate } from '@/lib/format';
@@ -74,6 +75,7 @@ function Miniatura({ item }: { item: Favourite }) {
 }
 
 export function FavouritesSection({ onClose }: SectionProps) {
+  const navigate = useNavigate();
   const session = useAuthStore((s) => s.session);
   const items = useFavouritesStore((s) => s.items);
   const remove = useFavouritesStore((s) => s.remove);
@@ -96,11 +98,19 @@ export function FavouritesSection({ onClose }: SectionProps) {
 
   if (!session) {
     return (
-      <Panel eyebrow="Twoja lista" title="Ulubione" onClose={onClose}>
-        <EmptyState title="Lista obserwacyjna wymaga konta">
-          Zapisane obiekty są przypisane do konta, żeby ta sama lista była dostępna
-          na telefonie i na komputerze. Zaloguj się w sekcji Konto, a lista pojawi się tutaj.
-        </EmptyState>
+      <Panel title="Ulubione" onClose={onClose}>
+        <div className={styles.stack}>
+          <EmptyState title="Ulubione wymagają konta">
+            Konto i lista zapisują się w tej przeglądarce, więc na innym urządzeniu trzeba
+            założyć osobne. Wspólna lista na telefonie i komputerze przyjdzie razem z kontami
+            na serwerze.
+          </EmptyState>
+          <div>
+            <Button variant="primary" onClick={() => navigate('/konto')}>
+              Załóż konto albo zaloguj się
+            </Button>
+          </div>
+        </div>
       </Panel>
     );
   }

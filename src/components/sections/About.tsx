@@ -81,7 +81,7 @@ export function AboutSection({ onClose }: SectionProps) {
   const contact = SITE.contact.filter((c) => c.value.trim().length > 0);
 
   return (
-    <Panel eyebrow="O projekcie" title="AstroZenit" onClose={onClose} wide photoKey="scene:milky-way">
+    <Panel title="O projekcie" onClose={onClose} wide photoKey="scene:milky-way">
       <div className={styles.stack}>
         <p className={styles.lead}>
           AstroZenit pokazuje, co widać na niebie z konkretnego miejsca i o konkretnej porze.

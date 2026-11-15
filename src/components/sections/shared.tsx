@@ -44,7 +44,7 @@ export function ScoreBar({ visibility }: { visibility: Visibility }) {
   return (
     <span
       className={styles.scoreBar}
-      title={`Warunki ${visibility.grade}, ocena ${visibility.score} na 100. ${visibility.reason}`}
+      title={`${visibility.grade === 'niewidoczne' ? 'Teraz nie do zobaczenia' : `Warunki ${visibility.grade}`}, ocena ${visibility.score} na 100. ${visibility.reason}`}
     >
       <span
         className={styles.scoreFill}

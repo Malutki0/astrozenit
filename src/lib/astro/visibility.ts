@@ -246,7 +246,7 @@ export function rateVisibility(input: VisibilityInput): Visibility {
   let reason: string;
   const cloudPercent = cloudCover ?? null;
   if (cloudPercent !== null && cloudPercent >= 85) {
-    reason = `Niebo jest zachmurzone w ${Math.round(cloudPercent)} procentach. Nie ma czego obserwować.`;
+    reason = `Obiekt jest nad horyzontem, ale niebo jest zachmurzone w ${Math.round(cloudPercent)} procentach i chmury go zasłaniają.`;
   } else if (haze < 0.5) {
     reason = 'Mgła albo silne zamglenie. Widzialność jest zbyt mała na obserwacje.';
   } else if (sunAltitude > -0.8 && headroom < 0) {

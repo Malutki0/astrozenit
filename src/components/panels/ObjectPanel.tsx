@@ -194,9 +194,9 @@ export function ObjectPanel({
            */
           session ? (
             <IconButton
-              icon="star"
+              icon="bookmark"
               label={
-                naLiscie ? 'Usuń z listy obserwacyjnej' : 'Dodaj do listy obserwacyjnej'
+                naLiscie ? 'Usuń z ulubionych' : 'Dodaj do ulubionych'
               }
               active={naLiscie}
               onClick={() =>
@@ -255,7 +255,9 @@ export function ObjectPanel({
           <div className={styles.verdict}>
             <Gauge score={visibility.score} tone={tone} />
             <div className={styles.verdictText}>
-              <span className={styles.verdictGrade}>Warunki {visibility.grade}</span>
+              <span className={styles.verdictGrade}>
+                {visibility.grade === 'niewidoczne' ? 'Teraz nie do zobaczenia' : `Warunki ${visibility.grade}`}
+              </span>
               <span className={styles.verdictReason}>{visibility.reason}</span>
             </div>
           </div>

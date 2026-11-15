@@ -61,7 +61,7 @@ function Administrator() {
 export function TermsSection({ onClose }: { onClose: () => void }) {
   const poczta = LEGAL.contactEmail;
   return (
-    <Panel eyebrow="Dokumenty" title="Regulamin" onClose={onClose} wide>
+    <Panel title="Regulamin" onClose={onClose} wide>
       <div className={styles.stack}>
         <Braki />
         <Administrator />
@@ -226,7 +226,7 @@ export function PrivacySection({ onClose }: { onClose: () => void }) {
   const kontakt = SITE.contact.find((c) => c.href?.startsWith('mailto:'));
 
   return (
-    <Panel eyebrow="Dokumenty" title="Prywatność" onClose={onClose} wide>
+    <Panel title="Polityka prywatności" onClose={onClose} wide>
       <div className={styles.stack}>
         <Braki />
         <Administrator />

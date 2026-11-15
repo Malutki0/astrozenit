@@ -16,6 +16,7 @@ import type { BodyKey, GeoLocation, NightWindow, RiseSetTimes, Visibility } from
 import { cloudFactor, hazeFactor, rateVisibility } from './astro/visibility';
 import { propagator } from './satellites/propagator';
 import type { SatelliteRecord } from './satellites/types';
+import { formatNumber } from './format';
 import { bortleInfo } from './catalog/locations';
 import type {
   Asterism,
@@ -52,7 +53,7 @@ export interface ObjectDetail {
   riseSet: RiseSetTimes;
 }
 
-const num = (v: number, digits = 1) => v.toFixed(digits).replace('.', ',');
+const num = (v: number, digits = 1) => formatNumber(v, digits);
 
 /** Buduje podpis gwiazdy z oznaczenia Bayera lub Flamsteeda i nazwy gwiazdozbioru. */
 function starDesignation(star: NamedStar): string | null {
@@ -191,7 +192,7 @@ export function resolveBody(key: BodyKey, ctx: ResolveContext): ObjectDetail {
 
   const facts: { label: string; value: string }[] = [];
   facts.push({ label: 'Średnica kątowa', value: `${num(state.angularSizeArcsec)}"` });
-  if (key !== 'sun') facts.push({ label: 'Elongacja od Słońca', value: `${num(state.elongation)} °` });
+  if (key !== 'sun') facts.push({ label: 'Elongacja od Słońca', value: `${num(state.elongation)}°` });
   if (key !== 'sun' && key !== 'moon') {
     facts.push({ label: 'Faza tarczy', value: `${Math.round(state.phaseFraction * 100)} %` });
   }
@@ -400,7 +401,7 @@ export function resolveSatellite(record: SatelliteRecord, ctx: ResolveContext): 
    * podzielonej przez promień orbity. Dla niskiej orbity daje około 7.7 km/s. */
   const orbitRadiusKm = 6378.14 + fix.height;
   const speed = Math.sqrt(398600.4418 / orbitRadiusKm);
-  facts.push({ label: 'Prędkość', value: `${speed.toFixed(1)} km/s, czyli ${Math.round(speed * 3600)} km/h` });
+  facts.push({ label: 'Prędkość', value: `${num(speed)} km/s, czyli ${formatNumber(Math.round(speed * 3600))} km/h` });
 
   return {
     ref: { kind: 'satellite', id: record.id },

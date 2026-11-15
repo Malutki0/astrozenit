@@ -619,7 +619,7 @@
   background: oklch(0.09 0.018 265 / 0.82);
   color: var(--text-secondary);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .dropzone {
@@ -702,7 +702,7 @@
   padding: 1px 5px;
   border: 1px solid var(--hairline);
   border-radius: 4px;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--text-tertiary);

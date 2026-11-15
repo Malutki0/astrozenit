@@ -363,6 +363,9 @@ function czytajWpis(surowy: unknown): FeedPost | null {
   const source = safeUrl(typeof w.source === 'string' ? w.source : undefined);
   const title = cleanText(w.title, LIMITS.title);
   if (!source || !title) return null;
+  /* Wpis, w którym zamiast tytułu przyszła sama nazwa serwisu, to błąd po stronie źródła.
+   * Pokazany wyglądałby jak zepsuta karta, więc go pomijamy. */
+  if (/^nasa( science)?$/i.test(title)) return null;
   const date = typeof w.date === 'string' ? w.date : '';
   if (Number.isNaN(Date.parse(date))) return null;
   const category = typeof w.category === 'string' && KATEGORIE.has(w.category) ? w.category : 'odkrycie';
@@ -375,7 +378,8 @@ function czytajWpis(surowy: unknown): FeedPost | null {
     source,
     sourceLabel: cleanText(w.sourceLabel, 60) || 'Źródło zewnętrzne',
     language: w.language === 'pl' ? 'pl' : 'en',
-    image: safeUrl(typeof w.image === 'string' ? w.image : undefined),
+    /* Logo serwisu w miejscu zdjęcia odrzucamy: nie jest ilustracją wiadomości. */
+    image: typeof w.image === 'string' && !/logo/i.test(w.image) ? safeUrl(w.image) : undefined,
     credit: cleanText(w.credit, 160) || undefined,
     body: cleanText(w.body, LIMITS.body) || undefined,
     translated: w.translated === true,

@@ -43,7 +43,7 @@ import styles from './News.module.css';
 function LoginForm() {
   const { login, register, busy, error, clearError } = useAuthStore();
   const [tryb, setTryb] = useState<'logowanie' | 'rejestracja'>('logowanie');
-  const [loginName, setLoginName] = useState(ADMIN_LOGIN);
+  const [loginName, setLoginName] = useState('');
   const [password, setPassword] = useState('');
   const [password2, setPassword2] = useState('');
   const [displayName, setDisplayName] = useState('');
@@ -384,7 +384,7 @@ export function AccountPage() {
               */}
             <p className={styles.lede}>
               {!session
-                ? 'Załóż konto, żeby zbierać obiekty w Ulubionych. Czytanie aktualności konta nie wymaga.'
+                ? 'Konto służy do zbierania obiektów w Ulubionych. Zapisuje się tylko w tej przeglądarce, a reszta serwisu działa bez niego.'
                 : session.role === 'admin'
                   ? 'Masz dostęp do panelu redakcyjnego. Sesja kończy się po zamknięciu karty albo po ośmiu godzinach.'
                   : 'Konto czytelnika: zbierasz obiekty w Ulubionych. Sesja kończy się po zamknięciu karty.'}
@@ -427,7 +427,7 @@ export function AccountPage() {
                     Panel redakcyjny
                   </Button>
                 ) : (
-                  <Button variant="primary" icon="star" onClick={() => navigate('/ulubione')}>
+                  <Button variant="primary" icon="bookmark" onClick={() => navigate('/ulubione')}>
                     Moje ulubione
                   </Button>
                 )}

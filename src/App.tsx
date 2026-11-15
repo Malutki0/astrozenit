@@ -395,7 +395,7 @@ function LayersRoute() {
 function LocationRoute() {
   const navigate = useNavigate();
   return (
-    <Panel eyebrow="Skąd patrzysz" title="Miejsce obserwacji" onClose={() => navigate('/')}>
+    <Panel title="Miejsce obserwacji" onClose={() => navigate('/')}>
       <Suspense fallback={<Skeleton height={54} />}>
         <LocationPicker />
       </Suspense>

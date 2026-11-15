@@ -95,14 +95,19 @@ function pole(wpis, nazwa) {
 
 /** Zdejmuje znaczniki i zbija białe znaki, żeby zajawka była jednym akapitem. */
 function naTekst(html) {
-  return odkoduj(
-    html
-      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-      .replace(/<[^>]+>/g, ' '),
-  )
-    .replace(/\s+/g, ' ')
-    .trim();
+  return (
+    odkoduj(
+      html
+        .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+        .replace(/<[^>]+>/g, ' '),
+    )
+      .replace(/\s+/g, ' ')
+      /* Myślnik między słowami z tekstu wydawcy zamieniamy na przecinek. W serwisie
+       * obowiązuje zasada bez myślników, a zajawka i tak jest skrótem, nie cytatem. */
+      .replace(/\s+[\u2012-\u2015-]\s+/g, ', ')
+      .trim()
+  );
 }
 
 function rozbierz(xml) {
@@ -422,6 +427,12 @@ async function zdjecieDnia() {
     if (!odp.ok) throw new Error(`odpowiedź ${odp.status}`);
     const d = await odp.json();
     if (!d?.title || !d?.explanation) throw new Error('niekompletna odpowiedź');
+    /* 15.11.2026 interfejs oddał zamiast zdjęcia dnia nazwę serwisu („NASA Science”)
+     * i logo agencji. Taki wpis wyglądał na karcie jak zepsuty, a logo NASA ma własne
+     * ograniczenia użycia, więc nie wolno go wstawiać jako zdjęcia. */
+    if (/^nasa( science)?$/i.test(String(d.title).trim()) || /logo/i.test(String(d.url ?? ''))) {
+      throw new Error('odpowiedź bez zdjęcia dnia');
+    }
     const opis = String(d.explanation).replace(/\s+/g, ' ').trim();
 
     const dzien = String(d.date).slice(2).replace(/-/g, '');

@@ -5,7 +5,7 @@ import { Button, Chip, Segmented, Skeleton, Stat } from '@/components/ui';
 import { positionOf, toObserver } from '@/lib/astro/ephemeris';
 import { nightWindow } from '@/lib/astro/riseSet';
 import { cloudFactor, hazeFactor } from '@/lib/astro/visibility';
-import { formatDate, formatTime } from '@/lib/format';
+import { formatDate, formatNumber, formatTime } from '@/lib/format';
 import { weatherProvider } from '@/lib/weather/openMeteo';
 import type { WeatherHour } from '@/lib/weather/types';
 import { hourAt, useWeatherStore } from '@/state/useWeather';
@@ -236,8 +236,8 @@ export function CloudsSection({ onClose }: SectionProps) {
             <p className={styles.sectionTitle}>Teraz</p>
             <div className={styles.grid}>
               <Stat label="Zachmurzenie" value={`${Math.round(current.cloudCover)} %`} />
-              <Stat label="Widzialność" value={`${(current.visibility / 1000).toFixed(0)} km`} />
-              <Stat label="Temperatura" value={`${current.temperature.toFixed(1)} °C`} />
+              <Stat label="Widzialność" value={`${formatNumber(current.visibility / 1000)} km`} />
+              <Stat label="Temperatura" value={`${formatNumber(current.temperature, 1)} °C`} />
               <Stat label="Wiatr" value={`${Math.round(current.wind)} km/h`} />
             </div>
             <div className={styles.chipRow}>
@@ -250,8 +250,8 @@ export function CloudsSection({ onClose }: SectionProps) {
             </div>
             <p className={styles.hint}>
               {current.temperature - current.dewPoint < 2.5
-                ? `Temperatura jest o ${(current.temperature - current.dewPoint).toFixed(1)} stopnia wyższa od punktu rosy, więc optyka szybko zajdzie mgłą. Przyda się osłona przeciwrosna albo grzałka.`
-                : `Do punktu rosy brakuje ${(current.temperature - current.dewPoint).toFixed(1)} stopnia, więc wyroszenie optyki raczej nie grozi.`}
+                ? `Temperatura jest o ${formatNumber(current.temperature - current.dewPoint, 1)}°C wyższa od punktu rosy, więc optyka szybko zajdzie mgłą. Przyda się osłona przeciwrosna albo grzałka.`
+                : `Do punktu rosy brakuje ${formatNumber(current.temperature - current.dewPoint, 1)}°C, więc wyroszenie optyki raczej nie grozi.`}
             </p>
           </div>
         )}
@@ -329,7 +329,7 @@ export function CloudsSection({ onClose }: SectionProps) {
 
         <div className={styles.divider} />
         <p className={styles.hint} style={{ marginTop: 0 }}>
-          {weatherProvider.attribution}. Prognoza dla {location.label}, pobrana{' '}
+          {weatherProvider.attribution}. Prognoza dla miejsca {location.label}, pobrana{' '}
           {report ? `${formatTime(new Date(report.fetchedAt))}, ${formatDate(new Date(report.fetchedAt))}` : 'przed chwilą'}.
           Dane odświeżają się co pół godziny.
         </p>

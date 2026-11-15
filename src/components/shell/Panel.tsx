@@ -79,7 +79,7 @@ export function Panel({
           <span className={styles.panelPhoto} aria-hidden="true">
             <img src={photo.src} alt="" loading="lazy" decoding="async" />
             <span className={styles.panelPhotoCredit}>
-              {photo.autor}, {photo.licencja}
+              Fot. {photo.autor}, {photo.licencja}
             </span>
           </span>
         )}
@@ -87,10 +87,12 @@ export function Panel({
           {eyebrow && <span className={styles.panelEyebrow}>{eyebrow}</span>}
           <h1 className={styles.panelTitle}>{title}</h1>
         </div>
-        <div style={{ display: 'flex', gap: 'var(--space-1)', flex: 'none' }}>
-          {actions}
+        <div className={styles.panelClose}>
           <IconButton icon="close" label="Zamknij panel" onClick={onClose} />
         </div>
+        {/* Przełączniki widoku w osobnym wierszu pod tytułem. Obok tytułu zabierały mu
+          * miejsce i na telefonie „Satelity” łamały się na „Satelit” i „y”. */}
+        {actions && <div className={styles.panelActions}>{actions}</div>}
       </header>
       <div className={styles.panelBody}>{children}</div>
     </section>

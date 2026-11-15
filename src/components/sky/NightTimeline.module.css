@@ -146,7 +146,7 @@
   bottom: 3px;
   transform: translateX(-50%);
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 10.5px;
   color: oklch(1 0 0 / 0.5);
   pointer-events: none;
   white-space: nowrap;
@@ -281,7 +281,7 @@
   }
 
   .tickLabel {
-    font-size: 8.5px;
+    font-size: 10px;
   }
 
   .jumps,

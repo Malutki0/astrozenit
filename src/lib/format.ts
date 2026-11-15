@@ -20,16 +20,39 @@ export const toDateInput = (d: Date): string => inputDateFmt.format(d);
 export const toTimeInput = (d: Date): string =>
   `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 
-const numFmt = (min: number, max: number) =>
-  new Intl.NumberFormat('pl-PL', { minimumFractionDigits: min, maximumFractionDigits: max });
+/*
+ * Liczby po polsku: przecinek dziesiętny, prawdziwy znak minus zamiast łącznika i bez
+ * ujemnego zera. Bez signDisplay jasność -0,04 zaokrąglona do jednego miejsca dawała
+ * „-0,0 mag”, czyli zero ze znakiem, którego żaden obserwator nie zapisze. Zero obcinamy
+ * sami, bo opcja signDisplay: 'negative' jest za nowa dla części przeglądarek.
+ */
+const MINUS = '\u2212';
+const numFmt = (min: number, max: number) => {
+  const f = new Intl.NumberFormat('pl-PL', { minimumFractionDigits: min, maximumFractionDigits: max });
+  return {
+    format: (v: number) => {
+      const out = f.format(v);
+      /* Zero po zaokrągleniu nie ma znaku: „-0,0” zostaje „0,0”. */
+      if (/^-0(,0+)?$/.test(out)) return out.slice(1);
+      return out.replace('-', MINUS);
+    },
+  };
+};
 
 const n0 = numFmt(0, 0);
 const n1 = numFmt(1, 1);
 const n2 = numFmt(2, 2);
 const n3 = numFmt(3, 3);
 
-export const formatNumber = (v: number, digits = 0): string =>
-  new Intl.NumberFormat('pl-PL', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v);
+const numFmtCache = new Map<number, { format: (v: number) => string }>();
+export const formatNumber = (v: number, digits = 0): string => {
+  let f = numFmtCache.get(digits);
+  if (!f) {
+    f = numFmt(digits, digits);
+    numFmtCache.set(digits, f);
+  }
+  return f.format(v);
+};
 
 /** Stopnie z symbolem, na przykład 42,3°. */
 export const formatDegrees = (v: number, digits = 1): string => `${formatNumber(v, digits)} °`;
@@ -62,7 +85,7 @@ export function formatDec(deg: number): string {
 }
 
 /** Wielkość gwiazdowa ze znakiem, zawsze z dwoma miejscami. */
-export const formatMagnitude = (v: number): string => `${v > 0 ? '+' : ''}${n2.format(v)}`;
+export const formatMagnitude = (v: number): string => `${Math.round(v * 100) > 0 ? '+' : ''}${n2.format(v)}`;
 
 /** Odległość w latach świetlnych, ze skalowaniem do tysięcy i milionów. */
 export function formatLightYears(ly: number): string {

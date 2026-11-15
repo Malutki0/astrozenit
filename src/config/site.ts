@@ -26,9 +26,8 @@ export interface SiteInfo {
 }
 
 /*
- * Adres poczty w domenie serwisu. Rekordy poczty dla astrozenit.pl są ustawione,
- * ale samą skrzynkę trzeba założyć w panelu hostingu (DirectAdmin, E-mail Accounts).
- * Dopóki jej nie ma, wiadomości na ten adres wracają do nadawcy.
+ * Adres poczty w domenie serwisu. Skrzynka stoi na Hostido (DirectAdmin, E-mail Accounts)
+ * od 15 listopada 2026, rekordy MX, SPF, DKIM i DMARC są ustawione.
  */
 const POCZTA = 'kontakt@astrozenit.pl';
 

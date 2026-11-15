@@ -4,7 +4,7 @@ import { Icon, type IconName } from '@/components/ui';
 import { ALL_BODY_KEYS, BODY_PROFILES } from '@/lib/astro/constants';
 import { fold } from '@/lib/catalog/locations';
 import type { CatalogBundle } from '@/lib/catalog/types';
-import { formatDegrees, formatMagnitude } from '@/lib/format';
+import { formatDegrees, formatMagnitude, plural } from '@/lib/format';
 import type { SkyObjectRef } from '@/lib/render/types';
 import { resolveRef } from '@/lib/objects';
 import { useSkyContext } from '@/state/useSkyContext';
@@ -277,7 +277,9 @@ export function CommandPalette({
             <kbd className={styles.key}>Enter</kbd> pokaż na mapie
           </span>
           <span className={styles.footerCount}>
-            {results.length > 0 ? `${results.length} wyników` : ''}
+            {results.length > 0
+              ? `${results.length} ${plural(results.length, 'wynik', 'wyniki', 'wyników')}`
+              : ''}
           </span>
         </div>
       </div>

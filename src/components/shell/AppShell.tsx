@@ -42,13 +42,13 @@ export const SECTIONS: SectionRoute[] = [
   { path: '/dzis', label: 'Dziś w nocy', short: 'Dziś', icon: 'eye', wide: true },
   { path: '/planety', label: 'Planety', short: 'Planety', icon: 'planet' },
   { path: '/gwiazdy', label: 'Gwiazdy', short: 'Gwiazdy', icon: 'star' },
-  { path: '/konstelacje', label: 'Konstelacje', short: 'Figury', icon: 'constellation', wide: true },
+  { path: '/konstelacje', label: 'Konstelacje', short: 'Konstelacje', icon: 'constellation', wide: true },
   { path: '/ksiezyc', label: 'Księżyc', short: 'Księżyc', icon: 'moon' },
   { path: '/zjawiska', label: 'Zjawiska astronomiczne', short: 'Zjawiska', icon: 'sparkle', wide: true },
   { path: '/satelity', label: 'Satelity', short: 'Satelity', icon: 'satellite', wide: true },
   { path: '/chmury', label: 'Chmury i warunki', short: 'Chmury', icon: 'cloud', wide: true },
   { path: '/kalendarz', label: 'Kalendarz wydarzeń', short: 'Kalendarz', icon: 'calendar', wide: true },
-  { path: '/aktualnosci', label: 'Aktualności', short: 'Newsy', icon: 'news' },
+  { path: '/aktualnosci', label: 'Aktualności', short: 'Aktualności', icon: 'news' },
 ];
 
 export const TOOLS: SectionRoute[] = [
@@ -57,8 +57,8 @@ export const TOOLS: SectionRoute[] = [
   { path: '/konto', label: 'Konto', short: 'Konto', icon: 'user' },
   /* Lista obserwacyjna stoi bezpośrednio pod kontem, bo do niego należy:
    * bez zalogowania sekcja mówi tylko tyle, że wymaga konta. */
-  { path: '/ulubione', label: 'Lista obserwacyjna', short: 'Ulubione', icon: 'star' },
-  { path: '/o-projekcie', label: 'O projekcie', short: 'O nas', icon: 'info', wide: true },
+  { path: '/ulubione', label: 'Ulubione', short: 'Ulubione', icon: 'bookmark' },
+  { path: '/o-projekcie', label: 'O projekcie', short: 'O projekcie', icon: 'info', wide: true },
   /*
    * Dokumenty na końcu szyny, poniżej wszystkiego innego.
    *
@@ -66,7 +66,7 @@ export const TOOLS: SectionRoute[] = [
    * po nie raz, wtedy gdy się o coś pyta, a nie w trakcie obserwacji. Muszą być
    * znalezialne bez szukania w wyszukiwarce i to jest cały wymóg wobec ich miejsca.
    */
-  { path: '/regulamin', label: 'Regulamin', short: 'Regulamin', icon: 'info', wide: true },
+  { path: '/regulamin', label: 'Regulamin', short: 'Regulamin', icon: 'document', wide: true },
   { path: '/prywatnosc', label: 'Prywatność', short: 'Prywatność', icon: 'lock', wide: true },
 ];
 

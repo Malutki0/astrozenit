@@ -71,7 +71,7 @@ export function CookieBanner() {
       <p className={styles.cookieText}>
         AstroZenit zapisuje w Twojej przeglądarce ustawienia widoku, wybrane miejsce
         obserwacji i listę ulubionych. Te dane nie opuszczają Twojego urządzenia. Nie ma tu
-        analityki, reklam ani śledzenia, więc nie mamy o co prosić Cię o zgodę.
+        analityki, reklam ani śledzenia, więc nie potrzebujemy Twojej zgody.
       </p>
       <div className={styles.cookieActions}>
         <button

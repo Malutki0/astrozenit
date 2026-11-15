@@ -33,7 +33,7 @@ export function LayersSection({ onClose }: { onClose: () => void }) {
   const setMagLimit = useSkyStore((s) => s.setMagLimit);
 
   return (
-    <Panel eyebrow="Ustawienia mapy" title="Warstwy" onClose={onClose}>
+    <Panel title="Warstwy mapy" onClose={onClose}>
       <div className={styles.stack}>
         <div className={styles.toggles}>
           <Toggle label="Tryb czerwony" checked={nightMode} onChange={setNightMode} />
