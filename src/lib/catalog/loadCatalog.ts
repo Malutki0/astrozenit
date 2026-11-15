@@ -91,7 +91,13 @@ async function fetchStars(base: string): Promise<ArrayBuffer> {
 async function fetchJson<T>(url: string): Promise<T> {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Nie udało się wczytać ${url}: ${res.status}`);
-  return (await res.json()) as T;
+  try {
+    return (await res.json()) as T;
+  } catch {
+    /* Serwer bez pliku odpowiada stroną aplikacji, a komunikat przeglądarki o błędnym
+     * JSON jest po angielsku i nic nie mówi. Ten mówi, którego pliku brakuje. */
+    throw new Error(`Plik ${url} nie dotarł albo jest uszkodzony.`);
+  }
 }
 
 let cached: Promise<CatalogBundle> | null = null;
