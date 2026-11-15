@@ -27,6 +27,12 @@ export interface LegalInfo {
   version: string;
   /** Dostawca hostingu, jeżeli już wybrany. Podmiot przetwarzający dane na nasze zlecenie. */
   hosting: string;
+  /**
+   * Jak długo serwer trzyma logi z adresami IP. Ustala to dostawca hostingu, więc pole
+   * zostaje puste, dopóki nie sprawdzi się tego w panelu albo u niego. Puste znaczy,
+   * że dokument nie podaje liczby, zamiast podawać zmyśloną.
+   */
+  logRetention: string;
 }
 
 export const LEGAL: LegalInfo = {
@@ -41,9 +47,13 @@ export const LEGAL: LegalInfo = {
    */
   address: '',
   contactEmail: 'kontakt@astrozenit.pl',
-  effectiveFrom: '2 września 2026',
-  version: '1.0',
-  hosting: '',
+  /* Wersja 1.1: wymagania techniczne, umowa o konto, reklamacje, hosting i logi serwera.
+   * Datę trzeba przesunąć, jeżeli wgranie na serwer wypadnie później. */
+  effectiveFrom: '16 listopada 2026',
+  version: '1.1',
+  /* Dane z polityki prywatności Hostido (hostido.pl/regulaminy), stan z 16.11.2026. */
+  hosting: 'Hostido.pl Gałązka Spółka jawna z siedzibą w Gdańsku, ul. Kartuska 5, 80-103 Gdańsk, KRS 0000872620',
+  logRetention: '',
 };
 
 /** Czy dokument da się przedstawić jako obowiązujący, czy jako projekt do uzupełnienia. */

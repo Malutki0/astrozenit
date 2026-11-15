@@ -117,6 +117,20 @@ export class RemoteAuthProvider implements AuthProvider {
     }
   }
 
+  /** Usunięcie konta według server/api.md: DELETE /api/konto z hasłem w treści. */
+  async deleteAccount(password: string): Promise<{ ok: true } | { ok: false; reason: string }> {
+    try {
+      const result = await this.call('/api/konto', {
+        method: 'DELETE',
+        body: JSON.stringify({ password }),
+      });
+      if (result.ok) return { ok: true };
+      return { ok: false, reason: result.body.message ?? 'Nie udało się usunąć konta.' };
+    } catch {
+      return { ok: false, reason: 'Brak połączenia z serwerem.' };
+    }
+  }
+
   /** Rejestracja nowego konta. Nie loguje: konto trzeba najpierw potwierdzić adresem poczty. */
   async register(
     email: string,

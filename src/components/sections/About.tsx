@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Panel } from '@/components/shell/Panel';
 import { Chip, Icon, Stat } from '@/components/ui';
 import { MAP_ATTRIBUTION } from '@/components/map/TileMap';
-import { safeHref, SITE } from '@/config/site';
+import { bugReportHref, safeHref, SITE } from '@/config/site';
 import { weatherProvider } from '@/lib/weather/openMeteo';
 
 import type { SectionProps } from './shared';
@@ -12,10 +12,10 @@ import styles from './sections.module.css';
 /*
  * Sekcja "O projekcie".
  *
- * Odpowiada na pytania, które ktoś realnie zadaje, zanim założy konto: kto to robi,
- * skąd biorą się liczby i co stanie się z moimi danymi. Ostatnie pytanie ma tu wagę
- * większą niż zwykle, bo aplikacja przechodzi właśnie z działania wyłącznie
- * w przeglądarce na wersję z serwerem i kontami, a to zmienia odpowiedź całkowicie.
+ * Odpowiada na pytania, które ktoś realnie zadaje po pierwszym wejściu: kto to robi,
+ * dlaczego strona, a nie aplikacja, gdzie zgłosić błąd, skąd biorą się liczby i co
+ * stanie się z moimi danymi. Ostatnie pytanie ma wagę większą niż zwykle, bo konta
+ * mają kiedyś przejść z przeglądarki na serwer, a to zmienia odpowiedź całkowicie.
  *
  * Ta sekcja nie zastępuje polityki prywatności ani regulaminu. Mówi o tym wprost,
  * zamiast udawać dokument, którym nie jest.
@@ -101,11 +101,10 @@ export function AboutSection({ onClose }: SectionProps) {
         <div>
           <p className={styles.sectionTitle}>Kto to robi</p>
           <p className={styles.explainBody}>
-            AstroZenit powstaje jako projekt dwójki studentów Politechniki Poznańskiej. Nie stoi
-            za nim firma ani redakcja, więc nie ma tu reklam, śledzenia zachowań ani sprzedaży
-            danych. Jest za to zwykła konsekwencja takiego układu: piszemy to po godzinach,
-            poprawki bywają nierówno rozłożone w czasie, a zgłoszony błąd trafia wprost do osób,
-            które go popełniły.
+            AstroZenit to prywatny projekt jednej osoby, pisany po godzinach. Nie stoi za nim
+            firma ani redakcja, więc nie ma tu reklam, śledzenia zachowań ani sprzedaży danych.
+            Ma to też drugą stronę: poprawki przychodzą nierówno, za to każde zgłoszenie czyta
+            osoba, która napisała kod.
           </p>
           <p className={styles.explainBody}>
             Silnik rysujący niebo jest napisany od zera, a nie oparty na gotowym silniku
@@ -118,11 +117,43 @@ export function AboutSection({ onClose }: SectionProps) {
         <div className={styles.divider} />
 
         <div>
+          <p className={styles.sectionTitle}>Wersja beta i zgłaszanie błędów</p>
+          <p className={styles.explainBody}>
+            To wersja beta. Mapa, kalendarz i prognoza działają, ale serwis wciąż się zmienia
+            i na pewno ma błędy, których nikt jeszcze nie zauważył. Jeśli coś liczy się źle,
+            wygląda dziwnie na Twoim telefonie albo brakuje Ci jakiejś funkcji, napisz.
+            Najbardziej pomaga opis tego, co się stało, nazwa telefonu albo komputera
+            i przeglądarki oraz zrzut ekranu.
+          </p>
+          <div className={styles.chipRow}>
+            <a className={styles.link} href={bugReportHref()}>
+              Zgłoś błąd albo pomysł: {SITE.domainEmail}
+            </a>
+          </div>
+        </div>
+
+        <div className={styles.divider} />
+
+        <div>
+          <p className={styles.sectionTitle}>Dlaczego w przeglądarce, a nie w sklepie z aplikacjami</p>
+          <p className={styles.explainBody}>
+            Bo do patrzenia w niebo nie trzeba niczego instalować. Ten sam adres działa na
+            iPhonie, na Androidzie i na komputerze, bez konta w sklepie i bez zgód na dostęp
+            do kontaktów czy zdjęć. Poprawka trafia do wszystkich od razu, a nie po tygodniu
+            czekania na zatwierdzenie w sklepie. Kto chce mieć AstroZenit pod ręką, może dodać
+            go do ekranu początkowego: w Safari przez menu Udostępnij, w Chrome przez menu
+            przeglądarki.
+          </p>
+        </div>
+
+        <div className={styles.divider} />
+
+        <div>
           <p className={styles.sectionTitle}>Zanim założysz konto</p>
           <p className={styles.explainBody}>
-            AstroZenit działa dziś w całości w Twojej przeglądarce i nie ma serwera. Trwają prace
-            nad wersją z kontami, w której będzie można zapisywać listy obserwacyjne
-            i korzystać z tych samych danych na kilku urządzeniach. Poniżej jest opisane,
+            AstroZenit liczy wszystko w Twojej przeglądarce, a serwer tylko podaje pliki strony.
+            Konta też żyją dziś w przeglądarce. Trwają prace nad wersją, w której konto będzie
+            na serwerze i ta sama lista obserwacyjna będzie dostępna na kilku urządzeniach. Poniżej jest opisane,
             co ta zmiana oznacza, żeby nikt nie zakładał konta w fałszywym przekonaniu.
           </p>
 
@@ -207,9 +238,14 @@ export function AboutSection({ onClose }: SectionProps) {
             w aplikację. Po pierwszym wczytaniu mapa nieba działa bez połączenia z internetem.
           </p>
           <p className={styles.explainBody}>
-            Sieci wymagają tylko trzy rzeczy, i każda mówi o tym wprost, gdy jej brakuje:
-            prognoza zachmurzenia, elementy orbitalne satelitów oraz kafelki mapy
-            z nazwami miejscowości.
+            Sieci wymagają tylko cztery rzeczy, i każda mówi o tym wprost, gdy jej brakuje:
+            prognoza zachmurzenia, elementy orbitalne satelitów, kafelki mapy z nazwami
+            miejscowości oraz aktualności.
+          </p>
+          <p className={styles.explainBody}>
+            Teksty NASA w aktualnościach tłumaczy na polski model językowy Claude firmy
+            Anthropic, raz na dobę, w zadaniu uruchamianym poza serwisem. Trafiają do niego
+            wyłącznie teksty NASA, a nie dane osób, które korzystają z AstroZenitu.
           </p>
         </div>
 
@@ -237,31 +273,18 @@ export function AboutSection({ onClose }: SectionProps) {
 
         <div>
           <p className={styles.sectionTitle}>Kontakt</p>
-          {contact.length > 0 ? (
-            <div className={styles.list}>
-              {contact.map((channel) => (
-                <LinkRow key={channel.label} channel={channel} />
-              ))}
-            </div>
-          ) : (
-            <p className={styles.explainBody}>
-              Domena serwisu jest w trakcie zakupu. Razem z nią pojawi się tu adres poczty
-              w tej domenie i będzie to jedyny oficjalny kanał kontaktu z nami. Do tego czasu
-              najpewniejszą drogą jest strona z pozostałymi projektami, podana niżej.
-            </p>
-          )}
-
-          {SITE.links.length > 0 && (
-            <div className={styles.list} style={{ marginTop: 'var(--space-3)' }}>
-              {SITE.links.map((channel) => (
-                <LinkRow key={channel.label} channel={channel} />
-              ))}
-            </div>
-          )}
+          <div className={styles.list}>
+            {contact.map((channel) => (
+              <LinkRow key={channel.label} channel={channel} />
+            ))}
+            {SITE.links.map((channel) => (
+              <LinkRow key={channel.label} channel={channel} />
+            ))}
+          </div>
 
           <div className={styles.chipRow}>
-            <Chip>projekt studencki</Chip>
-            <Chip>Politechnika Poznańska</Chip>
+            <Chip>prywatny projekt</Chip>
+            <Chip>wersja beta</Chip>
           </div>
         </div>
 

@@ -10,6 +10,8 @@ interface AuthState {
   login: (loginName: string, password: string) => Promise<boolean>;
   register: (loginName: string, password: string, displayName: string) => Promise<boolean>;
   logout: () => void;
+  /** Usuwa konto i wylogowuje. Zwraca powód porażki albo null przy powodzeniu. */
+  deleteAccount: (password: string) => Promise<string | null>;
   clearError: () => void;
 }
 
@@ -69,6 +71,19 @@ export const useAuthStore = create<AuthState>((set) => ({
   logout: () => {
     writeSession(null);
     set({ session: null, error: null });
+  },
+
+  deleteAccount: async (password) => {
+    if (!authProvider.deleteAccount) return 'Usuwanie konta nie jest tu dostępne.';
+    set({ busy: true });
+    const result = await authProvider.deleteAccount(password);
+    if (!result.ok) {
+      set({ busy: false });
+      return result.reason;
+    }
+    writeSession(null);
+    set({ session: null, busy: false, error: null });
+    return null;
   },
 
   clearError: () => set({ error: null }),

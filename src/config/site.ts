@@ -21,21 +21,20 @@ export interface SiteInfo {
   contact: ContactChannel[];
   /** Odnośniki do innych rzeczy autorów. */
   links: ContactChannel[];
-  /**
-   * Adres poczty w domenie serwisu. Dopóki jest pusty, sekcja mówi wprost,
-   * że domena jest w trakcie zakupu, zamiast pokazywać adres, który nie działa.
-   */
+  /** Adres poczty w domenie serwisu. */
   domainEmail: string;
 }
 
+/*
+ * Adres poczty w domenie serwisu. Rekordy poczty dla astrozenit.pl są ustawione,
+ * ale samą skrzynkę trzeba założyć w panelu hostingu (DirectAdmin, E-mail Accounts).
+ * Dopóki jej nie ma, wiadomości na ten adres wracają do nadawcy.
+ */
+const POCZTA = 'kontakt@astrozenit.pl';
+
 export const SITE: SiteInfo = {
-  /*
-   * Po kupieniu domeny wpisz tu adres, na przykład kontakt@zenit.pl, a poniżej
-   * dodaj go do listy kanałów kontaktowych:
-   *   { label: 'Poczta', value: SITE.domainEmail, href: `mailto:${SITE.domainEmail}` },
-   */
-  domainEmail: '',
-  contact: [],
+  domainEmail: POCZTA,
+  contact: [{ label: 'Poczta', value: POCZTA, href: `mailto:${POCZTA}` }],
   links: [
     {
       label: 'Inne projekty',
@@ -44,6 +43,29 @@ export const SITE: SiteInfo = {
     },
   ],
 };
+
+/*
+ * Odnośnik do zgłoszenia błędu: wiadomość z gotowym tematem i trzema pytaniami.
+ * Pytania są te same, które i tak padłyby w odpowiedzi na zgłoszenie bez szczegółów,
+ * a adres strony mówi, w której sekcji coś poszło nie tak. Nic więcej się nie dokleja,
+ * więc w treści nie ma żadnych danych, których piszący sam nie zobaczy przed wysłaniem.
+ */
+export function bugReportHref(): string {
+  const temat = 'AstroZenit: zgłoszenie błędu';
+  const tresc = [
+    'Co się stało?',
+    '',
+    '',
+    'Co powinno się stać?',
+    '',
+    '',
+    'Telefon albo komputer i przeglądarka:',
+    '',
+    '',
+    `Strona: ${window.location.href}`,
+  ].join('\n');
+  return `mailto:${POCZTA}?subject=${encodeURIComponent(temat)}&body=${encodeURIComponent(tresc)}`;
+}
 
 /** Odnośnik przepuszczamy tylko wtedy, gdy ma bezpieczny schemat. */
 export function safeHref(href: string | undefined): string | null {

@@ -194,6 +194,14 @@ export interface AuthProvider {
     password: string,
     displayName: string,
   ): Promise<{ ok: true; session?: Session } | { ok: false; reason: string }>;
+  /*
+   * Usunięcie konta, czyli rozwiązanie umowy o konto przez użytkownika.
+   *
+   * Wymaga hasła mimo trwającej sesji, tak jak na serwerze: operacja jest nieodwracalna,
+   * a samo otwarte okno na cudzym komputerze nie może wystarczyć do skasowania danych.
+   * Opcjonalne, bo dostawca, który go nie ma, po prostu nie pokaże przycisku.
+   */
+  deleteAccount?(password: string): Promise<{ ok: true } | { ok: false; reason: string }>;
 }
 
 /** Sprawdzanie hasła na urządzeniu użytkownika. Domyślne, dopóki nie ma serwera. */
@@ -377,6 +385,35 @@ export class LocalAuthProvider implements AuthProvider {
     uzytkownicy[sesja.login] = { ...uzytkownicy[sesja.login], credentials: nowe };
     if (!writeUsers(uzytkownicy)) {
       return { ok: false, reason: 'Nie udało się zapisać nowego hasła w tej przeglądarce.' };
+    }
+    return { ok: true };
+  }
+
+  /*
+   * Usunięcie konta z tej przeglądarki.
+   *
+   * Konto administratora jest wbudowane w aplikację, więc nie ma czego usuwać. Listę
+   * ulubionych kasuje magazyn ulubionych po udanym usunięciu, bo to on zna jej klucz.
+   */
+  async deleteAccount(password: string): Promise<{ ok: true } | { ok: false; reason: string }> {
+    const sesja = readSession();
+    if (!sesja) return { ok: false, reason: 'Nie jesteś zalogowany.' };
+    if (sesja.login === ADMIN_LOGIN) {
+      return { ok: false, reason: 'Konto administratora jest wbudowane w aplikację i nie da się go usunąć.' };
+    }
+
+    const uzytkownicy = readUsers();
+    const konto = uzytkownicy[sesja.login];
+    if (!konto) return { ok: false, reason: 'Nie znaleziono konta w tej przeglądarce.' };
+
+    const candidate = await derive(password, fromHex(konto.credentials.salt), konto.credentials.iterations);
+    if (!equalsConstantTime(candidate, konto.credentials.hash)) {
+      return { ok: false, reason: 'Hasło jest nieprawidłowe.' };
+    }
+
+    delete uzytkownicy[sesja.login];
+    if (!writeUsers(uzytkownicy)) {
+      return { ok: false, reason: 'Nie udało się usunąć konta z tej przeglądarki.' };
     }
     return { ok: true };
   }

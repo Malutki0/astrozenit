@@ -127,5 +127,17 @@ export const useFavouritesStore = create<FavouritesState>((set, get) => ({
   has: (ref) => get().items.some((i) => i.ref === ref),
 }));
 
+/** Kasuje zapisaną listę konta, które właśnie zostało usunięte. */
+export function forgetFavourites(login: string): void {
+  try {
+    window.localStorage.removeItem(kluczPamieci(login));
+  } catch {
+    /* Pamięć niedostępna: nie ma też czego kasować. */
+  }
+  if (useFavouritesStore.getState().login === login) {
+    useFavouritesStore.setState({ login: null, items: [] });
+  }
+}
+
 /** Klucz obiektu w postaci używanej przez listę. */
 export const favouriteKey = (ref: SkyObjectRef): string => refKey(ref);

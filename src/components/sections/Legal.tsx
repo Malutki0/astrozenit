@@ -59,6 +59,7 @@ function Administrator() {
 /* ------------------------------------------------------------------ regulamin */
 
 export function TermsSection({ onClose }: { onClose: () => void }) {
+  const poczta = LEGAL.contactEmail;
   return (
     <Panel eyebrow="Dokumenty" title="Regulamin" onClose={onClose} wide>
       <div className={styles.stack}>
@@ -66,17 +67,39 @@ export function TermsSection({ onClose }: { onClose: () => void }) {
         <Administrator />
 
         <div>
-          <Naglowek tytul="1. Czym jest AstroZenit" />
+          <Naglowek tytul="1. Czym jest AstroZenit i kto go prowadzi" />
           <p className={styles.explainBody}>
-            AstroZenit to bezpłatny serwis do planowania obserwacji nocnego nieba. Pokazuje
-            położenie ciał niebieskich, wschody i zachody, fazy Księżyca, przeloty satelitów,
-            prognozę zachmurzenia oraz wiadomości astronomiczne. Powstaje jako projekt
-            studencki i nie jest usługą świadczoną w celach zarobkowych.
+            AstroZenit to bezpłatny serwis do planowania obserwacji nocnego nieba, dostępny pod
+            adresem astrozenit.pl. Pokazuje położenie ciał niebieskich, wschody i zachody, fazy
+            Księżyca, przeloty satelitów, prognozę zachmurzenia oraz wiadomości astronomiczne.
+          </p>
+          <p className={styles.explainBody}>
+            Serwis prowadzi prywatnie jedna osoba, {LEGAL.administrator}
+            {LEGAL.address ? `, ${LEGAL.address}` : ''}, i nie świadczy go w celach zarobkowych.
+            W każdej sprawie dotyczącej serwisu można pisać na {poczta}. AstroZenit jest
+            w wersji beta, czyli działa, ale nadal się zmienia i może zawierać błędy.
           </p>
         </div>
 
         <div>
-          <Naglowek tytul="2. Korzystanie bez konta" />
+          <Naglowek tytul="2. Wymagania techniczne" />
+          <p className={styles.explainBody}>
+            Wystarczy urządzenie z dostępem do internetu i aktualna przeglądarka: Chrome, Edge,
+            Firefox albo Safari od wersji 16. Przeglądarka musi mieć włączony JavaScript
+            i obsługiwać rysowanie na elemencie canvas, bo na nim powstaje mapa nieba.
+            Ustawienia i konto zapisują się w pamięci przeglądarki, więc nie może ona być
+            zablokowana dla tej strony.
+          </p>
+          <p className={styles.explainBody}>
+            Celowanie telefonem w niebo działa na urządzeniu z czujnikami ruchu i orientacji,
+            po zgodzie na ich odczyt, i tylko przez połączenie szyfrowane. Połączenie
+            z internetem jest potrzebne do wczytania serwisu, a potem do prognozy pogody,
+            danych satelitów, mapy regionu i aktualności.
+          </p>
+        </div>
+
+        <div>
+          <Naglowek tytul="3. Korzystanie bez konta" />
           <p className={styles.explainBody}>
             Wszystkie obliczenia astronomiczne, mapa nieba, kalendarz i prognoza są dostępne
             bez zakładania konta i bez podawania jakichkolwiek danych. Konto służy wyłącznie
@@ -85,22 +108,40 @@ export function TermsSection({ onClose }: { onClose: () => void }) {
         </div>
 
         <div>
-          <Naglowek tytul="3. Konto" />
+          <Naglowek tytul="4. Konto: zawarcie i rozwiązanie umowy" />
           <p className={styles.explainBody}>
-            Zakładając konto, podajesz nazwę użytkownika i hasło. Odpowiadasz za zachowanie
-            hasła w tajemnicy. Jedno konto należy do jednej osoby. Konto możesz usunąć
-            w każdej chwili, bez podawania powodu i bez kontaktu z nami. Usunięcie jest
-            nieodwracalne i obejmuje wszystkie zapisane obiekty oraz notatki.
+            Umowa o prowadzenie konta zawiera się w chwili, gdy zakładasz konto, czyli podajesz
+            nazwę użytkownika i hasło i zatwierdzasz formularz. Umowa jest bezpłatna i zawarta
+            na czas nieokreślony. Jedno konto należy do jednej osoby, a za zachowanie hasła
+            w tajemnicy odpowiadasz sam.
           </p>
           <p className={styles.explainBody}>
-            Możemy usunąć konto, które służy do rozsyłania treści bezprawnych, do prób
-            zakłócenia działania serwisu albo do obchodzenia zabezpieczeń. Zawiadamiamy
-            o tym na adres podany przy rejestracji, o ile został podany.
+            Dziś konto istnieje wyłącznie w przeglądarce, w której je założono. Nie trafia na
+            serwer, więc nie przenosi się na inne urządzenia, a wyczyszczenie danych strony
+            w przeglądarce kasuje je razem z zapisaną listą.
+          </p>
+          <p className={styles.explainBody}>
+            Umowę rozwiązujesz w dowolnej chwili, bez podawania powodu i bez kontaktu z nami,
+            przyciskiem „Usuń konto” w zakładce Konto. Usunięcie jest nieodwracalne i obejmuje
+            wszystkie zapisane obiekty oraz notatki. Możemy rozwiązać umowę i usunąć konto, które
+            narusza punkt 5. Zawiadamiamy o tym z podaniem przyczyny na adres poczty podany przy
+            koncie, o ile został podany.
           </p>
         </div>
 
         <div>
-          <Naglowek tytul="4. Dokładność danych astronomicznych" />
+          <Naglowek tytul="5. Czego nie wolno" />
+          <p className={styles.explainBody}>
+            W serwisie nie wolno dostarczać treści o charakterze bezprawnym: naruszających
+            przepisy, dobra osobiste albo prawa autorskie innych osób, obraźliwych, nawołujących
+            do przemocy ani niezamówionych reklam. Zakaz obejmuje nazwę użytkownika, nazwę
+            wyświetlaną, notatki i wszystko inne, co da się wpisać w formularze serwisu.
+            Nie wolno też zakłócać działania serwisu ani obchodzić jego zabezpieczeń.
+          </p>
+        </div>
+
+        <div>
+          <Naglowek tytul="6. Dokładność danych astronomicznych" />
           <p className={styles.explainBody}>
             Położenia ciał niebieskich liczy biblioteka astronomy-engine, a katalog gwiazd
             pochodzi z bazy HYG. Wyniki są dokładne na tyle, na ile pozwalają te źródła,
@@ -116,7 +157,7 @@ export function TermsSection({ onClose }: { onClose: () => void }) {
         </div>
 
         <div>
-          <Naglowek tytul="5. Aktualności i cudze treści" />
+          <Naglowek tytul="7. Aktualności i cudze treści" />
           <p className={styles.explainBody}>
             Wiadomości pochodzą z dwóch źródeł i są traktowane różnie, bo różne są prawa
             do nich. Teksty NASA są w Stanach Zjednoczonych dobrem publicznym, więc
@@ -126,12 +167,13 @@ export function TermsSection({ onClose }: { onClose: () => void }) {
           </p>
           <p className={styles.explainBody}>
             Za treści u wydawców odpowiadają wydawcy. Jeżeli uważasz, że coś tu narusza
-            Twoje prawa, napisz, a materiał zostanie usunięty do czasu wyjaśnienia sprawy.
+            Twoje prawa, napisz na {poczta}, a materiał zostanie usunięty do czasu wyjaśnienia
+            sprawy.
           </p>
         </div>
 
         <div>
-          <Naglowek tytul="6. Dostępność serwisu" />
+          <Naglowek tytul="8. Dostępność serwisu" />
           <p className={styles.explainBody}>
             Serwis jest udostępniany w takiej postaci, w jakiej jest, bez gwarancji ciągłości
             działania. Może być wyłączony na czas prac albo z powodu awarii u dostawców,
@@ -141,20 +183,36 @@ export function TermsSection({ onClose }: { onClose: () => void }) {
         </div>
 
         <div>
-          <Naglowek tytul="7. Zmiany regulaminu" />
+          <Naglowek tytul="9. Reklamacje i zgłoszenia błędów" />
           <p className={styles.explainBody}>
-            O zmianie informujemy w serwisie z co najmniej czternastodniowym wyprzedzeniem.
-            Dalsze korzystanie po tym terminie oznacza przyjęcie nowej wersji. Jeżeli się na
-            nią nie zgadzasz, możesz usunąć konto, a korzystać z serwisu dalej bez konta.
+            Jeżeli serwis nie działa tak, jak opisuje ten regulamin, napisz na {poczta}.
+            W wiadomości opisz, czego dotyczy problem, kiedy wystąpił i na jakim urządzeniu
+            oraz w jakiej przeglądarce. Odpowiadamy pocztą elektroniczną na adres, z którego
+            przyszła reklamacja, w ciągu czternastu dni od jej otrzymania. Błąd w obliczeniach
+            albo w wyglądzie strony zgłasza się tak samo, najprościej odnośnikiem „Zgłoś błąd”
+            w menu serwisu.
           </p>
         </div>
 
         <div>
-          <Naglowek tytul="8. Prawo i spory" />
+          <Naglowek tytul="10. Zmiany regulaminu" />
+          <p className={styles.explainBody}>
+            O zmianie, która zmienia Twoje prawa albo obowiązki, informujemy w serwisie
+            z co najmniej czternastodniowym wyprzedzeniem. Dalsze korzystanie po tym terminie
+            oznacza przyjęcie nowej wersji, a jeżeli się na nią nie zgadzasz, możesz usunąć
+            konto i korzystać z serwisu dalej bez konta. Zmiany, które tylko uzupełniają opis
+            działania serwisu, tak jak wersja 1.1, obowiązują od dnia publikacji.
+          </p>
+        </div>
+
+        <div>
+          <Naglowek tytul="11. Prawo, spory i kontakt" />
           <p className={styles.explainBody}>
             Stosuje się prawo polskie. Nic w tym regulaminie nie ogranicza praw
             przysługujących konsumentowi na podstawie przepisów bezwzględnie obowiązujących.
-            Spraw dotyczących danych osobowych dotyczy osobny dokument, polityka prywatności.
+            Sprawy danych osobowych opisuje osobny dokument, polityka prywatności. Wszystkie
+            pozostałe sprawy, także reklamacje i zgłoszenia naruszeń, załatwisz pod adresem{' '}
+            {poczta}.
           </p>
         </div>
       </div>
@@ -194,12 +252,34 @@ export function PrivacySection({ onClose }: { onClose: () => void }) {
         </div>
 
         <div>
-          <Naglowek tytul="Co przetwarzamy przy koncie" />
+          <Naglowek tytul="Konto" />
           <p className={styles.explainBody}>
-            Nazwę użytkownika, nazwę wyświetlaną, jeżeli ją podasz, oraz skrót hasła.
-            Samego hasła nie znamy i nie da się go odtworzyć ze skrótu. Do tego listę
-            obiektów, które sam dodałeś, razem z notatkami i datami obserwacji.
-            Podstawą jest wykonanie umowy o świadczenie usługi, czyli prowadzenie konta.
+            Konto działa dziś wyłącznie w Twojej przeglądarce. Nazwa użytkownika, nazwa
+            wyświetlana, jeżeli ją podasz, skrót hasła i lista obiektów z notatkami i datami
+            obserwacji leżą w pamięci tej przeglądarki i nie trafiają na żaden serwer, więc
+            ich nie widzimy. Samego hasła nie zapisujemy, a ze skrótu nie da się go odtworzyć.
+            Podstawą jest wykonanie umowy o prowadzenie konta. Zanim konta przeniosą się na
+            serwer, ta polityka zostanie zmieniona i serwis powie o tym wcześniej.
+          </p>
+        </div>
+
+        <div>
+          <Naglowek tytul="Serwer i jego logi" />
+          <p className={styles.explainBody}>
+            Strona stoi na serwerze firmy hostingowej{LEGAL.hosting ? `: ${LEGAL.hosting}` : ''}.
+            Hostido przetwarza dane na nasze zlecenie, jako podmiot przetwarzający, i nie
+            wykorzystuje ich do własnych celów.
+          </p>
+          <p className={styles.explainBody}>
+            Przy każdym wejściu serwer zapisuje w logach adres IP, datę i godzinę, adres
+            pobranego pliku, odpowiedź serwera, rodzaj przeglądarki i stronę, z której
+            przyszło wejście. Tak działa każdy serwer stron i bez tego nie da się wykryć ataku
+            ani znaleźć przyczyny awarii. Podstawą jest nasz prawnie uzasadniony interes,
+            czyli bezpieczeństwo serwisu. Logów nie łączymy z innymi danymi i nie robimy z nich
+            statystyk odwiedzin.{' '}
+            {LEGAL.logRetention
+              ? `Serwer kasuje je automatycznie po ${LEGAL.logRetention}.`
+              : 'Serwer kasuje je automatycznie po okresie ustawionym przez dostawcę hostingu.'}
           </p>
         </div>
 
@@ -245,9 +325,10 @@ export function PrivacySection({ onClose }: { onClose: () => void }) {
         <div>
           <Naglowek tytul="Jak długo trzymamy dane" />
           <p className={styles.explainBody}>
-            Dane konta trzymamy tak długo, jak istnieje konto. Po jego usunięciu znikają
-            razem z nim, bez okresu przejściowego. Zapisy o logowaniach, służące wykrywaniu
-            prób włamania, kasujemy po dziewięćdziesięciu dniach.
+            Dane konta leżą w przeglądarce, dopóki istnieje konto. Usunięcie konta przyciskiem
+            w zakładce Konto albo wyczyszczenie danych strony kasuje je od razu, bez okresu
+            przejściowego. Licznik nieudanych logowań, który spowalnia zgadywanie hasła, też
+            zostaje w przeglądarce i zeruje się po udanym logowaniu.
           </p>
         </div>
 

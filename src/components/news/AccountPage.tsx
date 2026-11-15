@@ -15,6 +15,7 @@ import { formatDateFull, formatTime } from '@/lib/format';
 import { usedBytes } from '@/lib/media';
 import { loadPosts } from '@/lib/news';
 import { useAuthStore } from '@/state/useAuth';
+import { forgetFavourites } from '@/state/useFavourites';
 
 import styles from './News.module.css';
 
@@ -287,6 +288,74 @@ function ChangePasswordForm() {
   );
 }
 
+/*
+ * Usunięcie konta.
+ *
+ * Schowane za przyciskiem, bo to decyzja rzadka i nieodwracalna, a pole hasła na stałe
+ * nad stopką kusiłoby przypadkowym wpisaniem. Hasło jest wymagane z tego samego powodu
+ * co na serwerze: samo otwarte okno nie może wystarczyć do skasowania czyichś danych.
+ */
+function DeleteAccountForm({ login }: { login: string }) {
+  const deleteAccount = useAuthStore((s) => s.deleteAccount);
+  const busy = useAuthStore((s) => s.busy);
+  const [open, setOpen] = useState(false);
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState<string | null>(null);
+
+  if (!open) {
+    return (
+      <div>
+        <Button onClick={() => setOpen(true)}>Usuń konto</Button>
+      </div>
+    );
+  }
+
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    const problem = await deleteAccount(password);
+    if (problem) {
+      setError(problem);
+      return;
+    }
+    forgetFavourites(login);
+  };
+
+  return (
+    <form className={styles.editor} onSubmit={submit}>
+      <p className={styles.accountMeta}>
+        Konto zniknie z tej przeglądarki razem z listą ulubionych i notatkami. Tego nie da się
+        cofnąć. Wpisz hasło, żeby potwierdzić.
+      </p>
+      <Field
+        label="Hasło"
+        type="password"
+        autoComplete="current-password"
+        value={password}
+        onChange={(e) => {
+          setPassword(e.target.value);
+          setError(null);
+        }}
+        error={error ?? undefined}
+      />
+      <div style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
+        <Button variant="primary" type="submit" loading={busy} disabled={!password}>
+          Usuń konto na zawsze
+        </Button>
+        <Button
+          type="button"
+          onClick={() => {
+            setOpen(false);
+            setPassword('');
+            setError(null);
+          }}
+        >
+          Anuluj
+        </Button>
+      </div>
+    </form>
+  );
+}
+
 export function AccountPage() {
   const navigate = useNavigate();
   const session = useAuthStore((s) => s.session);
@@ -370,6 +439,13 @@ export function AccountPage() {
               <p className={styles.eyebrow}>Zmiana hasła</p>
               <ChangePasswordForm />
             </div>
+
+            {session.role !== 'admin' && authProvider.deleteAccount && (
+              <div>
+                <p className={styles.eyebrow}>Usunięcie konta</p>
+                <DeleteAccountForm login={session.login} />
+              </div>
+            )}
           </div>
         ) : (
           <div className={styles.editor}>
