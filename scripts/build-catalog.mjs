@@ -27,6 +27,7 @@ import path from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 
 import { Constellation, InverseRotation, Rotation_EQJ_EQD } from 'astronomy-engine';
 
@@ -259,6 +260,9 @@ async function buildStars(stelData) {
   });
 
   await writeFile(path.join(OUT, 'stars.bin'), Buffer.from(buffer));
+  /* Kopia skompresowana, pobierana w pierwszej kolejności. Serwer na Hostido nie kompresuje
+   * plików binarnych, a gzip zmniejsza katalog o jedną czwartą. Rozpakowuje przeglądarka. */
+  await writeFile(path.join(OUT, 'stars.bin.gz'), gzipSync(Buffer.from(buffer), { level: 9 }));
 
   /* Warstwa opisowa: gwiazdy z nazwą własną oraz wszystkie jaśniejsze od progu. */
   let fromStellarium = 0;

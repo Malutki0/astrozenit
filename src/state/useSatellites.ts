@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 
 import { loadSatellites } from '@/lib/satellites/catalog';
+import { loadPropagator } from '@/lib/satellites/propagator';
 import type { SatelliteRecord, SatelliteSet } from '@/lib/satellites/types';
 
 /*
@@ -33,7 +34,9 @@ export const useSatelliteStore = create<SatelliteState>((set, get) => ({
     inFlight = new AbortController();
     set({ status: 'loading', error: null });
     try {
-      const data = await loadSatellites(force, inFlight.signal);
+      /* Model SGP4 dociąga się równolegle z danymi. Lista trafia dalej dopiero, gdy jest
+       * czym ją policzyć, więc mapa i karta obiektu nigdy nie dostaną satelitów bez modelu. */
+      const [data] = await Promise.all([loadSatellites(force, inFlight.signal), loadPropagator()]);
       set({ set: data, status: 'ready', error: null });
     } catch (error) {
       if ((error as Error)?.name === 'AbortError') return;

@@ -1,4 +1,5 @@
 import type { BodyKey } from '@/lib/astro/types';
+import { loadImage } from '../loadImage';
 
 /*
  * Tarcze planet i Księżyca.
@@ -42,13 +43,8 @@ export function loadPlanetAtlas(base = '/data'): Promise<PlanetAtlas | null> {
         return r.json();
       })) as AtlasManifest;
 
-      const image = await new Promise<HTMLImageElement | null>((resolve) => {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => resolve(img);
-        img.onerror = () => resolve(null);
-        img.src = `${base}/planets.jpg`;
-      });
+      /* WebP najpierw, JPEG jako zapas. */
+      const image = await loadImage([`${base}/planets.webp`, `${base}/planets.jpg`]);
       if (!image) return null;
 
       const canvas = document.createElement('canvas');

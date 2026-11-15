@@ -1,11 +1,9 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
-import { createHashRouter, RouterProvider, useNavigate } from 'react-router-dom';
+import { HashRouter, useNavigate, useRoutes, type RouteObject } from 'react-router-dom';
 
 import { AppShell } from '@/components/shell/AppShell';
 import { Panel } from '@/components/shell/Panel';
-import { LocationPicker } from '@/components/sky/LocationPicker';
 import { LayersSection } from '@/components/sections/Layers';
-import { CommandPalette } from '@/components/shell/CommandPalette';
 import { Button, Skeleton } from '@/components/ui';
 import type { CatalogBundle } from '@/lib/catalog/types';
 import { useCatalog } from '@/state/useCatalog';
@@ -75,6 +73,16 @@ const NewsEditorPage = lazy(() =>
 );
 const AccountPage = lazy(() =>
   import('@/components/news/AccountPage').then((m) => ({ default: m.AccountPage })),
+);
+
+/* Wyszukiwarka i wybór miejsca nie są potrzebne do pierwszej klatki nieba. Wyszukiwarka
+ * otwiera się na żądanie, a wybór miejsca ciągnie za sobą mapę kafelkową i bazę
+ * miejscowości, więc oba moduły czekają w osobnych plikach. */
+const CommandPalette = lazy(() =>
+  import('@/components/shell/CommandPalette').then((m) => ({ default: m.CommandPalette })),
+);
+const LocationPicker = lazy(() =>
+  import('@/components/sky/LocationPicker').then((m) => ({ default: m.LocationPicker })),
 );
 
 function PanelFallback({ title }: { title: string }) {
@@ -152,7 +160,11 @@ function Layout() {
   return (
     <>
       <AppShell catalog={catalog} onSearch={() => setSearchOpen(true)} />
-      {searchOpen && <CommandPalette catalog={catalog} onClose={() => setSearchOpen(false)} />}
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <CommandPalette catalog={catalog} onClose={() => setSearchOpen(false)} />
+        </Suspense>
+      )}
     </>
   );
 }
@@ -186,7 +198,14 @@ function NotFound() {
   );
 }
 
-const router = createHashRouter([
+/*
+ * Trasy w trybie deklaratywnym, a nie jako router danych.
+ *
+ * Aplikacja nie używa wczytywania danych przez router (loader, action, fetcher), więc
+ * createHashRouter dokładał do głównego pliku cały ten mechanizm na darmo. Ta sama
+ * tablica tras podana do useRoutes działa identycznie, a plik jest mniejszy.
+ */
+const routes: RouteObject[] = [
   {
     path: '/',
     element: <Layout />,
@@ -366,7 +385,7 @@ const router = createHashRouter([
       { path: '*', element: <NotFound /> },
     ],
   },
-]);
+];
 
 function LayersRoute() {
   const navigate = useNavigate();
@@ -377,11 +396,21 @@ function LocationRoute() {
   const navigate = useNavigate();
   return (
     <Panel eyebrow="Skąd patrzysz" title="Miejsce obserwacji" onClose={() => navigate('/')}>
-      <LocationPicker />
+      <Suspense fallback={<Skeleton height={54} />}>
+        <LocationPicker />
+      </Suspense>
     </Panel>
   );
 }
 
+function AppRoutes() {
+  return useRoutes(routes);
+}
+
 export function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <HashRouter>
+      <AppRoutes />
+    </HashRouter>
+  );
 }

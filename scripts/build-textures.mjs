@@ -13,6 +13,7 @@
  * pod warunkiem podania autorstwa.
  */
 
+import { spawnSync } from 'node:child_process';
 import { createWriteStream } from 'node:fs';
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -306,9 +307,27 @@ async function main() {
   await writeFile(path.join(OUT, 'planets.json'), JSON.stringify(manifest));
 
   log(`atlas: ${atlasW}x${atlasH}, ${(encoded.data.length / 1024).toFixed(0)} KB`);
+  webpCopy('planets.jpg', 88);
 
   await buildRings();
   console.log('\nGotowe.');
+}
+
+/*
+ * Kopia w formacie WebP, którą aplikacja pobiera w pierwszej kolejności. Przy tej samej
+ * widocznej jakości jest o około jedną czwartą mniejsza od JPEG. Kodek pochodzi z narzędzia
+ * cwebp (brew install webp). Bez niego zostaje sam JPEG i aplikacja po niego sięga,
+ * ale wtedy stara kopia WebP mogłaby pokazywać poprzedni atlas, więc trzeba ją odświeżyć.
+ */
+function webpCopy(name, quality) {
+  const src = path.join(OUT, name);
+  const dst = src.replace(/\.jpg$/, '.webp');
+  const run = spawnSync('cwebp', ['-quiet', '-q', String(quality), '-m', '6', src, '-o', dst]);
+  if (run.error || run.status !== 0) {
+    console.warn(`\nUWAGA: brak cwebp, ${path.basename(dst)} NIE został odświeżony. Zainstaluj: brew install webp`);
+    return;
+  }
+  log(`${path.basename(dst)}: kopia WebP, jakość ${quality}`);
 }
 
 main().catch((err) => {

@@ -18,3 +18,5 @@ coverage
 # Ustawienia zaplecza z hasłem do bazy. Nigdy w repozytorium: historia gita jest trwała
 # i wycofanie takiego pliku po fakcie nie usuwa go z poprzednich zapisów.
 server/php/config.local.php
+# Paczki do wgrania i zrzuty z pomiarów, tworzone lokalnie.
+wydanie/

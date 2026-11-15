@@ -2,6 +2,8 @@ import { Rotation_EQJ_GAL } from 'astronomy-engine';
 
 import type { SkyRotation } from '@/lib/catalog/horizontal';
 
+import { loadImage } from '../loadImage';
+
 /*
  * Droga Mleczna.
  *
@@ -18,7 +20,9 @@ import type { SkyRotation } from '@/lib/catalog/horizontal';
  * przypada około tysiąca dokładnych przeliczeń zamiast kilkudziesięciu tysięcy.
  */
 
-const TEXTURE_URL = '/data/milkyway.jpg';
+/* WebP przy tej samej widocznej jakości waży połowę JPEG: 497 KB zamiast 962 KB.
+ * JPEG zostaje jako zapas, gdyby WebP się nie wczytał. */
+const TEXTURE_URLS = ['/data/milkyway.webp', '/data/milkyway.jpg'];
 
 /** Odstęp węzłów siatki interpolacyjnej, w pikselach bufora. */
 const GRID = 8;
@@ -32,32 +36,24 @@ export interface MilkyWayTexture {
 let loading: Promise<MilkyWayTexture | null> | null = null;
 
 /** Wczytuje panoramę i wypakowuje jej piksele. Kolejne wywołania korzystają z tej samej obietnicy. */
-export function loadMilkyWayTexture(url = TEXTURE_URL): Promise<MilkyWayTexture | null> {
+export function loadMilkyWayTexture(urls = TEXTURE_URLS): Promise<MilkyWayTexture | null> {
   if (loading) return loading;
-  loading = new Promise((resolve) => {
-    const image = new Image();
-    image.crossOrigin = 'anonymous';
-    image.onload = () => {
-      const canvas = document.createElement('canvas');
-      canvas.width = image.naturalWidth;
-      canvas.height = image.naturalHeight;
-      const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      if (!ctx) {
-        resolve(null);
-        return;
-      }
-      ctx.drawImage(image, 0, 0);
-      try {
-        const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        resolve({ width: canvas.width, height: canvas.height, data: pixels.data });
-      } catch {
-        /* Odczyt pikseli może się nie powieść przy nietypowej konfiguracji przeglądarki.
-         * Warstwa po prostu się wtedy nie pojawia, reszta mapy działa dalej. */
-        resolve(null);
-      }
-    };
-    image.onerror = () => resolve(null);
-    image.src = url;
+  loading = loadImage(urls).then((image) => {
+    if (!image) return null;
+    const canvas = document.createElement('canvas');
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return null;
+    ctx.drawImage(image, 0, 0);
+    try {
+      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      return { width: canvas.width, height: canvas.height, data: pixels.data };
+    } catch {
+      /* Odczyt pikseli może się nie powieść przy nietypowej konfiguracji przeglądarki.
+       * Warstwa po prostu się wtedy nie pojawia, reszta mapy działa dalej. */
+      return null;
+    }
   });
   return loading;
 }

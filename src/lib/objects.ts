@@ -14,7 +14,7 @@ import { moonState } from './astro/moon';
 import { riseSetOf, riseSetOfFixed, startOfLocalDay } from './astro/riseSet';
 import type { BodyKey, GeoLocation, NightWindow, RiseSetTimes, Visibility } from './astro/types';
 import { cloudFactor, hazeFactor, rateVisibility } from './astro/visibility';
-import { fixFor } from './satellites/propagate';
+import { propagator } from './satellites/propagator';
 import type { SatelliteRecord } from './satellites/types';
 import { bortleInfo } from './catalog/locations';
 import type {
@@ -378,7 +378,9 @@ export function resolveAsterism(ast: Asterism, ctx: ResolveContext): ObjectDetai
  * jest w cieniu Ziemi.
  */
 export function resolveSatellite(record: SatelliteRecord, ctx: ResolveContext): ObjectDetail | null {
-  const fix = fixFor(record, ctx.date, {
+  const model = propagator();
+  if (!model) return null;
+  const fix = model.fixFor(record, ctx.date, {
     lat: ctx.location.lat,
     lon: ctx.location.lon,
     elevation: ctx.location.elevation,

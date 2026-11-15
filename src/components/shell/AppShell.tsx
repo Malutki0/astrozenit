@@ -1,10 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 
 import { SkyCanvas } from '@/components/sky/SkyCanvas';
 import { CompassButton } from '@/components/sky/CompassButton';
 import { NightTimeline } from '@/components/sky/NightTimeline';
-import { ObjectPanel } from '@/components/panels/ObjectPanel';
 import { CookieBanner } from './CookieBanner';
 import { Icon, IconButton, type IconName } from '@/components/ui';
 import type { CatalogBundle } from '@/lib/catalog/types';
@@ -19,6 +18,14 @@ import { startWeather } from '@/state/useWeather';
 
 import { GlassFilter } from './GlassFilter';
 import styles from './AppShell.module.css';
+
+/*
+ * Karta obiektu wczytuje się dopiero przy pierwszym wskazaniu czegoś na niebie,
+ * razem z globusem planety i opisami. Po pierwszej klatce nieba moduł jest
+ * pobierany w tle, więc zwykle czeka gotowy, zanim ktokolwiek zdąży stuknąć.
+ */
+const loadObjectPanel = () => import('@/components/panels/ObjectPanel');
+const ObjectPanel = lazy(() => loadObjectPanel().then((m) => ({ default: m.ObjectPanel })));
 
 export interface SectionRoute {
   path: string;
@@ -276,6 +283,13 @@ export function AppShell({
     startWeather();
   }, []);
 
+  /* Kartę obiektu dociągamy w tle chwilę po starcie, kiedy niebo już się narysowało.
+   * Licznik czasu, a nie requestAnimationFrame, bo ten nie działa w karcie w tle. */
+  useEffect(() => {
+    const id = window.setTimeout(() => void loadObjectPanel(), 2500);
+    return () => window.clearTimeout(id);
+  }, []);
+
   /* Tryb czerwony ustawiamy atrybutem na dokumencie, bo filtr musi objąć całą stronę,
    * razem z płótnem mapy nieba i z kafelkami mapy. */
   const nightMode = useSkyStore((s) => s.nightMode);
@@ -335,7 +349,11 @@ export function AppShell({
         <Outlet />
       </main>
 
-      {selected && !fullPage && <ObjectPanel catalog={catalog} hiddenOnNarrow={sectionOpen} />}
+      {selected && !fullPage && (
+        <Suspense fallback={null}>
+          <ObjectPanel catalog={catalog} hiddenOnNarrow={sectionOpen} />
+        </Suspense>
+      )}
 
       {/*
         * Pasek informacyjny pokazuje się raz, przy pierwszym wejściu, i nie wraca.

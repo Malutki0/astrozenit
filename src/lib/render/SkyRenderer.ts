@@ -39,7 +39,7 @@ import {
   TERRAIN_MAX,
   type Ridge,
 } from './layers/terrain';
-import { fixesAbove } from '@/lib/satellites/propagate';
+import { propagator } from '@/lib/satellites/propagator';
 import type { SatelliteFix } from '@/lib/satellites/types';
 import { SkyProjection, type ProjectedPoint } from './projection';
 import {
@@ -1277,7 +1277,8 @@ export class SkyRenderer {
    */
   private updateSatellites(): void {
     const { date, location, satellites } = this.input;
-    if (satellites.length === 0) {
+    const model = propagator();
+    if (satellites.length === 0 || !model) {
       this.satelliteFixes = [];
       return;
     }
@@ -1288,7 +1289,7 @@ export class SkyRenderer {
     const key = `${Math.round(date.getTime() / quantum)}:${satellites.length}:${location.lat.toFixed(3)}`;
     if (key === this.satelliteKey) return;
     this.satelliteKey = key;
-    this.satelliteFixes = fixesAbove(
+    this.satelliteFixes = model.fixesAbove(
       satellites,
       date,
       { lat: location.lat, lon: location.lon, elevation: location.elevation },

@@ -46,6 +46,48 @@ function decodeStars(buffer: ArrayBuffer): StarCatalog {
   return { count, ra: raRaw, dec: decRaw, mag, colorIndex, hip, ex, ey, ez };
 }
 
+function startsWithMagic(buffer: ArrayBuffer): boolean {
+  return buffer.byteLength >= 8 && new DataView(buffer).getUint32(0, false) === MAGIC;
+}
+
+async function fetchPlainStars(base: string): Promise<ArrayBuffer> {
+  const res = await fetch(`${base}/stars.bin`);
+  if (!res.ok) throw new Error(`Nie udało się wczytać katalogu gwiazd: ${res.status}`);
+  return res.arrayBuffer();
+}
+
+/*
+ * Katalog gwiazd w wersji skompresowanej.
+ *
+ * Serwer nie kompresuje plików binarnych, więc kompresję robimy sami: plik leży obok
+ * jako stars.bin.gz (106 KB zamiast 140 KB) i rozpakowuje go przeglądarka. Wszystko,
+ * co pójdzie nie tak, kończy się pobraniem zwykłego stars.bin, a nie błędem mapy.
+ * Dotyczy to przeglądarki bez DecompressionStream (Safari przed 16.4) i braku pliku
+ * na serwerze, kiedy zamiast niego przychodzi strona aplikacji. Serwer, który sam
+ * rozpakuje plik po drodze, też jest obsłużony: wtedy od razu widać sygnaturę ZNS1.
+ */
+async function fetchStars(base: string): Promise<ArrayBuffer> {
+  if (typeof DecompressionStream === 'function') {
+    try {
+      const res = await fetch(`${base}/stars.bin.gz`);
+      if (res.ok) {
+        const raw = await res.arrayBuffer();
+        const head = new Uint8Array(raw, 0, Math.min(2, raw.byteLength));
+        if (head[0] === 0x1f && head[1] === 0x8b) {
+          const stream = new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'));
+          const unpacked = await new Response(stream).arrayBuffer();
+          if (startsWithMagic(unpacked)) return unpacked;
+        } else if (startsWithMagic(raw)) {
+          return raw;
+        }
+      }
+    } catch {
+      /* Zapas poniżej. */
+    }
+  }
+  return fetchPlainStars(base);
+}
+
 async function fetchJson<T>(url: string): Promise<T> {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Nie udało się wczytać ${url}: ${res.status}`);
@@ -60,10 +102,7 @@ export function loadCatalog(base = '/data'): Promise<CatalogBundle> {
 
   cached = (async () => {
     const [starsBuffer, named, constellations, dso, asterisms, boundaries] = await Promise.all([
-      fetch(`${base}/stars.bin`).then((r) => {
-        if (!r.ok) throw new Error(`Nie udało się wczytać katalogu gwiazd: ${r.status}`);
-        return r.arrayBuffer();
-      }),
+      fetchStars(base),
       fetchJson<NamedStar[]>(`${base}/stars-named.json`),
       fetchJson<ConstellationRecord[]>(`${base}/constellations.json`),
       fetchJson<DeepSkyObject[]>(`${base}/dso.json`),

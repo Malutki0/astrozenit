@@ -43,9 +43,81 @@
     -->
     <link rel="preconnect" href="https://api.open-meteo.com" crossorigin />
     <link rel="preconnect" href="https://a.tile.openstreetmap.org" crossorigin />
+
+    <!--
+      Katalog nieba pobierany równolegle ze skryptem aplikacji.
+
+      Bez tych podpowiedzi pobieranie zaczynało się dopiero po wczytaniu i uruchomieniu
+      całego JavaScriptu, więc pierwsza klatka nieba czekała na dwa etapy po kolei.
+      Atrybut crossorigin musi zostać: zwykłe fetch() działa w trybie cors, a podpowiedź
+      bez niego trafiłaby do innej pamięci i plik pobrałby się dwa razy.
+    -->
+    <link rel="preload" href="/data/stars.bin.gz" as="fetch" crossorigin />
+    <link rel="preload" href="/data/stars-named.json" as="fetch" crossorigin />
+    <link rel="preload" href="/data/constellations.json" as="fetch" crossorigin />
+    <link rel="preload" href="/data/boundaries.json" as="fetch" crossorigin />
+    <link rel="preload" href="/data/dso.json" as="fetch" crossorigin />
+    <link rel="preload" href="/data/asterisms.json" as="fetch" crossorigin />
+
+    <!--
+      Ekran startowy rysowany od razu z HTML, zanim dotrze JavaScript. Wygląda tak samo
+      jak ekran wczytywania w App.tsx, więc podmiana przez Reacta jest niewidoczna.
+      Style są tu wpisane wprost, bo arkusz z tokenami jeszcze nie musi być gotowy.
+    -->
+    <style>
+      .zs-boot {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+        background: oklch(0.09 0.018 265);
+        color: oklch(0.96 0.005 265);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+        text-align: center;
+      }
+      .zs-boot__inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .zs-boot__mark {
+        position: relative;
+        width: 46px;
+        height: 46px;
+        margin-bottom: 0.5rem;
+        border: 1px solid oklch(1 0 0 / 0.14);
+        border-radius: 50%;
+      }
+      .zs-boot__mark::before {
+        content: '';
+        position: absolute;
+        inset: 41%;
+        border-radius: 50%;
+        background: oklch(0.82 0.115 78);
+      }
+      .zs-boot__title {
+        margin: 0;
+        font-size: 1.3125rem;
+      }
+      .zs-boot__body {
+        margin: 0;
+        font-size: 0.8125rem;
+        color: oklch(0.6 0.014 265);
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="zs-boot">
+        <div class="zs-boot__inner">
+          <span class="zs-boot__mark" aria-hidden="true"></span>
+          <p class="zs-boot__title">AstroZenit</p>
+          <p class="zs-boot__body">Wczytuję katalog nieba</p>
+        </div>
+      </div>
+    </div>
     <!--
       Komunikat dla przeglądarek z wyłączoną obsługą skryptów. Cała aplikacja liczy
       położenia ciał niebieskich w przeglądarce, więc bez skryptów nie ma czego pokazać
