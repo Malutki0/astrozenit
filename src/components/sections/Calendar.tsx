@@ -358,7 +358,7 @@ export function CalendarSection({ onClose }: SectionProps) {
             {selectedDate ? (
               <div>
                 <p className={styles.sectionTitle}>
-                  {formatWeekday(selectedDate)} , {formatDate(selectedDate)}
+                  {formatWeekday(selectedDate)}, {formatDate(selectedDate)}
                 </p>
                 {selectedEvents.length === 0 ? (
                   <p className={styles.hint} style={{ marginTop: 0 }}>

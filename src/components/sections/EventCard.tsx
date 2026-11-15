@@ -269,7 +269,7 @@ export function EventCard({
         </span>
         <span className={styles.title}>{event.title}</span>
         <span className={styles.meta}>
-          {formatTime(event.date)} , {relativeDays(event.date, now)}
+          {formatTime(event.date)}, {relativeDays(event.date, now)}
         </span>
       </span>
       <span className={styles.art} aria-hidden="true">

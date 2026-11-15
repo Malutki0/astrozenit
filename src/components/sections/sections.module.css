@@ -116,9 +116,11 @@
   border-bottom: none;
 }
 
-.row:hover {
-  background: var(--glass-fill-hover);
-  box-shadow: var(--glass-edge-soft);
+@media (hover: hover) and (pointer: fine) {
+  .row:hover {
+    background: var(--glass-fill-hover);
+    box-shadow: var(--glass-edge-soft);
+  }
 }
 
 .row:active {
@@ -306,9 +308,11 @@
     transform var(--dur-press) var(--ease-out);
 }
 
-.chipButton:hover {
-  color: var(--text-primary);
-  border-color: var(--hairline-strong);
+@media (hover: hover) and (pointer: fine) {
+  .chipButton:hover {
+    color: var(--text-primary);
+    border-color: var(--hairline-strong);
+  }
 }
 
 .chipButton:active {
@@ -345,11 +349,13 @@
     transform var(--dur-press) var(--ease-out);
 }
 
-.figureCard:hover {
-  background: var(--glass-fill-hover);
-  border-color: var(--hairline);
-  box-shadow: var(--glass-edge-soft);
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .figureCard:hover {
+    background: var(--glass-fill-hover);
+    border-color: var(--hairline);
+    box-shadow: var(--glass-edge-soft);
+    color: var(--accent);
+  }
 }
 
 .figureCard:active {
@@ -454,9 +460,11 @@
     transform var(--dur-press) var(--ease-out);
 }
 
-.phaseDay:hover {
-  background: var(--glass-fill-hover);
-  box-shadow: var(--glass-edge-soft);
+@media (hover: hover) and (pointer: fine) {
+  .phaseDay:hover {
+    background: var(--glass-fill-hover);
+    box-shadow: var(--glass-edge-soft);
+  }
 }
 
 .phaseDay:active {
@@ -537,8 +545,10 @@
     transform var(--dur-press) var(--ease-out);
 }
 
-.linkButton:hover {
-  color: var(--accent-hover);
+@media (hover: hover) and (pointer: fine) {
+  .linkButton:hover {
+    color: var(--accent-hover);
+  }
 }
 
 .linkButton:active {
@@ -590,9 +600,11 @@
     transform var(--dur-press) var(--ease-out);
 }
 
-.calendarDay:hover {
-  background: var(--glass-fill-hover);
-  box-shadow: var(--glass-edge-soft);
+@media (hover: hover) and (pointer: fine) {
+  .calendarDay:hover {
+    background: var(--glass-fill-hover);
+    box-shadow: var(--glass-edge-soft);
+  }
 }
 
 .calendarDay:active {

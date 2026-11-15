@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 
 import { SkyCanvas } from '@/components/sky/SkyCanvas';
 import { CompassButton } from '@/components/sky/CompassButton';
@@ -9,6 +9,7 @@ import { Icon, IconButton, type IconName } from '@/components/ui';
 import type { CatalogBundle } from '@/lib/catalog/types';
 import { bortleInfo } from '@/lib/catalog/locations';
 import { formatTime } from '@/lib/format';
+import { bugReportHref } from '@/config/site';
 import { useSkyStore } from '@/state/useSkyStore';
 import { useSatelliteStore } from '@/state/useSatellites';
 import { useCompactLayout } from '@/state/useCompactLayout';
@@ -44,7 +45,7 @@ export const SECTIONS: SectionRoute[] = [
   { path: '/konstelacje', label: 'Konstelacje', short: 'Figury', icon: 'constellation', wide: true },
   { path: '/ksiezyc', label: 'Księżyc', short: 'Księżyc', icon: 'moon' },
   { path: '/zjawiska', label: 'Zjawiska astronomiczne', short: 'Zjawiska', icon: 'sparkle', wide: true },
-  { path: '/satelity', label: 'Satelity', short: 'Satelity', icon: 'satellite' },
+  { path: '/satelity', label: 'Satelity', short: 'Satelity', icon: 'satellite', wide: true },
   { path: '/chmury', label: 'Chmury i warunki', short: 'Chmury', icon: 'cloud', wide: true },
   { path: '/kalendarz', label: 'Kalendarz wydarzeń', short: 'Kalendarz', icon: 'calendar', wide: true },
   { path: '/aktualnosci', label: 'Aktualności', short: 'Newsy', icon: 'news' },
@@ -179,7 +180,13 @@ function Rail() {
           />
           <nav className={styles.moreSheet} aria-label="Pozostałe sekcje">
             <span className={styles.moreHandle} aria-hidden="true" />
-            <div className={styles.moreGrid}>{reszta.map(render)}</div>
+            <div className={styles.moreGrid}>
+              {reszta.map(render)}
+              <a className={styles.railItem} href={bugReportHref()}>
+                <Icon name="mail" size={19} />
+                <span className={styles.railLabel}>Zgłoś błąd</span>
+              </a>
+            </div>
           </nav>
         </>
       )}
@@ -200,6 +207,11 @@ function TopBar({ onSearch }: { onSearch: () => void }) {
       <div className={styles.brand}>
         <span className={styles.brandName}>AstroZenit</span>
         <span className={styles.brandDot} aria-hidden="true" />
+        {/* Znacznik wersji prowadzi do strony o projekcie, gdzie jest napisane, co znaczy
+          * beta i jak zgłosić błąd. Rolka zaprasza do pisania, więc droga musi być widoczna. */}
+        <Link to="/o-projekcie" className={styles.betaTag} title="Wersja beta: co to znaczy i jak zgłosić błąd">
+          beta
+        </Link>
       </div>
 
       <button
@@ -250,6 +262,10 @@ function TopBar({ onSearch }: { onSearch: () => void }) {
       <div className={styles.topbarSpacer} />
 
       <div className={styles.topbarGroup}>
+        <a className={`${styles.topbarButton} ${styles.reportButton}`} href={bugReportHref()}>
+          <Icon name="mail" size={15} />
+          <span>Zgłoś błąd</span>
+        </a>
         {/* Kompas pokazuje się wyłącznie na urządzeniu dotykowym z czujnikiem orientacji. */}
         <CompassButton />
         <button type="button" className={styles.searchButton} onClick={onSearch}>
@@ -323,6 +339,10 @@ export function AppShell({
   /* Panel obiektu ustępuje miejsca sekcjom na wąskich ekranach, żeby dwa panele
    * nie walczyły o tę samą przestrzeń. */
   const sectionOpen = routerLocation.pathname !== '/';
+  /* Szeroki panel zasłania środek ekranu, więc oś czasu chowa się pod nim całkiem.
+   * Przy wąskim przesuwa się w prawo, obok panelu, zamiast wystawać spod niego. */
+  const openRoute = [...SECTIONS, ...TOOLS].find((s) => s.path === routerLocation.pathname);
+  const sectionWide = openRoute ? Boolean(openRoute.wide) : true;
   /* Aktualności są pełną podstroną, a nie panelem nad mapą. Oś czasu i panel obiektu
    * nie mają tam czego szukać, bo dotyczą nieba, a nie czytanego tekstu. */
   const fullPage =
@@ -365,7 +385,11 @@ export function AppShell({
       {!sectionOpen && <CookieBanner />}
 
       {!fullPage && (
-        <div className={`${styles.dock} ${sectionOpen ? styles.dockHidden : ''}`}>
+        <div
+          className={`${styles.dock} ${
+            sectionOpen ? (sectionWide ? styles.dockHidden : styles.dockAside) : ''
+          }`}
+        >
           <NightTimeline />
         </div>
       )}

@@ -182,7 +182,7 @@ export function ObjectPanel({
     <div className={hiddenOnNarrow ? styles.hiddenOnNarrow : undefined}>
       <Panel
         side="right"
-        eyebrow={[detail.kind, detail.constellation].filter(Boolean).join(' , ')}
+        eyebrow={[detail.kind, detail.constellation].filter(Boolean).join(', ')}
         title={detail.name}
         onClose={() => select(null)}
         actions={
@@ -295,7 +295,7 @@ export function ObjectPanel({
                 label="Górowanie"
                 value={
                   riseSet.transit
-                    ? `${formatTime(riseSet.transit)} , ${formatDegrees(riseSet.transitAltitude ?? 0, 0)}`
+                    ? `${formatTime(riseSet.transit)}, ${formatDegrees(riseSet.transitAltitude ?? 0, 0)}`
                     : 'brak'
                 }
               />

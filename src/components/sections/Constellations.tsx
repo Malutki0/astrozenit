@@ -167,7 +167,7 @@ export function ConstellationsSection({ onClose, catalog }: SectionProps) {
           c.season,
         ]
           .filter(Boolean)
-          .join(' , '),
+          .join(', '),
       }))
       .filter((item) => (scope === 'visible' ? item.detail.altitude > 0 : true))
       .sort((a, b) =>

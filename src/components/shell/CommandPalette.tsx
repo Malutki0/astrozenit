@@ -57,7 +57,7 @@ function buildIndex(catalog: CatalogBundle): Candidate[] {
       label: star.name ?? designation,
       meta: [designation !== star.name ? designation : null, star.conPl, `${formatMagnitude(star.mag)} mag`]
         .filter(Boolean)
-        .join(' , '),
+        .join(', '),
       icon: 'star',
       group: 'Gwiazdy',
       keys: fold(
@@ -73,7 +73,7 @@ function buildIndex(catalog: CatalogBundle): Candidate[] {
     out.push({
       ref: { kind: 'dso', id: dso.id },
       label: dso.name === dso.id ? dso.id : `${dso.name}`,
-      meta: [dso.id, dso.ngc, dso.typePl, dso.conPl].filter(Boolean).join(' , '),
+      meta: [dso.id, dso.ngc, dso.typePl, dso.conPl].filter(Boolean).join(', '),
       icon: 'sparkle',
       group: 'Obiekty głębokiego nieba',
       keys: fold([dso.id, dso.ngc, dso.name, dso.nameEn, dso.typePl, dso.conPl].filter(Boolean).join(' ')),
@@ -85,7 +85,7 @@ function buildIndex(catalog: CatalogBundle): Candidate[] {
     out.push({
       ref: { kind: 'constellation', id: con.id },
       label: con.pl,
-      meta: [con.la, con.season].filter(Boolean).join(' , '),
+      meta: [con.la, con.season].filter(Boolean).join(', '),
       icon: 'constellation',
       group: 'Gwiazdozbiory',
       keys: fold([con.pl, con.la, con.en, con.gen, con.id].filter(Boolean).join(' ')),
@@ -97,7 +97,7 @@ function buildIndex(catalog: CatalogBundle): Candidate[] {
     out.push({
       ref: { kind: 'asterism', id: ast.id },
       label: ast.pl,
-      meta: `asteryzm , ${ast.en}`,
+      meta: `asteryzm, ${ast.en}`,
       icon: 'constellation',
       group: 'Asteryzmy',
       keys: fold(`${ast.pl} ${ast.en}`),

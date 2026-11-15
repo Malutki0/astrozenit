@@ -125,7 +125,7 @@ export function StarsSection({ onClose, catalog }: SectionProps) {
                   detail.distanceLy !== null ? formatLightYears(detail.distanceLy) : null,
                 ]
                   .filter(Boolean)
-                  .join(' , ')}
+                  .join(', ')}
               />
             ))}
           </div>

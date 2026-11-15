@@ -242,7 +242,7 @@ export function PhenomenaSection({ onClose }: SectionProps) {
                     <div style={{ minWidth: 0 }}>
                       <p className={styles.showerName}>{shower.name}</p>
                       <p className={styles.rowSub}>
-                        maksimum {formatDate(peak)} , {relativeDays(peak, date)}
+                        maksimum {formatDate(peak)}, {relativeDays(peak, date)}
                       </p>
                     </div>
                     {active ? (

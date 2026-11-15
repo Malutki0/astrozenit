@@ -122,7 +122,7 @@ export function ObjectRow({
       <span className={styles.rowMain}>
         <span className={styles.rowTitle}>{detail.name}</span>
         <span className={styles.rowSub}>
-          {subtitle ?? [detail.kind, detail.constellation].filter(Boolean).join(' , ')}
+          {subtitle ?? [detail.kind, detail.constellation].filter(Boolean).join(', ')}
         </span>
       </span>
       <span className={styles.rowNumbers}>

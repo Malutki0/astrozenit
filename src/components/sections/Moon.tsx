@@ -177,7 +177,7 @@ export function MoonSection({ onClose, catalog }: SectionProps) {
               label="Górowanie"
               value={
                 data.riseSet.transit
-                  ? `${formatTime(data.riseSet.transit)} , ${formatDegrees(data.riseSet.transitAltitude ?? 0, 0)}`
+                  ? `${formatTime(data.riseSet.transit)}, ${formatDegrees(data.riseSet.transitAltitude ?? 0, 0)}`
                   : 'brak'
               }
             />
@@ -211,7 +211,7 @@ export function MoonSection({ onClose, catalog }: SectionProps) {
                 <span className={styles.rowMain}>
                   <span className={styles.rowTitle}>{q.name}</span>
                   <span className={styles.rowSub}>
-                    {formatDate(q.date)} , {relativeDays(q.date, date)}
+                    {formatDate(q.date)}, {relativeDays(q.date, date)}
                   </span>
                 </span>
                 <span className={styles.rowValue}>{formatTime(q.date)}</span>
@@ -231,7 +231,7 @@ export function MoonSection({ onClose, catalog }: SectionProps) {
                   key={day.day}
                   type="button"
                   className={`${styles.phaseDay} ${isToday ? styles.phaseDayNow : ''}`}
-                  title={`${day.day} , ${formatPercent(day.fraction)} oświetlenia${quarter ? `, ${QUARTER_ICON[quarter.quarter]}` : ''}`}
+                  title={`${day.day}, ${formatPercent(day.fraction)} oświetlenia${quarter ? `, ${QUARTER_ICON[quarter.quarter]}` : ''}`}
                   onClick={() => {
                     const next = new Date(date);
                     next.setDate(day.day);

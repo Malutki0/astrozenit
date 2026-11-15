@@ -934,7 +934,7 @@ export function NewsEditorPage() {
                   <span className={styles.editorItemMain}>
                     <span className={styles.editorItemTitle}>{post.title}</span>
                     <span className={styles.editorItemMeta}>
-                      {formatDateFull(new Date(post.date))} , {CATEGORIES[post.category].label}
+                      {formatDateFull(new Date(post.date))}, {CATEGORIES[post.category].label}
                     </span>
                   </span>
                   <IconButton icon="arrowUpRight" label={`Edytuj: ${post.title}`} onClick={() => void edit(post)} />

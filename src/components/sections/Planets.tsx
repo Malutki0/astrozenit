@@ -74,7 +74,7 @@ export function PlanetsSection({ onClose, catalog }: SectionProps) {
                 detail.magnitude !== null ? `${formatMagnitude(detail.magnitude)} mag` : null,
               ]
                 .filter(Boolean)
-                .join(' , ')}
+                .join(', ')}
             />
           ))}
         </div>

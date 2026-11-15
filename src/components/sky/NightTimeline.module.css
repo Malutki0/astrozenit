@@ -231,10 +231,12 @@
     transform var(--dur-press) var(--ease-out);
 }
 
-.jump:hover:not(:disabled) {
-  color: var(--text-primary);
-  border-color: var(--hairline-strong);
-  background: var(--surface-raised);
+@media (hover: hover) and (pointer: fine) {
+  .jump:hover:not(:disabled) {
+    color: var(--text-primary);
+    border-color: var(--hairline-strong);
+    background: var(--surface-raised);
+  }
 }
 
 .jump:active:not(:disabled) {

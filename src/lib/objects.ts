@@ -61,7 +61,7 @@ function starDesignation(star: NamedStar): string | null {
   else if (star.flam && star.conGen) parts.push(`${star.flam} ${star.conGen}`);
   if (star.nameIau && star.name !== star.nameIau) parts.push(star.nameIau);
   if (parts.length === 0 && star.hip) parts.push(`HIP ${star.hip}`);
-  return parts.length ? parts.join(' , ') : null;
+  return parts.length ? parts.join(', ') : null;
 }
 
 /*
@@ -201,7 +201,7 @@ export function resolveBody(key: BodyKey, ctx: ResolveContext): ObjectDetail {
   if (profile.rotationHours) {
     facts.push({
       label: 'Doba',
-      value: `${num(Math.abs(profile.rotationHours), 1)} h${profile.rotationHours < 0 ? ' , obrót wsteczny' : ''}`,
+      value: `${num(Math.abs(profile.rotationHours), 1)} h${profile.rotationHours < 0 ? ', obrót wsteczny' : ''}`,
     });
   }
   if (profile.moons !== null) facts.push({ label: 'Znane księżyce', value: String(profile.moons) });
@@ -315,7 +315,7 @@ export function resolveConstellation(con: ConstellationRecord, ctx: ResolveConte
   if (con.brightest?.name) {
     facts.push({
       label: 'Najjaśniejsza gwiazda',
-      value: `${con.brightest.name} , ${num(con.brightest.mag, 2)} mag`,
+      value: `${con.brightest.name}, ${num(con.brightest.mag, 2)} mag`,
     });
   }
   if (con.season) facts.push({ label: 'Najlepiej widoczny', value: con.season });

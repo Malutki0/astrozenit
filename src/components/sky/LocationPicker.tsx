@@ -152,7 +152,7 @@ export function LocationPicker() {
       elevation: close ? close.entry.elevation : 100,
       label: close
         ? `${Math.round(close.km)} km od ${close.entry.name}`
-        : `${formatNumber(lat, 3)} , ${formatNumber(lon, 3)}`,
+        : `${formatNumber(lat, 3)}, ${formatNumber(lon, 3)}`,
       source: 'manual',
       bortle: close ? (close.entry.bortle ?? 6) : 6,
       timezone: null,
@@ -278,7 +278,7 @@ export function LocationPicker() {
                       entry.population > 0 ? `${formatNumber(entry.population)} mieszkańców` : null,
                     ]
                       .filter(Boolean)
-                      .join(' , ')}
+                      .join(', ')}
                   </span>
                 </span>
                 <BortleMeter value={entry.bortle} />

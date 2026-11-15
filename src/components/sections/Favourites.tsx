@@ -120,7 +120,7 @@ export function FavouritesSection({ onClose }: SectionProps) {
         <span className={styles.rowTitle}>{item.label}</span>
         <span className={styles.rowSub}>
           {item.kind}
-          {item.observedAt ? ` , zobaczone ${formatDate(new Date(item.observedAt))}` : ''}
+          {item.observedAt ? `, zobaczone ${formatDate(new Date(item.observedAt))}` : ''}
         </span>
         {item.note && <span className={styles.rowNote}>{item.note}</span>}
       </button>

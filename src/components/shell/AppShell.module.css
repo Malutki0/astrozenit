@@ -63,6 +63,58 @@
   align-self: center;
 }
 
+/*
+ * Znacznik wersji beta. Drobny i w barwie akcentu przygaszonej, żeby nie konkurował
+ * z nazwą, ale był widoczny od pierwszego wejścia. Odnośnik, bo prowadzi do strony,
+ * która mówi, co beta znaczy i gdzie zgłosić błąd.
+ */
+.betaTag {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  height: 17px;
+  padding: 0 6px;
+  border: 1px solid oklch(0.82 0.115 78 / 0.32);
+  border-radius: var(--radius-pill);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--accent-dim);
+  text-decoration: none;
+  transition:
+    color var(--dur-hint) var(--ease-out),
+    border-color var(--dur-hint) var(--ease-out),
+    background-color var(--dur-hint) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .betaTag:hover {
+    color: var(--accent);
+    border-color: oklch(0.82 0.115 78 / 0.55);
+    background: var(--accent-faint);
+  }
+}
+
+.betaTag:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Zgłoszenie błędu w pasku górnym tylko tam, gdzie jest na nie miejsce. Na telefonie
+ * ta sama pozycja stoi w arkuszu Więcej, a na stronie o projekcie zawsze. */
+.reportButton {
+  text-decoration: none;
+  color: var(--text-tertiary);
+}
+
+@media (max-width: 1099px) {
+  /* Dwie klasy, bo .topbarButton stoi w arkuszu niżej i inaczej nadpisałby ukrycie. */
+  .topbarButton.reportButton {
+    display: none;
+  }
+}
+
 .topbarSpacer {
   flex: 1;
   min-width: 0;
@@ -117,9 +169,11 @@
     transform var(--dur-press) var(--ease-out);
 }
 
-.railItem:hover {
-  background: var(--surface-raised);
-  color: var(--text-secondary);
+@media (hover: hover) and (pointer: fine) {
+  .railItem:hover {
+    background: var(--surface-raised);
+    color: var(--text-secondary);
+  }
 }
 
 .railItem:active {
@@ -302,6 +356,67 @@
 
 .dock > * {
   pointer-events: auto;
+}
+
+/*
+ * Oś czasu przy otwartej sekcji.
+ *
+ * Wcześniej na komputerze zostawała na środku ekranu i wystawała spod panelu sekcji,
+ * jakby ktoś zapomniał ją schować. Przy wąskim panelu przesuwa się teraz obok niego,
+ * bo do list planet i gwiazd przewijanie czasu się przydaje. Przy szerokim chowa się
+ * całkiem, tak jak na telefonie, bo obok nie ma już dla niej miejsca.
+ */
+.dock {
+  transition:
+    opacity var(--dur-panel) var(--ease-out),
+    transform var(--dur-panel) var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+.dockHidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition:
+    opacity var(--dur-panel) var(--ease-out),
+    transform var(--dur-panel) var(--ease-out),
+    visibility 0s linear var(--dur-panel);
+}
+
+.dockAside {
+  left: calc(var(--rail-width) + var(--space-3) * 3 + var(--panel-width));
+}
+
+@media (max-width: 1259px) {
+  .dockAside {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+  }
+}
+
+/*
+ * Szyna na niższym ekranie.
+ *
+ * Osiemnaście pozycji w pełnym rozstawie potrzebuje ponad tysiąca pikseli wysokości,
+ * więc na typowym laptopie ostatnie wypadały pod krawędź i podpis „O nas” był ucięty
+ * w połowie. Ciaśniejszy rozstaw mieści całość przy 900 pikselach. Niżej szyna nadal
+ * się przewija, ale żadna pozycja nie jest już przecięta w środku.
+ */
+@media (min-width: 901px) and (max-height: 1040px) {
+  .rail {
+    gap: 2px;
+    padding: var(--space-2) 0;
+  }
+
+  .rail .railItem {
+    gap: 2px;
+    padding: 5px 2px;
+  }
+
+  .rail .railDivider {
+    margin: 4px 0;
+  }
 }
 
 /* --------------------------------------------------------------- telefon */
@@ -488,7 +603,8 @@
    * zasłaniała treść i przechwytywała dotknięcia przy przewijaniu. Sekcje dotyczą
    * wybranej chwili, więc godzina jest tam potrzebna, ale wystarczy ta w pasku górnym.
    */
-  .dockHidden {
+  .dockHidden,
+  .dockAside {
     display: none;
   }
 }
@@ -511,9 +627,11 @@
     transform var(--dur-press) var(--ease-out);
 }
 
-.topbarButton:hover {
-  background: var(--surface-raised);
-  color: var(--text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .topbarButton:hover {
+    background: var(--surface-raised);
+    color: var(--text-primary);
+  }
 }
 
 .topbarButton:active {
@@ -622,10 +740,12 @@
     transform var(--dur-press) var(--ease-out);
 }
 
-.searchButton:hover {
-  border-color: var(--hairline-strong);
-  color: var(--text-secondary);
-  background: var(--surface-raised);
+@media (hover: hover) and (pointer: fine) {
+  .searchButton:hover {
+    border-color: var(--hairline-strong);
+    color: var(--text-secondary);
+    background: var(--surface-raised);
+  }
 }
 
 .searchButton:active {
@@ -983,15 +1103,17 @@
 /*
  * Pasek informacji o danych.
  *
- * Leży przy dolnej krawędzi, po prawej, a nie w poprzek całego ekranu. Pas na całą
- * szerokość zasłaniałby oś czasu, czyli jedyne stałe narzędzie tej aplikacji, i przez
- * pierwsze wejście uniemożliwiałby korzystanie z niej. Tu przykrywa fragment nieba,
- * które i tak jest tłem.
+ * Leży pod górnym paskiem, po prawej, a nie w poprzek całego ekranu ani przy dole.
+ * Pas na całą szerokość albo pasek przy dolnej krawędzi zasłaniałby oś czasu, czyli
+ * jedyne stałe narzędzie tej aplikacji, i przez pierwsze wejście uniemożliwiałby
+ * korzystanie z niej. Tu przykrywa fragment nieba, które i tak jest tłem.
  */
 .cookieBar {
   position: absolute;
   right: var(--space-3);
-  bottom: var(--space-3);
+  /* Pod górnym paskiem, a nie przy dole: przy dole zachodził na oś czasu na każdym
+   * ekranie węższym niż półtora tysiąca pikseli. */
+  top: calc(var(--topbar-height) + var(--space-3) * 2);
   z-index: var(--z-toast);
   width: min(420px, calc(100vw - var(--rail-width) - var(--space-3) * 3));
   display: grid;
