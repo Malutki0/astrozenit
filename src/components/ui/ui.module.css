@@ -43,6 +43,17 @@
   cursor: not-allowed;
 }
 
+/*
+ * Wyłączony przycisk główny jest szary, a nie przygaszony bursztyn. Przyciemniony
+ * bursztyn na granacie dawał brąz, który nie mówił ani „wyłączony”, ani „naciśnij”.
+ */
+.primary:disabled {
+  opacity: 1;
+  background: var(--surface-overlay);
+  color: var(--text-tertiary);
+  box-shadow: none;
+}
+
 .sizeSm {
   min-height: 32px;
   padding: 0 var(--space-3);
