@@ -143,8 +143,13 @@ if ($sciezka === '/rejestracja' && $metoda === 'POST') {
 
     /*
      * Odpowiedź jest taka sama niezależnie od tego, czy adres był wolny.
-     * Inaczej formularz stałby się narzędziem do sprawdzania, kto ma konto w serwisie,
-     * a to jest informacja, której nie mamy prawa udostępniać.
+     *
+     * Świadoma granica tej ochrony: aplikacja po rejestracji od razu loguje, więc kto
+     * spróbuje założyć konto na cudzy adres, pozna po nieudanym logowaniu, że konto
+     * już jest. Tak działa większość serwisów z natychmiastowym logowaniem. Pełna
+     * ochrona wymagałaby potwierdzenia adresu przed pierwszym logowaniem. Do tego
+     * czasu takie sprawdzanie spowalnia limit dziesięciu rejestracji na godzinę
+     * z jednego adresu IP.
      */
     odpowiedz(201, ['ok' => true]);
 }
@@ -333,26 +338,39 @@ if ($sciezka === '/haslo/nowe' && $metoda === 'POST') {
         blad(422, 'slabe_haslo', 'Hasło musi mieć co najmniej dwanaście znaków.');
     }
 
-    $stmt = $pdo->prepare(
-        "SELECT t.id, t.user_id FROM tokens t
-         JOIN users u ON u.id = t.user_id
+    /*
+     * Zużycie żetonu jednym zapytaniem warunkowym, w transakcji z resztą.
+     *
+     * Odczyt, a potem osobny zapis zostawiałby szczelinę: dwa żądania z tym samym
+     * odnośnikiem przeszłyby oba przez odczyt, zanim pierwsze oznaczy żeton jako użyty.
+     * UPDATE z warunkiem used_at IS NULL wygrywa dokładnie jedno z nich, bo baza blokuje
+     * wiersz na czas zapisu, a drugie widzi już zero zmienionych wierszy.
+     */
+    $skrotZetonu = hash('sha256', $zeton);
+    $pdo->beginTransaction();
+    $zuzycie = $pdo->prepare(
+        "UPDATE tokens t JOIN users u ON u.id = t.user_id
+         SET t.used_at = NOW()
          WHERE t.token_hash = ? AND t.purpose = 'reset' AND t.used_at IS NULL
            AND t.expires_at > NOW() AND u.deleted_at IS NULL",
     );
-    $stmt->execute([hash('sha256', $zeton)]);
-    $wiersz = $stmt->fetch();
-    if (!$wiersz) {
+    $zuzycie->execute([$skrotZetonu]);
+    if ($zuzycie->rowCount() !== 1) {
+        $pdo->rollBack();
         zapiszZdarzenie($pdo, null, 'reset_hasla_zly_zeton', $ip);
         blad(400, 'zly_zeton', 'Odnośnik wygasł albo został już użyty. Poproś o nowy.');
     }
+    $stmt = $pdo->prepare('SELECT user_id FROM tokens WHERE token_hash = ?');
+    $stmt->execute([$skrotZetonu]);
+    $userId = (string) $stmt->fetchColumn();
 
-    $pdo->prepare('UPDATE tokens SET used_at = NOW() WHERE id = ?')->execute([$wiersz['id']]);
     $pdo->prepare('UPDATE users SET password_hash = ?, failed_attempts = 0, locked_until = NULL WHERE id = ?')
-        ->execute([skrotHasla($nowe), $wiersz['user_id']]);
+        ->execute([skrotHasla($nowe), $userId]);
     /* Odzyskanie hasła wylogowuje wszędzie. Ktoś, kto znał stare hasło, traci dostęp. */
     $pdo->prepare('UPDATE sessions SET revoked_at = NOW() WHERE user_id = ? AND revoked_at IS NULL')
-        ->execute([$wiersz['user_id']]);
-    zapiszZdarzenie($pdo, $wiersz['user_id'], 'reset_hasla', $ip);
+        ->execute([$userId]);
+    $pdo->commit();
+    zapiszZdarzenie($pdo, $userId, 'reset_hasla', $ip);
     odpowiedz(200, ['ok' => true]);
 }
 
