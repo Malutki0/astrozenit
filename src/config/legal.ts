@@ -47,7 +47,8 @@ export const LEGAL: LegalInfo = {
    */
   address: '',
   contactEmail: 'kontakt@astrozenit.pl',
-  /* Wersja 1.1: wymagania techniczne, umowa o konto, reklamacje, hosting i logi serwera.
+  /* Wersja 1.1: wymagania techniczne, umowa o konto, reklamacje, hosting i logi serwera,
+   * a przy kontach na serwerze także baza kont, zapisy logowań i ciasteczko sesji.
    * Datę trzeba przesunąć, jeżeli wgranie na serwer wypadnie później. */
   effectiveFrom: '16 listopada 2026',
   version: '1.1',

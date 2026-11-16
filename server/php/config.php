@@ -51,4 +51,7 @@ return [
     'ip_salt' => ustawienie('ZENIT_IP_SALT'),
 
     'sesja_dni' => 30,
+
+    /* Nadawca wiadomości z odnośnikiem do nowego hasła. Skrzynka istnieje w DirectAdmin. */
+    'mail_from' => ustawienie('ZENIT_MAIL_FROM', 'kontakt@astrozenit.pl'),
 ];

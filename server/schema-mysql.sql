@@ -72,7 +72,7 @@ CREATE TABLE users (
   KEY users_role_idx (role),
   CONSTRAINT users_role_chk CHECK (role IN ('czytelnik', 'redaktor', 'admin')),
   CONSTRAINT users_name_chk CHECK (CHAR_LENGTH(display_name) BETWEEN 2 AND 60)
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
 -- =============================================================================
 -- SESJE
@@ -100,7 +100,7 @@ CREATE TABLE sessions (
   KEY sessions_user_idx (user_id),
   KEY sessions_expiry_idx (expires_at),
   CONSTRAINT sessions_user_fk FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
 -- =============================================================================
 -- ŻETONY JEDNORAZOWE
@@ -122,7 +122,7 @@ CREATE TABLE tokens (
   KEY tokens_user_purpose_idx (user_id, purpose),
   CONSTRAINT tokens_purpose_chk CHECK (purpose IN ('potwierdzenie', 'reset')),
   CONSTRAINT tokens_user_fk FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
 -- =============================================================================
 -- ZDARZENIA UWIERZYTELNIANIA
@@ -145,7 +145,7 @@ CREATE TABLE auth_events (
   KEY auth_events_created_idx (created_at),
   KEY auth_events_ip_idx (ip_hash, created_at),
   CONSTRAINT auth_events_user_fk FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE SET NULL
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
 -- =============================================================================
 -- ZGODY NA DOKUMENTY
@@ -169,7 +169,7 @@ CREATE TABLE consents (
   -- SET NULL, a nie CASCADE: dowód przyjęcia regulaminu jest potrzebny także po odejściu
   -- użytkownika, a odcięty od osoby nikogo już nie wskazuje.
   CONSTRAINT consents_user_fk FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE SET NULL
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
 -- =============================================================================
 -- ULUBIONE
@@ -190,32 +190,25 @@ CREATE TABLE favourites (
   label       VARCHAR(120) NOT NULL,
   kind        VARCHAR(16) NOT NULL,
   note        VARCHAR(500) NULL,
-  observed_at DATE NULL,
+  observed_at DATETIME NULL,
   created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
   PRIMARY KEY (user_id, object_ref),
   KEY favourites_recent_idx (user_id, created_at),
-  CONSTRAINT favourites_ref_chk CHECK (object_ref REGEXP '^[a-z]+:[a-z0-9_-]+$'),
+  CONSTRAINT favourites_ref_chk CHECK (object_ref REGEXP '^[a-z]+:[A-Za-z0-9 _.+-]+$'),
   CONSTRAINT favourites_user_fk FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
 -- =============================================================================
 -- SPRZĄTANIE
 -- =============================================================================
 --
 -- Obietnica z polityki prywatności bez zadania, które ją wykonuje, jest tylko zdaniem
--- na stronie. To zdarzenie kasuje zapisy o logowaniach po dziewięćdziesięciu dniach
--- i wygasłe sesje.
+-- na stronie.
 --
--- Wymaga włączonego planisty. Sprawdź: SHOW VARIABLES LIKE 'event_scheduler';
--- Włączenie: SET GLOBAL event_scheduler = ON;
--- Na hostingu współdzielonym bywa wyłączony i nie da się go włączyć. Wtedy to samo
--- robi skrypt server/php/sprzatanie.php, wołany raz na dobę przez zadanie cron w panelu.
-
-CREATE EVENT IF NOT EXISTS sprzatanie_dobowe
-  ON SCHEDULE EVERY 1 DAY
-  DO BEGIN
-    DELETE FROM auth_events WHERE created_at < NOW() - INTERVAL 90 DAY;
-    DELETE FROM sessions WHERE expires_at < NOW() - INTERVAL 7 DAY;
-    DELETE FROM tokens WHERE expires_at < NOW() - INTERVAL 7 DAY;
-  END;
+-- Sprzątanie robi samo zaplecze: mniej więcej co pięćdziesiąte żądanie do API kasuje
+-- zapisy o logowaniach starsze niż dziewięćdziesiąt dni oraz wygasłe sesje i żetony
+-- (server/php/index.php, funkcja sprzatnij). Wcześniej stało tu zdarzenie bazy
+-- (CREATE EVENT), ale na hostingu współdzielonym planista zdarzeń bywa wyłączony,
+-- a import zdarzenia z blokiem BEGIN END w phpMyAdminie wymaga zmiany separatora
+-- i przerywał cały import. Skrypt server/php/sprzatanie.php robi to samo z crona.

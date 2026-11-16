@@ -2,6 +2,7 @@ import { Panel } from '@/components/shell/Panel';
 import { Icon } from '@/components/ui';
 import { LEGAL, legalReady, RECIPIENTS } from '@/config/legal';
 import { safeHref, SITE } from '@/config/site';
+import { kontaNaSerwerze } from '@/lib/auth';
 
 import styles from './sections.module.css';
 
@@ -92,8 +93,9 @@ export function TermsSection({ onClose }: { onClose: () => void }) {
             Wystarczy urządzenie z dostępem do internetu i aktualna przeglądarka: Chrome, Edge,
             Firefox albo Safari od wersji 16. Przeglądarka musi mieć włączony JavaScript
             i obsługiwać rysowanie na elemencie canvas, bo na nim powstaje mapa nieba.
-            Ustawienia i konto zapisują się w pamięci przeglądarki, więc nie może ona być
-            zablokowana dla tej strony.
+            {kontaNaSerwerze
+              ? ' Ustawienia zapisują się w pamięci przeglądarki, a do logowania potrzebne jest ciasteczko sesji, więc ani jedno, ani drugie nie może być zablokowane dla tej strony.'
+              : ' Ustawienia i konto zapisują się w pamięci przeglądarki, więc nie może ona być zablokowana dla tej strony.'}
           </p>
           <p className={styles.explainBody}>
             Celowanie telefonem w niebo działa na urządzeniu z czujnikami ruchu i orientacji,
@@ -116,15 +118,23 @@ export function TermsSection({ onClose }: { onClose: () => void }) {
           <Naglowek tytul="4. Konto: zawarcie i rozwiązanie umowy" />
           <p className={styles.explainBody}>
             Umowa o prowadzenie konta zawiera się w chwili, gdy zakładasz konto, czyli podajesz
-            nazwę użytkownika i hasło i zatwierdzasz formularz. Umowa jest bezpłatna i zawarta
-            na czas nieokreślony. Jedno konto należy do jednej osoby, a za zachowanie hasła
-            w tajemnicy odpowiadasz sam.
+            {kontaNaSerwerze ? ' adres e-mail' : ' nazwę użytkownika'} i hasło i zatwierdzasz
+            formularz. Umowa jest bezpłatna i zawarta na czas nieokreślony. Jedno konto należy
+            do jednej osoby, a za zachowanie hasła w tajemnicy odpowiadasz sam.
           </p>
-          <p className={styles.explainBody}>
-            Dziś konto istnieje wyłącznie w przeglądarce, w której je założono. Nie trafia na
-            serwer, więc nie przenosi się na inne urządzenia, a wyczyszczenie danych strony
-            w przeglądarce kasuje je razem z zapisaną listą.
-          </p>
+          {kontaNaSerwerze ? (
+            <p className={styles.explainBody}>
+              Konto jest zapisane na serwerze serwisu, więc działa na każdym urządzeniu, na
+              którym się zalogujesz. Zalogowanie trwa trzydzieści dni albo do wylogowania.
+              Zapomniane hasło ustawisz na nowo przez odnośnik wysłany na adres konta.
+            </p>
+          ) : (
+            <p className={styles.explainBody}>
+              Dziś konto istnieje wyłącznie w przeglądarce, w której je założono. Nie trafia na
+              serwer, więc nie przenosi się na inne urządzenia, a wyczyszczenie danych strony
+              w przeglądarce kasuje je razem z zapisaną listą.
+            </p>
+          )}
           <p className={styles.explainBody}>
             Umowę rozwiązujesz w dowolnej chwili, bez podawania powodu i bez kontaktu z nami,
             przyciskiem „Usuń konto” w zakładce Konto. Usunięcie jest nieodwracalne i obejmuje
@@ -248,25 +258,66 @@ export function PrivacySection({ onClose }: { onClose: () => void }) {
 
         <div>
           <Naglowek tytul="Co zostaje na Twoim urządzeniu" />
-          <p className={styles.explainBody}>
-            W pamięci przeglądarki zapisujemy ustawienia widoku, wybrane miejsce obserwacji,
-            listę ulubionych obiektów i, po zalogowaniu, informację o trwającej sesji.
-            Te dane nie są nigdzie wysyłane. Wyczyszczenie danych witryny usuwa je
-            bezpowrotnie, razem z kontem założonym lokalnie.
-          </p>
+          {kontaNaSerwerze ? (
+            <p className={styles.explainBody}>
+              W pamięci przeglądarki zapisujemy ustawienia widoku, wybrane miejsce obserwacji
+              i kopię listy ulubionych, żeby pokazała się od razu po otwarciu strony. Ustawienia
+              i miejsce obserwacji nie są nigdzie wysyłane. Wyczyszczenie danych witryny usuwa
+              je z tej przeglądarki, a konto i lista zostają na serwerze.
+            </p>
+          ) : (
+            <p className={styles.explainBody}>
+              W pamięci przeglądarki zapisujemy ustawienia widoku, wybrane miejsce obserwacji,
+              listę ulubionych obiektów i, po zalogowaniu, informację o trwającej sesji.
+              Te dane nie są nigdzie wysyłane. Wyczyszczenie danych witryny usuwa je
+              bezpowrotnie, razem z kontem założonym lokalnie.
+            </p>
+          )}
         </div>
 
         <div>
           <Naglowek tytul="Konto" />
-          <p className={styles.explainBody}>
-            Konto działa dziś wyłącznie w Twojej przeglądarce. Nazwa użytkownika, nazwa
-            wyświetlana, jeżeli ją podasz, skrót hasła i lista obiektów z notatkami i datami
-            obserwacji leżą w pamięci tej przeglądarki i nie trafiają na żaden serwer, więc
-            ich nie widzimy. Samego hasła nie zapisujemy, a ze skrótu nie da się go odtworzyć.
-            Podstawą jest wykonanie umowy o prowadzenie konta. Zanim konta przeniosą się na
-            serwer, ta polityka zostanie zmieniona i serwis powie o tym wcześniej.
-          </p>
+          {kontaNaSerwerze ? (
+            <>
+              <p className={styles.explainBody}>
+                Konto jest zapisane w bazie danych na serwerze serwisu. Trzymamy w niej adres
+                e-mail, nazwę wyświetlaną, skrót hasła, daty założenia konta i ostatniego
+                logowania, listę obiektów z notatkami i datami obserwacji oraz zapis, którą
+                wersję regulaminu i tej polityki przyjęto przy zakładaniu konta. Samego hasła
+                nie zapisujemy, a ze skrótu nie da się go odtworzyć. Podstawą jest wykonanie
+                umowy o prowadzenie konta.
+              </p>
+              <p className={styles.explainBody}>
+                Adres e-mail służy do logowania i do wysłania odnośnika, gdy poprosisz o nowe
+                hasło. Innych wiadomości nie wysyłamy. Nazwy wyświetlanej ani listy nie widzi
+                nikt poza Tobą.
+              </p>
+            </>
+          ) : (
+            <p className={styles.explainBody}>
+              Konto działa dziś wyłącznie w Twojej przeglądarce. Nazwa użytkownika, nazwa
+              wyświetlana, jeżeli ją podasz, skrót hasła i lista obiektów z notatkami i datami
+              obserwacji leżą w pamięci tej przeglądarki i nie trafiają na żaden serwer, więc
+              ich nie widzimy. Samego hasła nie zapisujemy, a ze skrótu nie da się go odtworzyć.
+              Podstawą jest wykonanie umowy o prowadzenie konta. Zanim konta przeniosą się na
+              serwer, ta polityka zostanie zmieniona i serwis powie o tym wcześniej.
+            </p>
+          )}
         </div>
+
+        {kontaNaSerwerze && (
+          <div>
+            <Naglowek tytul="Ochrona kont przed włamaniem" />
+            <p className={styles.explainBody}>
+              Przy zakładaniu konta, logowaniu, zmianie hasła i prośbie o nowe hasło zapisujemy
+              zdarzenie: jego rodzaj, czas, rodzaj przeglądarki i skrót adresu IP. Skrót liczymy
+              z tajną wartością dopisaną do adresu, więc sam adres nie trafia do bazy. Tak
+              rozpoznajemy serię prób zgadywania hasła i zatrzymujemy ją. Podstawą jest nasz
+              prawnie uzasadniony interes, czyli bezpieczeństwo kont. Te zapisy kasujemy
+              automatycznie po dziewięćdziesięciu dniach.
+            </p>
+          </div>
+        )}
 
         <div>
           <Naglowek tytul="Serwer i jego logi" />
@@ -274,6 +325,9 @@ export function PrivacySection({ onClose }: { onClose: () => void }) {
             Strona stoi na serwerze firmy hostingowej{LEGAL.hosting ? `: ${LEGAL.hosting}` : ''}.
             Hostido przetwarza dane na nasze zlecenie, jako podmiot przetwarzający, i nie
             wykorzystuje ich do własnych celów.
+            {kontaNaSerwerze
+              ? ' Na tym samym serwerze stoi baza kont, a wiadomość z odnośnikiem do nowego hasła wychodzi przez jego serwer pocztowy. Dane nie wyjeżdżają poza Europejski Obszar Gospodarczy.'
+              : ''}
           </p>
           <p className={styles.explainBody}>
             Przy każdym wejściu serwer zapisuje w logach adres IP, datę i godzinę, adres
@@ -318,23 +372,46 @@ export function PrivacySection({ onClose }: { onClose: () => void }) {
 
         <div>
           <Naglowek tytul="Ciasteczka" />
-          <p className={styles.explainBody}>
-            Serwis nie używa ciasteczek analitycznych, reklamowych ani śledzących.
-            Po uruchomieniu kont po stronie serwera pojawi się jedno ciasteczko techniczne,
-            niedostępne dla skryptów na stronie, służące wyłącznie do utrzymania zalogowania.
-            Ciasteczko konieczne do działania funkcji, o którą sam prosisz, nie wymaga zgody,
-            wymaga natomiast poinformowania, i temu służy ten akapit.
-          </p>
+          {kontaNaSerwerze ? (
+            <p className={styles.explainBody}>
+              Serwis nie używa ciasteczek analitycznych, reklamowych ani śledzących. Po
+              zalogowaniu serwer ustawia jedno ciasteczko techniczne, zenit_sesja, niedostępne
+              dla skryptów na stronie. Służy wyłącznie do utrzymania zalogowania i znika po
+              wylogowaniu albo po trzydziestu dniach. Ciasteczko konieczne do działania
+              funkcji, o którą sam prosisz, nie wymaga zgody, wymaga natomiast poinformowania,
+              i temu służy ten akapit.
+            </p>
+          ) : (
+            <p className={styles.explainBody}>
+              Serwis nie używa ciasteczek analitycznych, reklamowych ani śledzących.
+              Po uruchomieniu kont po stronie serwera pojawi się jedno ciasteczko techniczne,
+              niedostępne dla skryptów na stronie, służące wyłącznie do utrzymania zalogowania.
+              Ciasteczko konieczne do działania funkcji, o którą sam prosisz, nie wymaga zgody,
+              wymaga natomiast poinformowania, i temu służy ten akapit.
+            </p>
+          )}
         </div>
 
         <div>
           <Naglowek tytul="Jak długo trzymamy dane" />
-          <p className={styles.explainBody}>
-            Dane konta leżą w przeglądarce, dopóki istnieje konto. Usunięcie konta przyciskiem
-            w zakładce Konto albo wyczyszczenie danych strony kasuje je od razu, bez okresu
-            przejściowego. Licznik nieudanych logowań, który spowalnia zgadywanie hasła, też
-            zostaje w przeglądarce i zeruje się po udanym logowaniu.
-          </p>
+          {kontaNaSerwerze ? (
+            <p className={styles.explainBody}>
+              Dane konta trzymamy, dopóki istnieje konto. Usunięcie konta przyciskiem
+              w zakładce Konto kasuje z bazy od razu konto, listę i sesje. Zostaje tylko zapis,
+              że ktoś przyjął regulamin w danej wersji i danego dnia, już bez powiązania
+              z kontem i bez skrótu adresu, więc nikogo nie wskazuje. Odnośnik do nowego hasła
+              działa godzinę, a zapisy zdarzeń logowania kasujemy po dziewięćdziesięciu dniach.
+              Kopie zapasowe serwera robi Hostido i trzyma je przez okres ustalony przez siebie,
+              po którym usunięte konto znika także z nich.
+            </p>
+          ) : (
+            <p className={styles.explainBody}>
+              Dane konta leżą w przeglądarce, dopóki istnieje konto. Usunięcie konta przyciskiem
+              w zakładce Konto albo wyczyszczenie danych strony kasuje je od razu, bez okresu
+              przejściowego. Licznik nieudanych logowań, który spowalnia zgadywanie hasła, też
+              zostaje w przeglądarce i zeruje się po udanym logowaniu.
+            </p>
+          )}
         </div>
 
         <div>

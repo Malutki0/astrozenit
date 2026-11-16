@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 
+import { authProvider } from '@/lib/auth';
+import { RemoteAuthProvider } from '@/lib/authRemote';
 import type { SkyObjectRef } from '@/lib/render/types';
 import { refKey } from '@/lib/render/types';
 
@@ -26,6 +28,26 @@ export interface Favourite {
   /** Chwila zaobserwowania, jeżeli obiekt został już odhaczony. */
   observedAt: number | null;
   createdAt: number;
+}
+
+/*
+ * Przy kontach na serwerze źródłem prawdy jest baza.
+ *
+ * Pamięć przeglądarki zostaje jako podręczna, żeby lista pokazała się od razu po
+ * otwarciu strony, a po chwili podmienia ją wersja z serwera. Każda zmiana idzie na
+ * serwer zaraz po zmianie na ekranie. Nieudany zapis nie cofa zmiany na ekranie,
+ * bo lista obserwacyjna nie jest warta okna z błędem w środku nocy w terenie.
+ */
+const zdalny = authProvider instanceof RemoteAuthProvider ? authProvider : null;
+
+function wyslij(item: Favourite): void {
+  void zdalny?.putFavourite({
+    ref: item.ref,
+    label: item.label,
+    kind: item.kind,
+    note: item.note,
+    observedAt: item.observedAt,
+  });
 }
 
 /* Ten sam limit co na zapleczu. Konto ma być listą obserwacyjną, a nie magazynem. */
@@ -76,6 +98,22 @@ export const useFavouritesStore = create<FavouritesState>((set, get) => ({
   sync: (login) => {
     if (get().login === login) return;
     set({ login, items: odczytaj(login) });
+    if (zdalny && login) {
+      void zdalny.listFavourites().then((items) => {
+        /* Odpowiedź mogła przyjść już po wylogowaniu albo przełączeniu konta. */
+        if (!items || get().login !== login) return;
+        const lista: Favourite[] = items.map((i) => ({
+          ref: i.ref,
+          label: i.label,
+          kind: i.kind,
+          note: i.note,
+          observedAt: i.observedAt,
+          createdAt: i.createdAt ?? Date.now(),
+        }));
+        zapisz(login, lista);
+        set({ items: lista });
+      });
+    }
   },
 
   add: (item) => {
@@ -83,12 +121,11 @@ export const useFavouritesStore = create<FavouritesState>((set, get) => ({
     if (!login) return false;
     if (items.some((i) => i.ref === item.ref)) return true;
     if (items.length >= LIMIT) return false;
-    const nowa: Favourite[] = [
-      { ...item, note: null, observedAt: null, createdAt: Date.now() },
-      ...items,
-    ];
+    const pozycja: Favourite = { ...item, note: null, observedAt: null, createdAt: Date.now() };
+    const nowa: Favourite[] = [pozycja, ...items];
     zapisz(login, nowa);
     set({ items: nowa });
+    wyslij(pozycja);
     return true;
   },
 
@@ -98,6 +135,7 @@ export const useFavouritesStore = create<FavouritesState>((set, get) => ({
     const nowa = items.filter((i) => i.ref !== ref);
     zapisz(login, nowa);
     set({ items: nowa });
+    void zdalny?.deleteFavourite(ref);
   },
 
   toggle: (item) => {
@@ -112,6 +150,8 @@ export const useFavouritesStore = create<FavouritesState>((set, get) => ({
     const nowa = items.map((i) => (i.ref === ref ? { ...i, note } : i));
     zapisz(login, nowa);
     set({ items: nowa });
+    const zmieniona = nowa.find((i) => i.ref === ref);
+    if (zmieniona) wyslij(zmieniona);
   },
 
   setObserved: (ref, observed) => {
@@ -122,6 +162,8 @@ export const useFavouritesStore = create<FavouritesState>((set, get) => ({
     );
     zapisz(login, nowa);
     set({ items: nowa });
+    const zmieniona = nowa.find((i) => i.ref === ref);
+    if (zmieniona) wyslij(zmieniona);
   },
 
   has: (ref) => get().items.some((i) => i.ref === ref),

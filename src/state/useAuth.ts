@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-import { authProvider, readSession, writeSession, type Session } from '@/lib/auth';
+import { authProvider, passwordProblems, readSession, writeSession, type Session } from '@/lib/auth';
 
 interface AuthState {
   session: Session | null;
@@ -53,6 +53,13 @@ export const useAuthStore = create<AuthState>((set) => ({
    * przypadki obsługujemy tu, żeby po podpięciu serwera nie trzeba było ruszać interfejsu.
    */
   register: async (loginName, password, displayName) => {
+    /* Te same reguły co w podpowiedzi pod polem, dla obu dostawców. Serwer sprawdza
+     * tylko długość, więc bez tego przepuściłby hasło, które formularz odradza. */
+    const problem = passwordProblems(password);
+    if (problem) {
+      set({ error: problem });
+      return false;
+    }
     set({ busy: true, error: null });
     const result = await authProvider.register(loginName, password, displayName);
     if (!result.ok) {
@@ -71,6 +78,9 @@ export const useAuthStore = create<AuthState>((set) => ({
   logout: () => {
     writeSession(null);
     set({ session: null, error: null });
+    /* Przy kontach na serwerze sesja żyje w ciasteczku, więc trzeba ją unieważnić
+     * także tam. Samo wyczyszczenie karty zostawiłoby ją czynną na trzydzieści dni. */
+    void authProvider.logout?.();
   },
 
   deleteAccount: async (password) => {
@@ -88,6 +98,27 @@ export const useAuthStore = create<AuthState>((set) => ({
 
   clearError: () => set({ error: null }),
 }));
+
+/*
+ * Odtworzenie sesji z serwera po otwarciu strony.
+ *
+ * Ciasteczko sesji żyje trzydzieści dni, a zapis w karcie znika z jej zamknięciem.
+ * Bez tego zapytania ktoś zalogowany wczoraj widziałby formularz logowania, choć serwer
+ * wciąż go zna, a ktoś, komu sesja wygasła, widziałby się jako zalogowany do pierwszego
+ * odrzuconego zapytania.
+ */
+if (authProvider.currentSession) {
+  void authProvider.currentSession().then((session) => {
+    const obecna = useAuthStore.getState().session;
+    if (session) {
+      writeSession(session);
+      useAuthStore.setState({ session: obecna ? { ...session, since: obecna.since } : session });
+    } else if (obecna) {
+      writeSession(null);
+      useAuthStore.setState({ session: null });
+    }
+  });
+}
 
 export const useSession = () => useAuthStore((s) => s.session);
 export const useIsAdmin = () => useAuthStore((s) => s.session?.role === 'admin');

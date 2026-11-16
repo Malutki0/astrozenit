@@ -15,3 +15,9 @@ RewriteRule ^ index.php [QSA,L]
 <FilesMatch "^config\.local\.php$">
   Require all denied
 </FilesMatch>
+
+# Pliki pomocnicze wołane tylko przez index.php. Bezpośrednie wejście niczego by nie
+# zdradziło, ale nie ma powodu, żeby serwer je w ogóle wykonywał na żądanie z sieci.
+<FilesMatch "^(config|db|sesja|sprzatanie)\.php$">
+  Require all denied
+</FilesMatch>

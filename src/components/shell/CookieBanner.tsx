@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { Button } from '@/components/ui';
+import { kontaNaSerwerze } from '@/lib/auth';
 
 import styles from './AppShell.module.css';
 
@@ -69,9 +70,9 @@ export function CookieBanner() {
   return (
     <div className={styles.cookieBar} role="region" aria-label="Informacja o danych">
       <p className={styles.cookieText}>
-        AstroZenit zapisuje w Twojej przeglądarce ustawienia widoku, wybrane miejsce
-        obserwacji i listę ulubionych. Te dane nie opuszczają Twojego urządzenia. Nie ma tu
-        analityki, reklam ani śledzenia, więc nie potrzebujemy Twojej zgody.
+        {kontaNaSerwerze
+          ? 'AstroZenit zapisuje w Twojej przeglądarce ustawienia widoku i wybrane miejsce obserwacji. Po zalogowaniu lista ulubionych zapisuje się na Twoim koncie, a zalogowanie utrzymuje jedno ciasteczko techniczne. Nie ma tu analityki, reklam ani śledzenia, więc nie potrzebujemy Twojej zgody.'
+          : 'AstroZenit zapisuje w Twojej przeglądarce ustawienia widoku, wybrane miejsce obserwacji i listę ulubionych. Te dane nie opuszczają Twojego urządzenia. Nie ma tu analityki, reklam ani śledzenia, więc nie potrzebujemy Twojej zgody.'}
       </p>
       <div className={styles.cookieActions}>
         <button

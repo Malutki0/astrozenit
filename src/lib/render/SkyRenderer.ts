@@ -50,7 +50,7 @@ import {
   limitMagnitudeForFov,
   starRadius,
 } from './sprites';
-import type { HitTarget, SkyObjectRef, SkyRenderInput } from './types';
+import type { HitTarget, SkyObjectRef, SkyRenderInput, SkyView } from './types';
 
 const MAX_DPR = 2;
 
@@ -201,6 +201,20 @@ export class SkyRenderer {
 
   /** Czas rysowania ostatniej klatki w milisekundach, do pomiarów wydajności. */
   lastFrameMs = 0;
+
+  /*
+   * Czy klatka jest częścią ruchu: przeciągania, przybliżania, wybiegu kamery
+   * albo przewijania czasu.
+   *
+   * W ruchu bufor Drogi Mlecznej powiększamy na ekran zwykłym wygładzaniem, a filtr
+   * najwyższej jakości zostaje dla klatki, na której obraz się zatrzymuje. Zmierzone
+   * 16.11.2026 w Chromium przy płótnie 3440 na 1300: z filtrem 'high' przeciąganie
+   * szło 25 klatek na sekundę, z 'medium' 100, czyli tyle, ile odświeża ekran.
+   * Kod w JavaScripcie kosztował w obu przypadkach tyle samo, około 8 ms na klatkę,
+   * cała różnica leżała w powiększaniu obrazu na karcie graficznej. Obraz różni się
+   * w 0,08% pikseli i najwyżej o 15 na 255 w kanale, bo pas to miękka poświata.
+   */
+  ruch = false;
 
   constructor(canvas: HTMLCanvasElement, catalog: CatalogBundle, input: SkyRenderInput) {
     const ctx = canvas.getContext('2d', { alpha: false });
@@ -389,15 +403,27 @@ export class SkyRenderer {
     return true;
   }
 
+  /*
+   * Ustawia projekcję pod podany widok, bez rysowania klatki.
+   *
+   * Przybliżanie kółkiem potrzebuje tylko odpowiedzi, jaki kierunek nieba leży pod
+   * kursorem. Wcześniej brało ją z pełnego rysowania, do czterech razy na każde
+   * zdarzenie kółka, a pętla klatek i tak rysowała potem tę samą klatkę jeszcze raz.
+   */
+  setProjectionView(view: SkyView): void {
+    const { projection } = this;
+    projection.azimuth = view.azimuth;
+    projection.altitude = view.altitude;
+    projection.fov = view.fov;
+    projection.update(this.width, this.height);
+  }
+
   render(): void {
     const started = performance.now();
-    const { ctx, projection, input } = this;
+    const { ctx, input } = this;
     if (this.width === 0 || this.height === 0) return;
 
-    projection.azimuth = input.view.azimuth;
-    projection.altitude = input.view.altitude;
-    projection.fov = input.view.fov;
-    projection.update(this.width, this.height);
+    this.setProjectionView(input.view);
 
     this.targets.length = 0;
     this.labelGrid.fill(0);
@@ -614,7 +640,7 @@ export class SkyRenderer {
     /* Tryb rozjaśniania, bo pas dodaje światła do tła nieba, a nie zastępuje go. */
     ctx.globalCompositeOperation = 'lighter';
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
+    ctx.imageSmoothingQuality = this.ruch ? 'medium' : 'high';
     ctx.drawImage(bufferCanvas, 0, 0, this.width, this.height);
     ctx.restore();
   }

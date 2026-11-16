@@ -40,10 +40,28 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
 }
 
 $pdo = polacz($config);
+/* Mniej więcej co pięćdziesiąte żądanie sprząta stare zapisy, patrz sprzatnij w db.php. */
+if (random_int(1, 50) === 1) {
+    sprzatnij($pdo);
+}
 $sciezka = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
-$sciezka = '/' . trim(str_replace('/api', '', $sciezka), '/');
+/* Zdejmujemy tylko początkowe /api. Wcześniej str_replace wycinał ten ciąg z każdego
+ * miejsca ścieżki, więc odwołanie do obiektu zawierające „/api” zmieniało się po cichu. */
+$sciezka = '/' . trim((string) preg_replace('#^/api(?=/|$)#', '', $sciezka), '/');
 $metoda = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $ip = skrotIp($_SERVER['REMOTE_ADDR'] ?? '', $config['ip_salt']);
+
+/** Użytkownik w postaci, której oczekuje aplikacja, wspólnej dla /logowanie i /ja. */
+function postacUzytkownika(array $wiersz): array
+{
+    return [
+        'id' => $wiersz['id'],
+        'email' => $wiersz['email'],
+        'displayName' => $wiersz['display_name'],
+        'role' => $wiersz['role'],
+        'emailVerified' => ($wiersz['email_verified_at'] ?? null) !== null,
+    ];
+}
 
 function zapiszZdarzenie(PDO $pdo, ?string $userId, string $rodzaj, string $ip): void
 {
@@ -54,6 +72,9 @@ function zapiszZdarzenie(PDO $pdo, ?string $userId, string $rodzaj, string $ip):
 /* ---------------------------------------------------------------------- rejestracja */
 
 if ($sciezka === '/rejestracja' && $metoda === 'POST') {
+    /* Dziesięć zakładanych kont na godzinę z jednego adresu wystarcza rodzinie przy
+     * jednym łączu, a zatrzymuje skrypt zakładający konta hurtem. */
+    limitIp($pdo, $ip, ['rejestracja', 'rejestracja_zajety_adres'], 10, 60);
     $dane = cialoZadania();
     $email = trim((string) ($dane['email'] ?? ''));
     $haslo = (string) ($dane['password'] ?? '');
@@ -69,6 +90,14 @@ if ($sciezka === '/rejestracja' && $metoda === 'POST') {
     }
     if (mb_strlen($haslo) < 12) {
         blad(422, 'slabe_haslo', 'Hasło musi mieć co najmniej dwanaście znaków.');
+    }
+    /* Nazwa wyświetlana jest nieobowiązkowa w formularzu. Bez niej bierzemy część
+     * adresu przed małpą, a gdy ta jest za krótka, nazwę ogólną. */
+    if ($nazwa === '') {
+        $nazwa = mb_substr((string) strstr($email, '@', true), 0, 60);
+        if (mb_strlen($nazwa) < 2) {
+            $nazwa = 'Obserwator';
+        }
     }
     if (mb_strlen($nazwa) < 2 || mb_strlen($nazwa) > 60) {
         blad(422, 'zla_nazwa', 'Nazwa musi mieć od dwóch do sześćdziesięciu znaków.');
@@ -90,19 +119,24 @@ if ($sciezka === '/rejestracja' && $metoda === 'POST') {
             $znormalizowany,
             $nazwa,
             /*
-             * Argon2id z parametrami mocniejszymi od domyślnych. Nigdy zwykły skrót:
+             * Argon2id, a bez niego bcrypt (skrotHasla w db.php). Nigdy zwykły skrót:
              * sha256 i podobne są zaprojektowane, żeby liczyć się szybko, a przy hasłach
              * chodzi o dokładną odwrotność. Karta graficzna liczy miliardy skrótów sha256
              * na sekundę i tysiące skrótów argon2id, i na tym polega cała różnica.
              */
-            password_hash($haslo, PASSWORD_ARGON2ID, [
-                'memory_cost' => 65536,
-                'time_cost' => 3,
-                'threads' => 4,
-            ]),
+            skrotHasla($haslo),
         ]);
         zapiszZdarzenie($pdo, $id, 'rejestracja', $ip);
-        /* Tu wysyła się wiadomość z żetonem potwierdzającym, patrz server/api.md. */
+
+        /* Założenie konta jest przyjęciem regulaminu i zapoznaniem się z polityką,
+         * o czym mówi zdanie pod przyciskiem. Zapisujemy to z numerem wersji, którą
+         * widział użytkownik, żeby przy zmianie dokumentów było wiadomo, kto na co przystał. */
+        $wersja = mb_substr((string) ($dane['documentsVersion'] ?? ''), 0, 20);
+        if ($wersja !== '') {
+            $zgoda = $pdo->prepare('INSERT INTO consents (user_id, document, version, ip_hash) VALUES (?, ?, ?, ?)');
+            $zgoda->execute([$id, 'regulamin', $wersja, $ip]);
+            $zgoda->execute([$id, 'prywatnosc', $wersja, $ip]);
+        }
     } else {
         zapiszZdarzenie($pdo, null, 'rejestracja_zajety_adres', $ip);
     }
@@ -118,6 +152,8 @@ if ($sciezka === '/rejestracja' && $metoda === 'POST') {
 /* ------------------------------------------------------------------------ logowanie */
 
 if ($sciezka === '/logowanie' && $metoda === 'POST') {
+    /* Trzydzieści nieudanych prób w kwadrans z jednego adresu, niezależnie od konta. */
+    limitIp($pdo, $ip, ['logowanie_nieudane'], 30, 15);
     $dane = cialoZadania();
     $email = mb_strtolower(trim((string) ($dane['email'] ?? '')));
     $haslo = (string) ($dane['password'] ?? '');
@@ -141,8 +177,7 @@ if ($sciezka === '/logowanie' && $metoda === 'POST') {
      * istniejącym po kilkuset milisekundach potrzebnych na argon2id. Różnica jest
      * mierzalna i wystarczyłaby do sprawdzenia, kto ma tu konto, bez znajomości hasła.
      */
-    $skrot = $uzytkownik['password_hash']
-        ?? '$argon2id$v=19$m=65536,t=3,p=4$YXN0cm96ZW5pdGR1bW15$0000000000000000000000000000000000000000000';
+    $skrot = $uzytkownik['password_hash'] ?? skrotZastepczy();
     $pasuje = password_verify($haslo, $skrot);
 
     if (!$uzytkownik || !$pasuje) {
@@ -161,9 +196,9 @@ if ($sciezka === '/logowanie' && $metoda === 'POST') {
 
     /* Skrót policzony starszymi parametrami przeliczamy przy okazji udanego logowania.
      * To jedyna chwila, w której znamy hasło jawnie i możemy to zrobić. */
-    if (password_needs_rehash($skrot, PASSWORD_ARGON2ID, ['memory_cost' => 65536, 'time_cost' => 3, 'threads' => 4])) {
+    if (wymagaPrzeliczenia($skrot)) {
         $pdo->prepare('UPDATE users SET password_hash = ? WHERE id = ?')
-            ->execute([password_hash($haslo, PASSWORD_ARGON2ID, ['memory_cost' => 65536, 'time_cost' => 3, 'threads' => 4]), $uzytkownik['id']]);
+            ->execute([skrotHasla($haslo), $uzytkownik['id']]);
     }
 
     $pdo->prepare('UPDATE users SET failed_attempts = 0, locked_until = NULL, last_login_at = NOW() WHERE id = ?')
@@ -171,9 +206,11 @@ if ($sciezka === '/logowanie' && $metoda === 'POST') {
     zalozSesje($pdo, $config, $uzytkownik['id']);
     zapiszZdarzenie($pdo, $uzytkownik['id'], 'logowanie', $ip);
 
-    $stmt = $pdo->prepare('SELECT id, email, display_name, role FROM users WHERE id = ?');
+    $stmt = $pdo->prepare('SELECT id, email, display_name, role, email_verified_at FROM users WHERE id = ?');
     $stmt->execute([$uzytkownik['id']]);
-    odpowiedz(200, ['ok' => true, 'user' => $stmt->fetch()]);
+    /* Ta sama postać co w /ja. Wcześniej szła tu surowa kolumna display_name, a aplikacja
+     * czyta displayName, więc po zalogowaniu zamiast nazwy pokazywała adres poczty. */
+    odpowiedz(200, ['ok' => true, 'user' => postacUzytkownika($stmt->fetch())]);
 }
 
 /* ----------------------------------------------------------------------- wylogowanie */
@@ -190,13 +227,7 @@ if ($sciezka === '/ja' && $metoda === 'GET') {
     if ($uzytkownik === null) {
         odpowiedz(200, ['user' => null]);
     }
-    odpowiedz(200, ['user' => [
-        'id' => $uzytkownik['id'],
-        'email' => $uzytkownik['email'],
-        'displayName' => $uzytkownik['display_name'],
-        'role' => $uzytkownik['role'],
-        'emailVerified' => $uzytkownik['email_verified_at'] !== null,
-    ]]);
+    odpowiedz(200, ['user' => postacUzytkownika($uzytkownik)]);
 }
 
 /* ---------------------------------------------------------------------- zmiana hasła */
@@ -206,6 +237,10 @@ if ($sciezka === '/haslo/zmiana' && $metoda === 'POST') {
     $dane = cialoZadania();
     $obecne = (string) ($dane['currentPassword'] ?? '');
     $nowe = (string) ($dane['nextPassword'] ?? '');
+
+    /* Pięć nieudanych zmian na kwadrans. Przejęta sesja nie może służyć do zgadywania
+     * obecnego hasła bez ograniczeń. */
+    limitIp($pdo, $ip, ['zmiana_hasla_nieudana'], 5, 15);
 
     if (mb_strlen($nowe) < 12) {
         blad(422, 'slabe_haslo', 'Nowe hasło musi mieć co najmniej dwanaście znaków.');
@@ -219,7 +254,7 @@ if ($sciezka === '/haslo/zmiana' && $metoda === 'POST') {
     }
 
     $pdo->prepare('UPDATE users SET password_hash = ? WHERE id = ?')->execute([
-        password_hash($nowe, PASSWORD_ARGON2ID, ['memory_cost' => 65536, 'time_cost' => 3, 'threads' => 4]),
+        skrotHasla($nowe),
         $uzytkownik['id'],
     ]);
 
@@ -239,22 +274,44 @@ if ($sciezka === '/haslo/zmiana' && $metoda === 'POST') {
 /* ------------------------------------------------------------------ odzyskanie hasła */
 
 if ($sciezka === '/haslo/reset' && $metoda === 'POST') {
+    /* Pięć próśb na godzinę z jednego adresu. Bez limitu ten punkt służyłby do zasypywania
+     * cudzej skrzynki wiadomościami z naszej domeny. */
+    limitIp($pdo, $ip, ['reset_hasla_zamowiony', 'reset_hasla_nieznany'], 5, 60);
     $dane = cialoZadania();
     $email = mb_strtolower(trim((string) ($dane['email'] ?? '')));
 
-    $stmt = $pdo->prepare('SELECT id FROM users WHERE email_normalized = ? AND deleted_at IS NULL');
+    $stmt = $pdo->prepare('SELECT id, email FROM users WHERE email_normalized = ? AND deleted_at IS NULL');
     $stmt->execute([$email]);
-    $id = $stmt->fetchColumn();
+    $konto = $stmt->fetch();
 
-    if ($id) {
+    if ($konto) {
         $zeton = bin2hex(random_bytes(32));
+        /* Nowa prośba unieważnia poprzednie odnośniki tego konta. */
+        $pdo->prepare("UPDATE tokens SET used_at = NOW() WHERE user_id = ? AND purpose = 'reset' AND used_at IS NULL")
+            ->execute([$konto['id']]);
         $pdo->prepare(
             'INSERT INTO tokens (id, user_id, purpose, token_hash, expires_at)
              VALUES (?, ?, ?, ?, NOW() + INTERVAL 1 HOUR)',
-        )->execute([uuid(), $id, 'reset', hash('sha256', $zeton)]);
-        zapiszZdarzenie($pdo, (string) $id, 'reset_hasla_zamowiony', $ip);
-        /* Tu wysyła się wiadomość z odnośnikiem zawierającym $zeton. Sam żeton nie trafia
-         * do bazy jawnie i nie wraca w odpowiedzi: jedyną drogą do niego jest poczta. */
+        )->execute([uuid(), $konto['id'], 'reset', hash('sha256', $zeton)]);
+        zapiszZdarzenie($pdo, (string) $konto['id'], 'reset_hasla_zamowiony', $ip);
+
+        /* Sam żeton nie trafia do bazy jawnie i nie wraca w odpowiedzi: jedyną drogą
+         * do niego jest ta wiadomość. Aplikacja używa adresów z krzyżykiem. */
+        $odnosnik = $config['origin'] . '/#/konto?reset=' . $zeton;
+        wyslijMail(
+            $config,
+            $konto['email'],
+            'AstroZenit: ustawienie nowego hasła',
+            "Cześć,\n\n"
+            . "ktoś poprosił o nowe hasło do konta w AstroZenicie założonego na ten adres. "
+            . "Jeśli to Ty, otwórz odnośnik i ustaw nowe hasło:\n\n"
+            . $odnosnik . "\n\n"
+            . "Odnośnik działa przez godzinę i tylko raz. Jeśli to nie Ty, zignoruj tę wiadomość, "
+            . "hasło zostanie bez zmian.\n\n"
+            . "AstroZenit\n" . $config['origin'] . "\n",
+        );
+    } else {
+        zapiszZdarzenie($pdo, null, 'reset_hasla_nieznany', $ip);
     }
 
     /*
@@ -264,25 +321,83 @@ if ($sciezka === '/haslo/reset' && $metoda === 'POST') {
     odpowiedz(200, ['ok' => true]);
 }
 
+/* --------------------------------------------------------- nowe hasło z odnośnika */
+
+if ($sciezka === '/haslo/nowe' && $metoda === 'POST') {
+    limitIp($pdo, $ip, ['reset_hasla_zly_zeton'], 10, 60);
+    $dane = cialoZadania();
+    $zeton = (string) ($dane['token'] ?? '');
+    $nowe = (string) ($dane['password'] ?? '');
+
+    if (mb_strlen($nowe) < 12) {
+        blad(422, 'slabe_haslo', 'Hasło musi mieć co najmniej dwanaście znaków.');
+    }
+
+    $stmt = $pdo->prepare(
+        "SELECT t.id, t.user_id FROM tokens t
+         JOIN users u ON u.id = t.user_id
+         WHERE t.token_hash = ? AND t.purpose = 'reset' AND t.used_at IS NULL
+           AND t.expires_at > NOW() AND u.deleted_at IS NULL",
+    );
+    $stmt->execute([hash('sha256', $zeton)]);
+    $wiersz = $stmt->fetch();
+    if (!$wiersz) {
+        zapiszZdarzenie($pdo, null, 'reset_hasla_zly_zeton', $ip);
+        blad(400, 'zly_zeton', 'Odnośnik wygasł albo został już użyty. Poproś o nowy.');
+    }
+
+    $pdo->prepare('UPDATE tokens SET used_at = NOW() WHERE id = ?')->execute([$wiersz['id']]);
+    $pdo->prepare('UPDATE users SET password_hash = ?, failed_attempts = 0, locked_until = NULL WHERE id = ?')
+        ->execute([skrotHasla($nowe), $wiersz['user_id']]);
+    /* Odzyskanie hasła wylogowuje wszędzie. Ktoś, kto znał stare hasło, traci dostęp. */
+    $pdo->prepare('UPDATE sessions SET revoked_at = NOW() WHERE user_id = ? AND revoked_at IS NULL')
+        ->execute([$wiersz['user_id']]);
+    zapiszZdarzenie($pdo, $wiersz['user_id'], 'reset_hasla', $ip);
+    odpowiedz(200, ['ok' => true]);
+}
+
 /* -------------------------------------------------------------------------- ulubione */
 
 if ($sciezka === '/ulubione' && $metoda === 'GET') {
     $uzytkownik = wymagajZalogowania($pdo);
     $stmt = $pdo->prepare(
-        'SELECT object_ref AS ref, label, kind, note, observed_at AS observedAt, created_at AS createdAt
+        'SELECT object_ref AS ref, label, kind, note,
+                UNIX_TIMESTAMP(observed_at) AS observedAt, UNIX_TIMESTAMP(created_at) AS createdAt
          FROM favourites WHERE user_id = ? ORDER BY created_at DESC LIMIT 500',
     );
     $stmt->execute([$uzytkownik['id']]);
-    odpowiedz(200, ['items' => $stmt->fetchAll()]);
+    /* Aplikacja liczy czas w milisekundach od 1970, tak jak Date.now(). */
+    $pozycje = array_map(static fn (array $w): array => [
+        'ref' => $w['ref'],
+        'label' => $w['label'],
+        'kind' => $w['kind'],
+        'note' => $w['note'],
+        'observedAt' => $w['observedAt'] === null ? null : (int) $w['observedAt'] * 1000,
+        'createdAt' => (int) $w['createdAt'] * 1000,
+    ], $stmt->fetchAll());
+    odpowiedz(200, ['items' => $pozycje]);
 }
 
 if (preg_match('#^/ulubione/(.+)$#', $sciezka, $dopasowanie) && $metoda === 'PUT') {
     $uzytkownik = wymagajZalogowania($pdo);
     $ref = urldecode($dopasowanie[1]);
-    if (!preg_match('/^[a-z]+:[a-z0-9_-]+$/', $ref)) {
+    /* Ten sam wzorzec co w schemacie. Identyfikatory obiektów mają wielkie litery
+     * i spacje, na przykład dso:M31 albo dso:NGC 7000. */
+    if (!preg_match('/^[a-z]+:[A-Za-z0-9 _.+-]{1,56}$/', $ref)) {
         blad(422, 'zle_odwolanie', 'Odwołanie do obiektu ma niepoprawną postać.');
     }
     $dane = cialoZadania();
+    $obserwacja = isset($dane['observedAt']) && is_numeric($dane['observedAt'])
+        ? gmdate('Y-m-d H:i:s', intdiv((int) $dane['observedAt'], 1000))
+        : null;
+
+    /* Limit listy jak w aplikacji. Nowa pozycja ponad limit nie wchodzi, istniejąca
+     * może się dalej zmieniać. */
+    $liczba = $pdo->prepare('SELECT COUNT(*) FROM favourites WHERE user_id = ? AND object_ref <> ?');
+    $liczba->execute([$uzytkownik['id'], $ref]);
+    if ((int) $liczba->fetchColumn() >= 500) {
+        blad(422, 'limit', 'Lista ma już pięćset pozycji.');
+    }
 
     /*
      * PUT, a nie POST, i to jest wybór, nie przypadek. Dodanie obiektu do listy jest
@@ -301,7 +416,7 @@ if (preg_match('#^/ulubione/(.+)$#', $sciezka, $dopasowanie) && $metoda === 'PUT
         mb_substr((string) ($dane['label'] ?? $ref), 0, 120),
         mb_substr((string) ($dane['kind'] ?? 'inne'), 0, 16),
         isset($dane['note']) ? mb_substr((string) $dane['note'], 0, 500) : null,
-        $dane['observedAt'] ?? null,
+        $obserwacja,
     ]);
     odpowiedz(200, ['ok' => true]);
 }

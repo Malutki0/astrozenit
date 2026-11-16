@@ -23,6 +23,11 @@
  * połączenie z serwerem. Lepiej powiedzieć, że logowanie jest chwilowo niedostępne.
  */
 
+import { LEGAL } from '@/config/legal';
+
+/* Same typy. auth.ts tworzy instancję tej klasy przy wczytaniu modułu, więc import
+ * wartości stąd do auth.ts zrobiłby krąg, w którym klasa bywa jeszcze niezdefiniowana.
+ * Siłę hasła sprawdza useAuth i formularz nowego hasła, zanim zawołają ten plik. */
 import type { AuthProvider, LoginResult, Role, Session } from './auth';
 
 interface ServerUser {
@@ -41,6 +46,27 @@ interface ServerError {
 /** Role z serwera przepuszczamy przez własną listę, żeby nie ufać cudzemu polu tekstowemu. */
 function toRole(value: string): Role {
   return value === 'admin' || value === 'czytelnik' ? value : 'czytelnik';
+}
+
+/* Konto rozpoznajemy po adresie poczty, bo nazwa wyświetlana może się powtarzać. Lista
+ * ulubionych w pamięci podręcznej przeglądarki też jest kluczowana tym adresem. */
+function sesjaZ(user: ServerUser): Session {
+  return {
+    login: user.email,
+    displayName: user.displayName || undefined,
+    role: toRole(user.role),
+    since: Date.now(),
+  };
+}
+
+/** Pozycja listy w postaci z server/api.md. Czasy w milisekundach, jak w aplikacji. */
+export interface ServerFavourite {
+  ref: string;
+  label: string;
+  kind: string;
+  note: string | null;
+  observedAt: number | null;
+  createdAt?: number;
 }
 
 export class RemoteAuthProvider implements AuthProvider {
@@ -83,15 +109,7 @@ export class RemoteAuthProvider implements AuthProvider {
         return { ok: false, reason: 'dane' };
       }
 
-      const user = result.data.user;
-      return {
-        ok: true,
-        session: {
-          login: user.displayName || user.email,
-          role: toRole(user.role),
-          since: Date.now(),
-        },
-      };
+      return { ok: true, session: sesjaZ(result.data.user) };
     } catch {
       /* Brak połączenia nie może otwierać drogi na skróty. */
       return { ok: false, reason: 'dane' };
@@ -105,7 +123,9 @@ export class RemoteAuthProvider implements AuthProvider {
     try {
       const result = await this.call('/api/haslo/zmiana', {
         method: 'POST',
-        body: JSON.stringify({ currentPassword, password: nextPassword }),
+        /* Nazwa pola z server/api.md. Wcześniej szło tu „password”, serwer widział puste
+         * nowe hasło i każda zmiana kończyła się komunikatem o za krótkim haśle. */
+        body: JSON.stringify({ currentPassword, nextPassword }),
       });
       if (result.ok) return { ok: true };
       return {
@@ -131,43 +151,115 @@ export class RemoteAuthProvider implements AuthProvider {
     }
   }
 
-  /** Rejestracja nowego konta. Nie loguje: konto trzeba najpierw potwierdzić adresem poczty. */
+  /*
+   * Rejestracja nowego konta, a po niej od razu logowanie.
+   *
+   * Serwer nie wysyła wiadomości z potwierdzeniem adresu, a konto niepotwierdzone może
+   * się logować (server/api.md), więc nie ma powodu kazać czekać. Serwer odpowiada tak
+   * samo, gdy adres jest zajęty, żeby nie zdradzać, kto ma konto. Wtedy logowanie nowym
+   * hasłem się nie uda i mówimy o tym bez wskazywania przyczyny.
+   */
   async register(
     email: string,
     password: string,
     displayName: string,
-  ): Promise<{ ok: true } | { ok: false; reason: string }> {
+  ): Promise<{ ok: true; session?: Session } | { ok: false; reason: string }> {
     try {
       const result = await this.call('/api/rejestracja', {
         method: 'POST',
-        body: JSON.stringify({ email: email.trim(), password, displayName: displayName.trim() }),
+        body: JSON.stringify({
+          email: email.trim(),
+          password,
+          displayName: displayName.trim(),
+          documentsVersion: LEGAL.version,
+        }),
       });
-      if (result.ok) return { ok: true };
-      return { ok: false, reason: result.body.message ?? 'Nie udało się założyć konta.' };
+      if (!result.ok) {
+        return { ok: false, reason: result.body.message ?? 'Nie udało się założyć konta.' };
+      }
+      const zalogowanie = await this.login(email, password);
+      if (zalogowanie.ok) return { ok: true, session: zalogowanie.session };
+      return {
+        ok: false,
+        reason:
+          'Nie udało się zalogować na nowe konto. Jeśli ten adres ma już konto, zaloguj się albo ustaw nowe hasło.',
+      };
     } catch {
       return { ok: false, reason: 'Brak połączenia z serwerem.' };
     }
   }
 
   /** Prośba o odzyskanie hasła. Odpowiedź jest zawsze taka sama, żeby nie zdradzać, kto ma konto. */
-  async requestReset(email: string): Promise<void> {
-    await this.call('/api/haslo/reset', {
-      method: 'POST',
-      body: JSON.stringify({ email: email.trim() }),
-    }).catch(() => undefined);
+  async requestReset(email: string): Promise<{ ok: true } | { ok: false; reason: string }> {
+    try {
+      const result = await this.call('/api/haslo/reset', {
+        method: 'POST',
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      if (result.ok) return { ok: true };
+      return { ok: false, reason: result.body.message ?? 'Nie udało się wysłać odnośnika.' };
+    } catch {
+      return { ok: false, reason: 'Brak połączenia z serwerem.' };
+    }
+  }
+
+  /** Nowe hasło z odnośnika wysłanego pocztą. */
+  async confirmReset(
+    token: string,
+    password: string,
+  ): Promise<{ ok: true } | { ok: false; reason: string }> {
+    try {
+      const result = await this.call('/api/haslo/nowe', {
+        method: 'POST',
+        body: JSON.stringify({ token, password }),
+      });
+      if (result.ok) return { ok: true };
+      return { ok: false, reason: result.body.message ?? 'Nie udało się ustawić hasła.' };
+    } catch {
+      return { ok: false, reason: 'Brak połączenia z serwerem.' };
+    }
+  }
+
+  /* ------------------------------------------------------------------ ulubione */
+
+  async listFavourites(): Promise<ServerFavourite[] | null> {
+    try {
+      const result = await this.call<{ items: ServerFavourite[] }>('/api/ulubione');
+      return result.ok ? result.data.items : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async putFavourite(item: ServerFavourite): Promise<boolean> {
+    try {
+      const result = await this.call(`/api/ulubione/${encodeURIComponent(item.ref)}`, {
+        method: 'PUT',
+        body: JSON.stringify(item),
+      });
+      return result.ok;
+    } catch {
+      return false;
+    }
+  }
+
+  async deleteFavourite(ref: string): Promise<boolean> {
+    try {
+      const result = await this.call(`/api/ulubione/${encodeURIComponent(ref)}`, {
+        method: 'DELETE',
+      });
+      return result.ok;
+    } catch {
+      return false;
+    }
   }
 
   /** Odtworzenie sesji po odświeżeniu strony. Ciasteczko jedzie samo. */
   async currentSession(): Promise<Session | null> {
     try {
-      const result = await this.call<{ user: ServerUser }>('/api/ja');
-      if (!result.ok) return null;
-      const user = result.data.user;
-      return {
-        login: user.displayName || user.email,
-        role: toRole(user.role),
-        since: Date.now(),
-      };
+      const result = await this.call<{ user: ServerUser | null }>('/api/ja');
+      if (!result.ok || !result.data.user) return null;
+      return sesjaZ(result.data.user);
     } catch {
       return null;
     }

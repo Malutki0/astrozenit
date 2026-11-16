@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 
 import { SkyCanvas } from '@/components/sky/SkyCanvas';
 import { CompassButton } from '@/components/sky/CompassButton';
@@ -221,11 +221,6 @@ function TopBar({ onSearch }: { onSearch: () => void }) {
       <div className={styles.brand}>
         <span className={styles.brandName}>AstroZenit</span>
         <span className={styles.brandDot} aria-hidden="true" />
-        {/* Znacznik wersji prowadzi do strony o projekcie, gdzie jest napisane, co znaczy
-          * beta i jak zgłosić błąd. Rolka zaprasza do pisania, więc droga musi być widoczna. */}
-        <Link to="/o-projekcie" className={styles.betaTag} title="Wersja beta: co to znaczy i jak zgłosić błąd">
-          beta
-        </Link>
       </div>
 
       <button

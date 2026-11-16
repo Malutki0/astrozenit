@@ -63,44 +63,6 @@
   align-self: center;
 }
 
-/*
- * Znacznik wersji beta. Drobny i w barwie akcentu przygaszonej, żeby nie konkurował
- * z nazwą, ale był widoczny od pierwszego wejścia. Odnośnik, bo prowadzi do strony,
- * która mówi, co beta znaczy i gdzie zgłosić błąd.
- */
-.betaTag {
-  align-self: center;
-  display: inline-flex;
-  align-items: center;
-  height: 17px;
-  padding: 0 6px;
-  border: 1px solid oklch(0.82 0.115 78 / 0.32);
-  border-radius: var(--radius-pill);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  line-height: 1;
-  color: var(--accent-dim);
-  text-decoration: none;
-  transition:
-    color var(--dur-hint) var(--ease-out),
-    border-color var(--dur-hint) var(--ease-out),
-    background-color var(--dur-hint) var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .betaTag:hover {
-    color: var(--accent);
-    border-color: oklch(0.82 0.115 78 / 0.55);
-    background: var(--accent-faint);
-  }
-}
-
-.betaTag:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
 /* Zgłoszenie błędu w pasku górnym tylko tam, gdzie jest na nie miejsce. Na telefonie
  * ta sama pozycja stoi w arkuszu Więcej, a na stronie o projekcie zawsze. */
 .reportButton {

@@ -4,6 +4,7 @@ import { Panel } from '@/components/shell/Panel';
 import { Chip, Icon, Stat } from '@/components/ui';
 import { MAP_ATTRIBUTION } from '@/components/map/TileMap';
 import { bugReportHref, safeHref, SITE } from '@/config/site';
+import { kontaNaSerwerze } from '@/lib/auth';
 import { weatherProvider } from '@/lib/weather/openMeteo';
 
 import type { SectionProps } from './shared';
@@ -150,22 +151,30 @@ export function AboutSection({ onClose }: SectionProps) {
 
         <div>
           <p className={styles.sectionTitle}>Zanim założysz konto</p>
-          <p className={styles.explainBody}>
-            AstroZenit liczy wszystko w Twojej przeglądarce, a serwer tylko podaje pliki strony.
-            Konta też żyją dziś w przeglądarce. Trwają prace nad wersją, w której konto będzie
-            na serwerze i ta sama lista obserwacyjna będzie dostępna na kilku urządzeniach. Poniżej jest opisane,
-            co ta zmiana oznacza, żeby nikt nie zakładał konta w fałszywym przekonaniu.
-          </p>
+          {kontaNaSerwerze ? (
+            <p className={styles.explainBody}>
+              AstroZenit liczy wszystko w Twojej przeglądarce. Serwer podaje pliki strony
+              i prowadzi konta, więc ta sama lista obserwacyjna jest dostępna na każdym
+              urządzeniu, na którym się zalogujesz. Poniżej jest opisane, co to oznacza.
+            </p>
+          ) : (
+            <p className={styles.explainBody}>
+              AstroZenit liczy wszystko w Twojej przeglądarce, a serwer tylko podaje pliki strony.
+              Konta też żyją dziś w przeglądarce. Trwają prace nad wersją, w której konto będzie
+              na serwerze i ta sama lista obserwacyjna będzie dostępna na kilku urządzeniach. Poniżej jest opisane,
+              co ta zmiana oznacza, żeby nikt nie zakładał konta w fałszywym przekonaniu.
+            </p>
+          )}
 
           <div className={styles.list}>
             <div className={styles.row}>
               <span className={styles.rowMain}>
-                <span className={styles.rowTitle}>Co trafi na serwer</span>
+                <span className={styles.rowTitle}>{kontaNaSerwerze ? 'Co trafia na serwer' : 'Co trafi na serwer'}</span>
                 <span className={styles.rowSub}>
-                  Adres poczty, nazwa widoczna dla innych, skrót hasła, daty logowań razem
-                  z adresem sieciowym i rodzajem przeglądarki, oraz treści, które sam dodasz.
-                  Nic więcej: mapa nieba, ustawienia warstw i miejsce obserwacji liczą się
-                  i zostają na Twoim urządzeniu.
+                  Adres poczty, nazwa wyświetlana, skrót hasła, lista ulubionych z notatkami,
+                  a do ochrony przed zgadywaniem haseł daty logowań z rodzajem przeglądarki
+                  i skrótem adresu sieciowego. Nic więcej: mapa nieba, ustawienia warstw
+                  i miejsce obserwacji liczą się i zostają na Twoim urządzeniu.
                 </span>
               </span>
             </div>
@@ -194,9 +203,9 @@ export function AboutSection({ onClose }: SectionProps) {
               <span className={styles.rowMain}>
                 <span className={styles.rowTitle}>Twoje prawa</span>
                 <span className={styles.rowSub}>
-                  Wgląd w swoje dane, poprawienie ich, pobranie w pliku i usunięcie konta
-                  razem z treściami. Usunięcie jest nieodwracalne i wykonywane bez pytania
-                  o powód. Wynika to z przepisów o ochronie danych osobowych i nie jest
+                  Wgląd w swoje dane, poprawienie ich, kopia w pliku na prośbę wysłaną mailem
+                  i usunięcie konta razem z listą, przyciskiem w zakładce Konto. Usunięcie
+                  jest nieodwracalne i wykonywane bez pytania o powód. Wynika to z przepisów o ochronie danych osobowych i nie jest
                   uprzejmością z naszej strony.
                 </span>
               </span>
@@ -206,8 +215,7 @@ export function AboutSection({ onClose }: SectionProps) {
                 <span className={styles.rowTitle}>Czego nie robimy</span>
                 <span className={styles.rowSub}>
                   Nie sprzedajemy ani nie udostępniamy danych, nie profilujemy zachowań,
-                  nie wysyłamy wiadomości innych niż potwierdzenie adresu i odzyskiwanie
-                  hasła. Do serwisu pogodowego trafiają wyłącznie współrzędne zaokrąglone
+                  nie wysyłamy wiadomości innych niż odnośnik do ustawienia nowego hasła. Do serwisu pogodowego trafiają wyłącznie współrzędne zaokrąglone
                   do około kilometra, bez żadnego identyfikatora.
                 </span>
               </span>

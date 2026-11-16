@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 
 import { Button, Chip, Field, IconButton } from '@/components/ui';
 import {
@@ -49,6 +49,7 @@ function LoginForm() {
   const [displayName, setDisplayName] = useState('');
   const [lockout, setLockout] = useState(() => lockoutSeconds());
   const [udane, setUdane] = useState<string | null>(null);
+  const [resetOtwarty, setResetOtwarty] = useState(false);
 
   /* Odliczanie blokady, żeby użytkownik widział, ile jeszcze zostało. */
   useEffect(() => {
@@ -116,14 +117,19 @@ function LoginForm() {
         </button>
       </div>
 
+      {/* Przy kontach na serwerze konto rozpoznaje adres poczty, bo tylko na niego da się
+        * wysłać odnośnik, gdy hasło wyleci z głowy. Lokalnie zostaje nazwa użytkownika. */}
       <Field
-        label="Nazwa użytkownika"
+        label={kontaNaSerwerze ? 'Adres e-mail' : 'Nazwa użytkownika'}
+        type={kontaNaSerwerze ? 'email' : undefined}
         value={loginName}
-        autoComplete="username"
+        autoComplete={kontaNaSerwerze ? 'email' : 'username'}
         hint={
-          tryb === 'rejestracja'
-            ? 'Od 3 do 32 znaków: małe litery, cyfry, kropka, kreska, podkreślenie.'
-            : undefined
+          tryb !== 'rejestracja'
+            ? undefined
+            : kontaNaSerwerze
+              ? 'Służy do logowania i do odnośnika, gdy zapomnisz hasła. Innych wiadomości nie wysyłamy.'
+              : 'Od 3 do 32 znaków: małe litery, cyfry, kropka, kreska, podkreślenie.'
         }
         onChange={(e) => {
           setLoginName(e.target.value);
@@ -177,7 +183,7 @@ function LoginForm() {
         />
       )}
 
-      <div>
+      <div style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap', alignItems: 'center' }}>
         <Button variant="primary" type="submit" loading={busy} disabled={!gotowe}>
           {busy
             ? 'Chwileczkę'
@@ -187,7 +193,21 @@ function LoginForm() {
                 ? `Odczekaj ${lockout} s`
                 : 'Zaloguj się'}
         </Button>
+        {tryb === 'logowanie' && authProvider.requestReset && (
+          <Button variant="ghost" type="button" onClick={() => setResetOtwarty((v) => !v)}>
+            Nie pamiętam hasła
+          </Button>
+        )}
       </div>
+
+      {tryb === 'rejestracja' && kontaNaSerwerze && (
+        <p className={styles.authNote}>
+          Zakładając konto, przyjmujesz <a href="#/regulamin">regulamin</a> i potwierdzasz, że
+          znasz <a href="#/prywatnosc">politykę prywatności</a>.
+        </p>
+      )}
+
+      {tryb === 'logowanie' && resetOtwarty && <ResetRequestForm poczatkowy={loginName} />}
 
       {udane && <p className={styles.authOk}>{udane}</p>}
 
@@ -206,6 +226,111 @@ function LoginForm() {
         </p>
       )}
 
+    </form>
+  );
+}
+
+/*
+ * Prośba o odnośnik do nowego hasła.
+ *
+ * Osobny formularz, a nie pole w formularzu logowania, bo jego przycisk wysyła pocztę,
+ * a Enter w polu hasła ma logować. Odpowiedź jest zawsze ta sama, żeby nie zdradzać,
+ * czy pod tym adresem jest konto.
+ */
+function ResetRequestForm({ poczatkowy }: { poczatkowy: string }) {
+  const [email, setEmail] = useState(poczatkowy);
+  const [busy, setBusy] = useState(false);
+  const [wynik, setWynik] = useState<{ ok: boolean; tekst: string } | null>(null);
+
+  const wyslij = async () => {
+    if (!authProvider.requestReset) return;
+    setBusy(true);
+    const result = await authProvider.requestReset(email);
+    setBusy(false);
+    setWynik(
+      result.ok
+        ? {
+            ok: true,
+            tekst:
+              'Jeśli pod tym adresem jest konto, przyszedł na niego odnośnik do ustawienia nowego hasła. Działa przez godzinę. Zajrzyj też do spamu.',
+          }
+        : { ok: false, tekst: result.reason },
+    );
+  };
+
+  return (
+    <div className={styles.editor}>
+      <Field
+        label="Adres e-mail konta"
+        type="email"
+        value={email}
+        autoComplete="email"
+        onChange={(e) => {
+          setEmail(e.target.value);
+          setWynik(null);
+        }}
+        error={wynik && !wynik.ok ? wynik.tekst : undefined}
+      />
+      <div>
+        <Button type="button" loading={busy} disabled={!email.includes('@')} onClick={() => void wyslij()}>
+          Wyślij odnośnik
+        </Button>
+      </div>
+      {wynik?.ok && <p className={styles.authOk}>{wynik.tekst}</p>}
+    </div>
+  );
+}
+
+/* Nowe hasło po wejściu z odnośnika w wiadomości. Żeton jest w adresie strony. */
+function NewPasswordForm({ token, onDone }: { token: string; onDone: (tekst: string) => void }) {
+  const [haslo, setHaslo] = useState('');
+  const [haslo2, setHaslo2] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [blad, setBlad] = useState<string | null>(null);
+  const problem = haslo ? passwordProblems(haslo) : null;
+  const niezgodne = haslo2.length > 0 && haslo !== haslo2;
+
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!authProvider.confirmReset) return;
+    setBusy(true);
+    const result = await authProvider.confirmReset(token, haslo);
+    setBusy(false);
+    if (result.ok) onDone('Hasło zmienione. Zaloguj się nowym hasłem.');
+    else setBlad(result.reason);
+  };
+
+  return (
+    <form className={styles.editor} onSubmit={submit}>
+      <p className={styles.eyebrow}>Nowe hasło</p>
+      <Field
+        label="Nowe hasło"
+        type="password"
+        value={haslo}
+        autoComplete="new-password"
+        hint="Co najmniej 12 znaków, w tym mała i wielka litera, cyfra oraz znak specjalny."
+        error={problem ?? undefined}
+        onChange={(e) => {
+          setHaslo(e.target.value);
+          setBlad(null);
+        }}
+      />
+      <Field
+        label="Powtórz nowe hasło"
+        type="password"
+        value={haslo2}
+        autoComplete="new-password"
+        error={niezgodne ? 'Hasła się różnią.' : (blad ?? undefined)}
+        onChange={(e) => {
+          setHaslo2(e.target.value);
+          setBlad(null);
+        }}
+      />
+      <div>
+        <Button variant="primary" type="submit" loading={busy} disabled={!haslo || Boolean(problem) || haslo !== haslo2}>
+          Ustaw hasło
+        </Button>
+      </div>
     </form>
   );
 }
@@ -361,6 +486,9 @@ export function AccountPage() {
   const session = useAuthStore((s) => s.session);
   const logout = useAuthStore((s) => s.logout);
   const [stats, setStats] = useState<{ posts: number; bytes: number } | null>(null);
+  const [params, setParams] = useSearchParams();
+  const zetonResetu = params.get('reset');
+  const [poResecie, setPoResecie] = useState<string | null>(null);
 
   useEffect(() => {
     if (!session) return;
@@ -383,11 +511,17 @@ export function AccountPage() {
               * z tego wniosek, że coś się popsuło.
               */}
             <p className={styles.lede}>
-              {!session
-                ? 'Konto służy do zbierania obiektów w Ulubionych. Zapisuje się tylko w tej przeglądarce, a reszta serwisu działa bez niego.'
-                : session.role === 'admin'
-                  ? 'Masz dostęp do panelu redakcyjnego. Sesja kończy się po zamknięciu karty albo po ośmiu godzinach.'
-                  : 'Konto czytelnika: zbierasz obiekty w Ulubionych. Sesja kończy się po zamknięciu karty.'}
+              {kontaNaSerwerze
+                ? !session
+                  ? 'Konto służy do zbierania obiektów w Ulubionych i działa na każdym urządzeniu, na którym się zalogujesz. Reszta serwisu działa bez niego.'
+                  : session.role === 'admin'
+                    ? 'Masz dostęp do panelu redakcyjnego. Zostajesz zalogowany przez trzydzieści dni albo do wylogowania.'
+                    : 'Konto czytelnika: zbierasz obiekty w Ulubionych. Zostajesz zalogowany przez trzydzieści dni albo do wylogowania.'
+                : !session
+                  ? 'Konto służy do zbierania obiektów w Ulubionych. Zapisuje się tylko w tej przeglądarce, a reszta serwisu działa bez niego.'
+                  : session.role === 'admin'
+                    ? 'Masz dostęp do panelu redakcyjnego. Sesja kończy się po zamknięciu karty albo po ośmiu godzinach.'
+                    : 'Konto czytelnika: zbierasz obiekty w Ulubionych. Sesja kończy się po zamknięciu karty.'}
             </p>
           </div>
           <div className={styles.actions}>
@@ -400,10 +534,12 @@ export function AccountPage() {
             <div className={styles.accountCard}>
               <div className={styles.accountRow}>
                 <span className={styles.accountAvatar} aria-hidden="true">
-                  {session.login.slice(0, 1).toUpperCase()}
+                  {(session.displayName ?? session.login).slice(0, 1).toUpperCase()}
                 </span>
                 <div style={{ minWidth: 0 }}>
-                  <p className={styles.accountName}>{displayNameOf(session.login) ?? session.login}</p>
+                  <p className={styles.accountName}>
+                    {session.displayName ?? displayNameOf(session.login) ?? session.login}
+                  </p>
                   <p className={styles.accountMeta}>
                     Zalogowano {formatDateFull(new Date(session.since))} o {formatTime(new Date(session.since))}
                   </p>
@@ -447,8 +583,19 @@ export function AccountPage() {
               </div>
             )}
           </div>
+        ) : zetonResetu && authProvider.confirmReset ? (
+          <NewPasswordForm
+            token={zetonResetu}
+            onDone={(tekst) => {
+              setPoResecie(tekst);
+              /* Żeton jest jednorazowy, więc zdejmujemy go z adresu, żeby nie został
+               * w historii przeglądarki ani w skopiowanym odnośniku. */
+              setParams({}, { replace: true });
+            }}
+          />
         ) : (
           <div className={styles.editor}>
+            {poResecie && <p className={styles.authOk}>{poResecie}</p>}
             <LoginForm />
           </div>
         )}

@@ -30,10 +30,13 @@ import { SupabaseAuthProvider } from './authSupabase';
 export type Role = 'gosc' | 'czytelnik' | 'admin';
 
 export interface Session {
+  /** Identyfikator konta: nazwa użytkownika lokalnie, adres poczty przy kontach na serwerze. */
   login: string;
   role: Role;
   /** Chwila zalogowania, w milisekundach. */
   since: number;
+  /** Nazwa wyświetlana z serwera. Lokalnie nazwa leży przy koncie, patrz displayNameOf. */
+  displayName?: string;
 }
 
 export interface Credentials {
@@ -202,6 +205,16 @@ export interface AuthProvider {
    * Opcjonalne, bo dostawca, który go nie ma, po prostu nie pokaże przycisku.
    */
   deleteAccount?(password: string): Promise<{ ok: true } | { ok: false; reason: string }>;
+  /* Poniższe ma tylko dostawca z serwerem. Lokalnie nie ma czego unieważniać ani
+   * dokąd wysłać odnośnika, więc interfejs po prostu nie pokazuje tych opcji. */
+  /** Unieważnia sesję na serwerze, nie tylko w karcie. */
+  logout?(): Promise<void>;
+  /** Odtwarza sesję z ciasteczka po otwarciu strony. Null, gdy sesji nie ma albo wygasła. */
+  currentSession?(): Promise<Session | null>;
+  /** Wysyła odnośnik do ustawienia nowego hasła. Odpowiedź nie zdradza, czy konto istnieje. */
+  requestReset?(email: string): Promise<{ ok: true } | { ok: false; reason: string }>;
+  /** Ustawia nowe hasło na podstawie żetonu z odnośnika. */
+  confirmReset?(token: string, password: string): Promise<{ ok: true } | { ok: false; reason: string }>;
 }
 
 /** Sprawdzanie hasła na urządzeniu użytkownika. Domyślne, dopóki nie ma serwera. */

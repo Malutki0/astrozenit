@@ -216,11 +216,12 @@ export class SupabaseAuthProvider implements AuthProvider {
   }
 
   /** Prośba o odzyskanie hasła. Odpowiedź jest zawsze taka sama, żeby nie zdradzać, kto ma konto. */
-  async requestReset(email: string): Promise<void> {
+  async requestReset(email: string): Promise<{ ok: true }> {
     await this.wywolaj('/auth/v1/recover', {
       method: 'POST',
       body: JSON.stringify({ email: email.trim().toLowerCase() }),
     }).catch(() => undefined);
+    return { ok: true };
   }
 
   async logout(): Promise<void> {

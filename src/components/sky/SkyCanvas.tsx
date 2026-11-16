@@ -27,6 +27,8 @@ interface Props {
 const BRAK_SATELITOW: never[] = [];
 
 const KEY_PAN_DEG = 4;
+/* Dwie zmiany kadru bliżej niż w tym odstępie traktujemy jako ruch ciągły. */
+const RUCH_MS = 250;
 const KEY_ZOOM_FACTOR = 1.18;
 
 export function SkyCanvas({ catalog, onRendererReady }: Props) {
@@ -49,6 +51,9 @@ export function SkyCanvas({ catalog, onRendererReady }: Props) {
    * na sekundę byłoby czystą stratą.
    */
   const wybiegRef = useRef({ az: 0, alt: 0, czas: 0 });
+  /* Chwila ostatniego gestu, który porusza kadrem. Pętla klatek rozpoznaje po niej ruch
+   * już w pierwszej klatce gestu, zanim zobaczy dwie zmiany widoku pod rząd. */
+  const ostatniGestRef = useRef(-Infinity);
 
 
   /* Renderer tworzymy raz. Kolejne zmiany stanu wpychamy do niego w pętli klatek,
@@ -126,6 +131,10 @@ export function SkyCanvas({ catalog, onRendererReady }: Props) {
       satelity: unknown;
       czas: number;
     } = { sygnatura: '', layers: null, location: null, selected: null, satelity: null, czas: 0 };
+    /* Chwila ostatniej narysowanej zmiany i to, czy ta klatka szła w trybie ruchu.
+     * Po zatrzymaniu rysujemy jeszcze jedną klatkę w pełnej jakości (SkyRenderer.ruch). */
+    let ostatniaZmiana = -Infinity;
+    let klatkaWRuchu = false;
 
     const loop = () => {
       const now = performance.now();
@@ -237,6 +246,16 @@ export function SkyCanvas({ catalog, onRendererReady }: Props) {
           timeScale: state.live ? 1 : state.timeScale,
           satellites: satelity,
         });
+        const wRuchu = now - Math.max(ostatniaZmiana, ostatniGestRef.current) < RUCH_MS;
+        ostatniaZmiana = now;
+        klatkaWRuchu = wRuchu;
+        renderer.ruch = wRuchu;
+        renderer.render();
+      } else if (klatkaWRuchu && now - ostatniaZmiana > RUCH_MS) {
+        /* Obraz stanął. Ostatnia klatka ruchu szła z prostszym wygładzaniem,
+         * więc rysujemy ją jeszcze raz w pełnej jakości. */
+        klatkaWRuchu = false;
+        renderer.ruch = false;
         renderer.render();
       }
 
@@ -305,44 +324,34 @@ export function SkyCanvas({ catalog, onRendererReady }: Props) {
    * zmieniamy pole widzenia, a potem obracamy kadr tak, żeby ten sam punkt wrócił
    * pod wskaźnik. Kilka przebiegów wystarcza, bo poprawka szybko maleje.
    */
-  const zoomAt = useCallback(
-    (factor: number, x: number, y: number) => {
-      const renderer = rendererRef.current;
-      if (!renderer) return;
-      const store = useSkyStore.getState();
-      const before = renderer.screenToAltAz(x, y);
-      const nextFov = clampFov(store.view.fov * factor);
-      if (nextFov === store.view.fov) return;
-      store.setView({ fov: nextFov });
+  const zoomAt = useCallback((factor: number, x: number, y: number) => {
+    const renderer = rendererRef.current;
+    if (!renderer) return;
+    const store = useSkyStore.getState();
+    /* Projekcja z bieżącego stanu, a nie z ostatniej narysowanej klatki. Kilka zdarzeń
+     * kółka potrafi przyjść między dwiema klatkami i każde musi liczyć od poprzedniego. */
+    renderer.setProjectionView(store.view);
+    const before = renderer.screenToAltAz(x, y);
+    const nextFov = clampFov(store.view.fov * factor);
+    if (nextFov === store.view.fov) return;
+    store.setView({ fov: nextFov });
+    ostatniGestRef.current = performance.now();
 
-      for (let i = 0; i < 4; i++) {
-        const current = useSkyStore.getState().view;
-        renderer.setInput({
-          date: store.date,
-          location: store.location,
-          view: current,
-          layers: store.layers,
-          magLimit: store.magLimit,
-          selected: store.selected,
-          reducedMotion,
-          timeScale: store.timeScale,
-          satellites: useSatelliteStore.getState().set?.satellites ?? [],
-        });
-        renderer.render();
-        const after = renderer.screenToAltAz(x, y);
-        let dAz = before.azimuth - after.azimuth;
-        if (dAz > 180) dAz -= 360;
-        if (dAz < -180) dAz += 360;
-        const dAlt = before.altitude - after.altitude;
-        if (Math.abs(dAz) < 0.01 && Math.abs(dAlt) < 0.01) break;
-        useSkyStore.getState().setView({
-          azimuth: wrapAzimuth(current.azimuth + dAz),
-          altitude: clampAltitude(current.altitude + dAlt, current.fov),
-        });
-      }
-    },
-    [reducedMotion],
-  );
+    for (let i = 0; i < 4; i++) {
+      const current = useSkyStore.getState().view;
+      renderer.setProjectionView(current);
+      const after = renderer.screenToAltAz(x, y);
+      let dAz = before.azimuth - after.azimuth;
+      if (dAz > 180) dAz -= 360;
+      if (dAz < -180) dAz += 360;
+      const dAlt = before.altitude - after.altitude;
+      if (Math.abs(dAz) < 0.01 && Math.abs(dAlt) < 0.01) break;
+      useSkyStore.getState().setView({
+        azimuth: wrapAzimuth(current.azimuth + dAz),
+        altitude: clampAltitude(current.altitude + dAlt, current.fov),
+      });
+    }
+  }, []);
 
   const onPointerDown = (event: React.PointerEvent<HTMLCanvasElement>) => {
     const { x, y } = relative(event);
@@ -391,6 +400,7 @@ export function SkyCanvas({ catalog, onRendererReady }: Props) {
       drag.moved += Math.abs(dx) + Math.abs(dy);
       drag.x = x;
       drag.y = y;
+      ostatniGestRef.current = performance.now();
 
       const store = useSkyStore.getState();
       const degPerPixel = store.view.fov / (canvasRef.current?.clientHeight || 800);
