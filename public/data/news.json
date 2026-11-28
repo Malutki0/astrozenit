@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27T15:12:35.742Z",
+  "updated": "2026-11-28T14:17:25.046Z",
   "sources": [
     {
       "label": "NASA Science",
@@ -18,6 +18,41 @@
     }
   ],
   "posts": [
+    {
+      "id": "apod-2026-11-28",
+      "title": "NASA Science",
+      "lead": "Get out your red/blue glasses and check out this stereo scene from Taurus-Littrow valley on the Moon! The color anaglyph features a detailed 3D view of Apollo 17's Lunar Rover in the foreground.",
+      "body": "",
+      "date": "2026-11-28T04:05:00.000Z",
+      "category": "wydarzenie",
+      "source": "https://apod.nasa.gov/apod/ap261128.html",
+      "sourceLabel": "NASA APOD",
+      "language": "en",
+      "image": "https://science.nasa.gov/wp-content/themes/nasa-child/assets/images/nasa-logo@2x.png",
+      "credit": "NASA"
+    },
+    {
+      "id": "nasa-1pzqcqg",
+      "title": "NASA, Partners’ Preps on Track for Sunday Space Station Cargo Launch",
+      "lead": "NASA, Northrop Grumman, and SpaceX continue to work toward the launch of Northrop Grumman’s next commercial resupply services mission to the International Space Station for the agency.",
+      "date": "2026-11-27T18:04:14.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/11/27/nasa-partners-preps-on-track-for-sunday-space-station-cargo-launch/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://images-assets.nasa.gov/image/iss074e0459132/iss074e0459132~large.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "astronet-13z9qj5",
+      "title": "Zostań Ambasadorem Edukacji Kosmicznej!",
+      "lead": "Metoda uczenia poprzez działanie jest myślą przewodnią Biura Edukacji Kosmicznej ESERO-Polska w Centrum Nauki Kopernik, wokół której orbitują wszystkie ich aktywności.",
+      "date": "2026-11-27T15:17:28.000Z",
+      "category": "odkrycie",
+      "source": "https://astronet.pl/wydarzenia/zostan-ambasadorem-edukacji-kosmicznej-2/?utm_source=rss&utm_medium=rss&utm_campaign=zostan-ambasadorem-edukacji-kosmicznej-2",
+      "sourceLabel": "AstroNET",
+      "language": "pl"
+    },
     {
       "id": "nasa-1lcpfqb",
       "title": "Artemis III Astronaut Andre Douglas Visits VAB",
@@ -115,30 +150,6 @@
       "body": ""
     },
     {
-      "id": "nasa-1sswsj7",
-      "title": "Cosmic Origins at AAS 249, Jan 2026",
-      "lead": "The 249th AAS meeting (joint with the Historical Astronomy Division) will be held 10–14 January 2027 in Salt Lake City at the Salt Palace Convention Center.",
-      "date": "2026-11-27T12:09:01.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/cosmic-origins-at-aas-249-jan-2026/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/astro/programs/physics-of-the-cosmos/events/2026/aas_jan2026/NASA_Science5.png?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-gt7wt2",
-      "title": "Fornax Initiative at AAS 249, January 2027",
-      "lead": "Cloud-Based Workflows for NASA Astrophysics Data. This Splinter will introduce astronomers to cloud-based workflows for discovering, accessing, visualizing, and analyzing NASA Astrophysics Data.",
-      "date": "2026-11-27T12:08:48.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/fornax-initiative-at-aas-249-january-2027/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JNP8W5NRMR5WD6MR37F9GEGK.png?w=1200&fit=clip",
-      "body": ""
-    },
-    {
       "id": "astronet-1x5s1pq",
       "title": "Nowa podstawa programowa z astronomii. Wywiad ze współautorem – Piotrem Łubisem",
       "lead": "Obrazek wyróżniający: Urania Wywiad przeprowadził Jakub Bartkowiak. Pełna wersja wywiadu na YouTube. Od 1 września 2027 roku do szkół ponadpodstawowych może wrócić astronomia jako osobny przedmiot do wyboru przez dyrektora.",
@@ -205,16 +216,6 @@
       "date": "2026-11-18T16:59:41.000Z",
       "category": "odkrycie",
       "source": "https://astronet.pl/wydarzenia/mlode-talenty-w-kosmosie-podsumowanie-nasa-space-apps-challenge-2026-w-stalowej-woli/?utm_source=rss&utm_medium=rss&utm_campaign=mlode-talenty-w-kosmosie-podsumowanie-nasa-space-apps-challenge-2026-w-stalowej-woli",
-      "sourceLabel": "AstroNET",
-      "language": "pl"
-    },
-    {
-      "id": "astronet-ux22vy",
-      "title": "Rozbłyski gwiazdy AT 2016blu wyjaśnione. Przyczyną obiekt zwarty",
-      "lead": "AT 2016blu to niestabilna gwiazda znajdująca się w galaktyce spiralnej NGC 4559 w gwiazdozbiorze Warkocza Bereniki, oddalonej od Ziemi o około 30 milionów lat świetlnych. Szacowana masa gwiazdy to około 33 masy Słońca.",
-      "date": "2026-11-17T20:45:53.000Z",
-      "category": "teleskop",
-      "source": "https://astronet.pl/astronomia/rozblyski-gwiazdy-at-2016blu-wyjasnione-przyczyna-obiekt-zwarty/?utm_source=rss&utm_medium=rss&utm_campaign=rozblyski-gwiazdy-at-2016blu-wyjasnione-przyczyna-obiekt-zwarty",
       "sourceLabel": "AstroNET",
       "language": "pl"
     }
