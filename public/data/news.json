@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T14:20:58.206Z",
+  "updated": "2026-11-30T17:02:58.960Z",
   "sources": [
     {
       "label": "NASA Science",
@@ -19,27 +19,92 @@
   ],
   "posts": [
     {
-      "id": "nasa-1csprd4",
-      "title": "NASA Rolls Toward Northrop Grumman CRS-25 Launch with Pad Arrival",
-      "lead": "The Northrop Grumman Cygnus XL spacecraft and SpaceX Falcon 9 rocket arrived at the launch pad on Saturday in preparation for the next cargo resupply flight for NASA to the International Space Station.",
-      "date": "2026-11-28T18:16:03.000Z",
+      "id": "nasa-88zcak",
+      "title": "ASTRA Initiative X-Ray Mission Concept Study",
+      "lead": "The First ASTRA Concept Entry is a Large X-Ray Strategic Mission",
+      "date": "2026-11-30T16:02:18.000Z",
       "category": "misja",
-      "source": "https://www.nasa.gov/blogs/spacestation/2026/11/28/nasa-rolls-toward-northrop-grumman-crs-25-launch-with-pad-arrival/",
+      "source": "https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/community/astra-initiative-x-ray-mission-concept-study/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://images-assets.nasa.gov/image/KSC-20260411-PH-FMX01_0002/KSC-20260411-PH-FMX01_0002~large.jpg?w=1200&fit=clip",
       "body": ""
     },
     {
-      "id": "nasa-1pzqcqg",
-      "title": "NASA, Partners’ Preps on Track for Sunday Space Station Cargo Launch",
-      "lead": "NASA, Northrop Grumman, and SpaceX continue to work toward the launch of Northrop Grumman’s next commercial resupply services mission to the International Space Station for the agency.",
-      "date": "2026-11-27T18:04:14.000Z",
+      "id": "astronet-48yor2",
+      "title": "Misja Hera odkryła krater na asteroidzie po misji DART",
+      "lead": "Misja Hera Europejskiej Agencji Kosmicznej dotarła właśnie do układu Didymos - Dimorphos i odkryła pierwsze efekty misji DART, której celem była zmiana kursu planetoidy.",
+      "date": "2026-11-30T12:52:11.000Z",
       "category": "misja",
-      "source": "https://www.nasa.gov/blogs/spacestation/2026/11/27/nasa-partners-preps-on-track-for-sunday-space-station-cargo-launch/",
+      "source": "https://astronet.pl/astronomia/misja-hera-odkryla-krater-na-asteroidzie-po-misji-dart/?utm_source=rss&utm_medium=rss&utm_campaign=misja-hera-odkryla-krater-na-asteroidzie-po-misji-dart",
+      "sourceLabel": "AstroNET",
+      "language": "pl"
+    },
+    {
+      "id": "astronet-jfeh3p",
+      "title": "Niebo w grudniu 2026 roku",
+      "lead": "Grudzień przynosi ze sobą pełnię zimowej aury; dni stają się najkrótsze w całym roku, a świat spowijają długie, mroźne noce.",
+      "date": "2026-11-30T06:00:43.000Z",
+      "category": "wydarzenie",
+      "source": "https://astronet.pl/obserwacje/na-niebie/niebo-w-grudniu-2026-roku/?utm_source=rss&utm_medium=rss&utm_campaign=niebo-w-grudniu-2026-roku",
+      "sourceLabel": "AstroNET",
+      "language": "pl"
+    },
+    {
+      "id": "nasa-1hlptbc",
+      "title": "NASA Science, Cargo Launch Aboard Northrop Grumman CRS-25",
+      "lead": "NASA is sending more science investigations, technology demonstrations, and crew supplies to the International Space Station following the successful launch of the agency’s Northrop Grumman Commercial Resupply Services 25 mission, or Northr...",
+      "date": "2026-11-29T20:17:39.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/news-release/nasa-science-cargo-launch-aboard-northrop-grumman-crs-25/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://images-assets.nasa.gov/image/iss074e0459132/iss074e0459132~large.jpg?w=1200&fit=clip",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/11/blog-cygnusxl-ng25-112926.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-ojelkk",
+      "title": "Cygnus XL Deploys Solar Arrays and Orbits Earth Toward Station",
+      "lead": "Northrop Grumman’s Cygnus XL spacecraft deployed its two solar arrays after launching at 10:47 a.m. EST on a SpaceX Falcon 9 rocket from Space Launch Complex 40 at Cape Canaveral Space Force Station in Florida.",
+      "date": "2026-11-29T20:16:31.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/11/29/cygnus-xl-deploys-solar-arrays-and-orbits-earth-toward-station/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://www.nasa.gov/wp-content/uploads/2023/03/iss066e154853.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "astronet-1j3y4in",
+      "title": "Poradnik OA. Fotometria 1: Podstawowe pojęcia oraz wzór Pogsona",
+      "lead": "[latexpage] Fotometria jest działem astronomii zajmującym się pomiarem jasności ciał niebieskich. Mimo tego, iż nie brzmi to zbyt wyniośle, badanie natężenia światła to jedno z najważniejszych narzędzi badawczych, jakimi dysponują naukowcy....",
+      "date": "2026-11-29T16:48:53.000Z",
+      "category": "odkrycie",
+      "source": "https://astronet.pl/oa/poradnik-oa-fotometria-1-podstawowe-pojecia-oraz-wzor-pogsona/?utm_source=rss&utm_medium=rss&utm_campaign=poradnik-oa-fotometria-1-podstawowe-pojecia-oraz-wzor-pogsona",
+      "sourceLabel": "AstroNET",
+      "language": "pl"
+    },
+    {
+      "id": "nasa-hbs12n",
+      "title": "Cygnus XL Cargo Craft Launches Atop Falcon 9 Rocket to Resupply Crew",
+      "lead": "At 10:47 a.m. EST, approximately 11,000 pounds of scientific investigations and cargo launched to the International Space Station aboard Northrop Grumman’s Cygnus XL spacecraft for the company’s Commercial Resupply Services-25 mission, or N...",
+      "date": "2026-11-29T16:19:16.000Z",
+      "category": "sprzet",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/11/29/cygnus-xl-cargo-craft-launches-atop-falcon-9-rocket-to-resupply-crew/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/11/blog-cygnusxl-ng25-112926.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-q2aey2",
+      "title": "Cygnus XL Cargo Craft Counts Down to Launch Atop Falcon 9 Rocket",
+      "lead": "Northrop Grumman’s Cygnus XL spacecraft is scheduled to launch at 10:47 a.m. EST on a SpaceX Falcon 9 rocket from Space Launch Complex 40 at Cape Canaveral Space Force Station in Florida.",
+      "date": "2026-11-29T15:29:48.000Z",
+      "category": "sprzet",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/11/29/cygnus-xl-cargo-craft-counts-down-to-launch-atop-falcon-9-rocket/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://www.nasa.gov/wp-content/uploads/2025/09/northrop-grumman-crs-23-launch.png?w=1200&fit=clip",
       "body": ""
     },
     {
@@ -51,78 +116,6 @@
       "source": "https://astronet.pl/wydarzenia/zostan-ambasadorem-edukacji-kosmicznej-2/?utm_source=rss&utm_medium=rss&utm_campaign=zostan-ambasadorem-edukacji-kosmicznej-2",
       "sourceLabel": "AstroNET",
       "language": "pl"
-    },
-    {
-      "id": "nasa-1lcpfqb",
-      "title": "Artemis III Astronaut Andre Douglas Visits VAB",
-      "lead": "NASA astronaut Andre Douglas, Artemis III mission specialist, stands inside an RS-25 engine test article during a visit to the Vehicle Assembly Building at NASA’s Kennedy Space Center in Florida on Tuesday, Nov. 17, 2026.",
-      "date": "2026-11-27T15:01:00.000Z",
-      "category": "misja",
-      "source": "https://www.nasa.gov/image-article/artemis-iii-astronaut-andre-douglas-visits-vab/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/11/ksc-20261117-ph-kls02-0020orig.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-1phn6yg",
-      "title": "NASA’s NG-25 Mission to Launch Pioneering Space Crops Research",
-      "lead": "NASA experiments, including a first-of-its-kind space crop production system, will travel to the International Space Station aboard Northrop Grumman’s 25th Commercial Resupply Services mission for the agency.",
-      "date": "2026-11-27T14:22:00.000Z",
-      "category": "misja",
-      "source": "https://science.nasa.gov/science-research/biological-physical-sciences/nasas-ng-25-mission-to-launch-pioneering-space-crops-research/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://images-assets.nasa.gov/image/jsc2026e415098/jsc2026e415098~large.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-119emj2",
-      "title": "AI/ML STIG Lecture Series, 30 Nov 2026",
-      "lead": "Ethics and Challenges of Agentic AI. Speaker: Paul Ginsparg, Cornell University",
-      "date": "2026-11-27T12:10:51.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/ai-ml-stig-lecture-series-30-nov-2026/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JNP8W5NRMR5WD6MR37F9GEGK.png?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-1fz30k6",
-      "title": "Galaxies SIG Seminar, 1 Dec 2026",
-      "lead": "Inside the Little Red Dots: Clues to the Origins of Massive Black Holes. Speaker: Josephine Baggen",
-      "date": "2026-11-27T12:10:08.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/galaxies-sig-seminar-1-dec-2026/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JNP8W5NRMR5WD6MR37F9GEGK.png?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-1no6lv7",
-      "title": "AGN Coffee, 3 Dec 2026",
-      "lead": "AGN Coffee is designed to be a monthly, low-pressure, informal environment where early-career astronomers can discuss recent AGN papers, research ideas, and broader developments in the field.",
-      "date": "2026-11-27T12:09:59.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/agn-coffee-3-dec-2026/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JNP8W5NRMR5WD6MR37F9GEGK.png?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-1khv6hs",
-      "title": "IR STIG Seminar, 8 Dec 2026",
-      "lead": "Superconducting Nanowire Single Photon Detector Arrays for Time-Resolved Imaging and Infrared Detection. Speaker: Matthew Shaw, JPL",
-      "date": "2026-11-27T12:09:45.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/ir-stig-seminar-8-dec-2026/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JNP8W5NRMR5WD6MR37F9GEGK.png?w=1200&fit=clip",
-      "body": ""
     },
     {
       "id": "astronet-1x5s1pq",
@@ -161,36 +154,6 @@
       "date": "2026-11-20T09:29:18.000Z",
       "category": "odkrycie",
       "source": "https://astronet.pl/wydarzenia/polska-z-dwoma-srebrnymi-medalami-na-miedzynarodowej-olimpiadzie-astronomicznej-juniorow/?utm_source=rss&utm_medium=rss&utm_campaign=polska-z-dwoma-srebrnymi-medalami-na-miedzynarodowej-olimpiadzie-astronomicznej-juniorow",
-      "sourceLabel": "AstroNET",
-      "language": "pl"
-    },
-    {
-      "id": "astronet-4zrw7i",
-      "title": "Zagadka najdziwniejszej chmury na Marsie rozwiązana",
-      "lead": "Po latach badań naukowcy z Europejskiej Agencji Kosmicznej (ESA) rozwiązali największą zagadkę atmosfery Marsa, którą stanowi Arsia Mons Elongated Cloud (AMEC) – obiekt okrzyknięty najdziwniejszą chmurą Czerwonej Planety.",
-      "date": "2026-11-20T08:00:06.000Z",
-      "category": "odkrycie",
-      "source": "https://astronet.pl/astronomia/planety/zagadka-najdziwniejszej-chmury-na-marsie-rozwiazana/?utm_source=rss&utm_medium=rss&utm_campaign=zagadka-najdziwniejszej-chmury-na-marsie-rozwiazana",
-      "sourceLabel": "AstroNET",
-      "language": "pl"
-    },
-    {
-      "id": "astronet-1bo2wby",
-      "title": "Zagadka planet okołopodwójnych",
-      "lead": "Dotychczasowe badania egzoplanetarne sugerują, że planety są powszechne w naszej Galaktyce. Z drugiej strony szacuje się, że blisko połowa gwiazd w pobliżu Słońca znajduje się w układach podwójnych.",
-      "date": "2026-11-19T15:44:52.000Z",
-      "category": "odkrycie",
-      "source": "https://astronet.pl/astronomia/zagadka-planet-okolopodwojnych/?utm_source=rss&utm_medium=rss&utm_campaign=zagadka-planet-okolopodwojnych",
-      "sourceLabel": "AstroNET",
-      "language": "pl"
-    },
-    {
-      "id": "astronet-hdp2lt",
-      "title": "Młode talenty w kosmosie: podsumowanie NASA Space Apps Challenge 2026 w Stalowej Woli",
-      "lead": "241 uczestników, dwa dni intensywnej pracy i 20 000 zł w puli nagród – tak wyglądała tegoroczna edycja NASA Space Apps Challenge w Stalowej Woli. W dniach 14–15 listopada 2026 roku Liceum Ogólnokształcące im.",
-      "date": "2026-11-18T16:59:41.000Z",
-      "category": "odkrycie",
-      "source": "https://astronet.pl/wydarzenia/mlode-talenty-w-kosmosie-podsumowanie-nasa-space-apps-challenge-2026-w-stalowej-woli/?utm_source=rss&utm_medium=rss&utm_campaign=mlode-talenty-w-kosmosie-podsumowanie-nasa-space-apps-challenge-2026-w-stalowej-woli",
       "sourceLabel": "AstroNET",
       "language": "pl"
     }
