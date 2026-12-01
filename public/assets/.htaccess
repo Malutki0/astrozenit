@@ -1,0 +1,4 @@
+# Pliki z odciskiem treści w nazwie nigdy nie zmieniają zawartości.
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>

@@ -1,0 +1,4 @@
+# Nazwa stała, treść zmienna: przeglądarka ma za każdym razem zapytać, czy się zmieniło.
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=0, must-revalidate"
+</IfModule>
