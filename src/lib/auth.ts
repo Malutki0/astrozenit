@@ -518,7 +518,7 @@ export function writeSession(session: Session | null): void {
  *    Działającą wersję w PHP razem ze schematem dla MySQL zawiera katalog server.
  *    Wymaga hostingu z PHP i bazą, i osobnego podpięcia wysyłki poczty.
  *
- *      VITE_API_URL=https://astrozenit.pl/api
+ *      VITE_API_URL=https://astrozenit.pl
  *
  * 3. BEZ NICZEGO. Konta powstają w przeglądarce i tam zostają. Do rozejrzenia się
  *    po aplikacji wystarcza, do prawdziwych kont nie.

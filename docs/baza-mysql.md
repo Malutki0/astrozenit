@@ -80,13 +80,23 @@ utwórz obok `config.php` plik `config.local.php`:
 
 ```php
 <?php
-putenv('ZENIT_DB_HOST=localhost');
-putenv('ZENIT_DB_NAME=nazwa_bazy');
-putenv('ZENIT_DB_USER=uzytkownik');
-putenv('ZENIT_DB_PASS=haslo');
-putenv('ZENIT_ORIGIN=https://astrozenit.pl');
-putenv('ZENIT_IP_SALT=wklej_tu_losowy_ciag_64_znakow');
+
+return [
+    'ZENIT_DB_HOST' => 'localhost',
+    'ZENIT_DB_NAME' => 'nazwa_bazy',
+    'ZENIT_DB_USER' => 'uzytkownik',
+    'ZENIT_DB_PASS' => 'haslo',
+    'ZENIT_ORIGIN' => 'https://astrozenit.pl',
+    'ZENIT_IP_SALT' => 'wklej_tu_losowy_ciag_64_znakow',
+];
 ```
+
+Plik musi zwracać tablicę. Wcześniejszy zapis z `putenv` nie działa na Hostido, bo `getenv`
+nie widzi tam tych wartości. Apostrof i ukośnik wsteczny w haśle trzeba poprzedzić
+ukośnikiem wstecznym, inaczej plik się nie wczyta albo API dostanie inne hasło.
+
+Pliku z hasłem ani archiwum, które go zawiera, nie zostawiaj w katalogu publicznym.
+Reguła w `.htaccess` chroni sam plik, ale nie archiwum zip leżące obok.
 
 Sól do skrótów adresów wygeneruj i nigdy nie zmieniaj, bo zmiana rozspójni istniejące
 zapisy:
@@ -103,7 +113,7 @@ dodatkowo zabrania serwerowi go odesłać, gdyby przestał wykonywać PHP.
 W konfiguracji hostingu strony, czyli w Netlify albo w Vercelu, dodaj zmienną:
 
 ```
-VITE_API_URL=https://astrozenit.pl/api
+VITE_API_URL=https://astrozenit.pl
 ```
 
 Przebuduj stronę. Od tej chwili rejestracja i logowanie idą na serwer, konta są wspólne

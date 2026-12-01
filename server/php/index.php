@@ -39,7 +39,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
     exit;
 }
 
-$pdo = polacz($config);
+/* Bez tego nieudane połączenie kończy się pustą odpowiedzią 500, a aplikacja nie umie
+ * jej odczytać. Szczegółów błędu nie odsyłamy, bo zawierają nazwę użytkownika bazy. */
+try {
+    $pdo = polacz($config);
+} catch (PDOException $e) {
+    error_log('AstroZenit: brak połączenia z bazą: ' . $e->getMessage());
+    blad(503, 'baza', 'Konta są chwilowo niedostępne. Spróbuj za kilka minut.');
+}
 /* Mniej więcej co pięćdziesiąte żądanie sprząta stare zapisy, patrz sprzatnij w db.php. */
 if (random_int(1, 50) === 1) {
     sprzatnij($pdo);

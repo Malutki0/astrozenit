@@ -6,18 +6,29 @@
  * Plik z hasłem do bazy prędzej czy później trafi do repozytorium, a stamtąd nie da
  * się go już wycofać: historia zostaje. Na hostingu współdzielonym, gdzie zmiennych
  * ustawić się nie da, jest plik config.local.php, wpisany do .gitignore.
+ *
+ * config.local.php zwraca tablicę nazwa => wartość. Wcześniej ustawiał zmienne przez
+ * putenv, ale na Hostido (LiteSpeed) getenv ich potem nie widział i API kończyło się
+ * błędem "Brak ustawienia ZENIT_DB_NAME". Tablica nie zależy od konfiguracji serwera.
  */
 
 declare(strict_types=1);
 
-$lokalny = __DIR__ . '/config.local.php';
-if (is_file($lokalny)) {
-    require $lokalny;
+function ustawieniaLokalne(): array
+{
+    static $lokalne = null;
+    if ($lokalne === null) {
+        $plik = __DIR__ . '/config.local.php';
+        $wynik = is_file($plik) ? require $plik : [];
+        $lokalne = is_array($wynik) ? $wynik : [];
+    }
+    return $lokalne;
 }
 
 function ustawienie(string $nazwa, ?string $domyslne = null): string
 {
-    $wartosc = getenv($nazwa);
+    $lokalne = ustawieniaLokalne();
+    $wartosc = array_key_exists($nazwa, $lokalne) ? (string) $lokalne[$nazwa] : getenv($nazwa);
     if ($wartosc === false || $wartosc === '') {
         if ($domyslne === null) {
             http_response_code(500);
