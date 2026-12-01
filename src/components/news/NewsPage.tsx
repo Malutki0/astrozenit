@@ -33,16 +33,16 @@ function PageTop({
   actions,
   onBack,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   lede?: string;
   actions?: React.ReactNode;
   onBack: () => void;
 }) {
   return (
-    <div className={styles.top}>
+    <div className={`${styles.top} ${actions ? styles.topWithActions : ''}`}>
       <div style={{ minWidth: 0 }}>
-        <span className={styles.eyebrow}>{eyebrow}</span>
+        {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
         <h1 className={styles.pageTitle}>{title}</h1>
         {lede && <p className={styles.lede}>{lede}</p>}
       </div>
@@ -102,7 +102,9 @@ function Karta({
   const obcy = wpis.rodzaj === 'obcy' ? wpis.post : null;
   const naZewnatrz = obcy !== null && !obcy.body;
   const zdjecie = cover?.dataUrl ?? obcy?.image;
-  const klasa = `${styles.item} ${duza ? styles.itemLead : ''} ${naZewnatrz ? styles.itemExternal : ''}`;
+  const klasa = `${styles.item} ${duza ? styles.itemLead : ''} ${
+    duza && zdjecie ? styles.itemLeadPhoto : ''
+  } ${naZewnatrz ? styles.itemExternal : ''}`;
 
   const srodek = (
     <>
@@ -119,11 +121,14 @@ function Karta({
           }}
         />
       )}
-      {obcy ? <FeedMeta post={obcy} /> : <PostMeta post={post as NewsPost} compact={!duza} />}
-      <span className={styles.itemTitle}>{post.title}</span>
-      <span className={styles.itemBody}>{post.lead}</span>
-      <span className={styles.itemFoot}>
-        {naZewnatrz ? 'Czytaj u wydawcy' : 'Czytaj dalej'} <Icon name="arrowUpRight" size={14} />
+      <span className={styles.itemText}>
+        {obcy ? <FeedMeta post={obcy} /> : <PostMeta post={post as NewsPost} compact={!duza} />}
+        <span className={styles.itemTitle}>{post.title}</span>
+        <span className={styles.itemBody}>{post.lead}</span>
+        <span className={styles.itemFoot}>
+          {naZewnatrz ? 'Czytaj u wydawcy' : 'Czytaj dalej'}{' '}
+          <Icon name={naZewnatrz ? 'arrowUpRight' : 'chevronRight'} size={14} />
+        </span>
       </span>
     </>
   );
@@ -204,7 +209,17 @@ export function NewsListPage() {
     () => (filter ? wszystkie.filter((w) => w.post.category === filter) : wszystkie),
     [wszystkie, filter],
   );
-  const [lead, ...rest] = visible;
+  /*
+   * Otwiera stronę pierwszy wpis ze zdjęciem spośród sześciu najnowszych. Najnowszy bywa
+   * krótką notką bez ilustracji i wtedy największa karta na stronie była pustą ramką
+   * z jednym zdaniem. Reszta zostaje w kolejności dat.
+   */
+  const zeZdjeciem = visible
+    .slice(0, 6)
+    .findIndex((w) => Boolean(w.rodzaj === 'obcy' ? w.post.image : w.post.coverId));
+  const leadIndex = Math.max(0, zeZdjeciem);
+  const lead = visible[leadIndex];
+  const rest = visible.filter((_, i) => i !== leadIndex);
   const covers = useImages(
     visible.map((w) => (w.rodzaj === 'wlasny' ? w.post.coverId : undefined)),
   );
@@ -214,8 +229,7 @@ export function NewsListPage() {
     <div className={styles.page}>
       <div className={styles.inner}>
         <PageTop
-          eyebrow="Aktualności"
-          title="Co słychać w astronomii"
+          title="Aktualności"
           lede={
             isAdmin
               ? 'Starty rakiet, nowe teleskopy, odkrycia i praktyczne wskazówki obserwacyjne. Wpisy prowadzisz w panelu redakcyjnym.'
@@ -227,11 +241,7 @@ export function NewsListPage() {
               <Button icon="plus" onClick={() => navigate('/aktualnosci/panel')}>
                 Panel redakcyjny
               </Button>
-            ) : (
-              <Button icon="lock" onClick={() => navigate('/konto')}>
-                Zaloguj się
-              </Button>
-            )
+            ) : undefined
           }
         />
 
@@ -268,7 +278,9 @@ export function NewsListPage() {
 
         {visible.length === 0 ? (
           <div className={styles.note}>
-            Brak wpisów w tej kategorii. Dodaj pierwszy w panelu redakcyjnym.
+            {isAdmin
+              ? 'Brak wpisów w tej kategorii. Dodaj pierwszy w panelu redakcyjnym.'
+              : 'Brak wpisów w tej kategorii.'}
           </div>
         ) : (
           <div className={styles.list}>

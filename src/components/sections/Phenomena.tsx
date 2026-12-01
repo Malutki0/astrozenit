@@ -291,7 +291,7 @@ export function PhenomenaSection({ onClose }: SectionProps) {
           <>
             <div className={styles.divider} />
             <div>
-              <p className={styles.sectionTitle}>Najbliższe zaćmienia Księżyca</p>
+              <h2 className={styles.sectionTitle}>Najbliższe zaćmienia Księżyca</h2>
               {byKind.lunar.length === 0 ? (
                 <p className={styles.hint} style={{ marginTop: 0 }}>
                   W ciągu najbliższych trzech lat nie wypada żadne zaćmienie Księżyca.
@@ -305,7 +305,7 @@ export function PhenomenaSection({ onClose }: SectionProps) {
               )}
             </div>
             <div>
-              <p className={styles.sectionTitle}>Najbliższe zaćmienia Słońca z Twojego miejsca</p>
+              <h2 className={styles.sectionTitle}>Najbliższe zaćmienia Słońca z Twojego miejsca</h2>
               {byKind.solar.length === 0 ? (
                 <p className={styles.hint} style={{ marginTop: 0 }}>
                   Z tych współrzędnych w ciągu najbliższych trzech lat nie będzie widać
@@ -332,7 +332,7 @@ export function PhenomenaSection({ onClose }: SectionProps) {
           <>
             <div className={styles.divider} />
             <div>
-              <p className={styles.sectionTitle}>Najbliższe opozycje planet</p>
+              <h2 className={styles.sectionTitle}>Najbliższe opozycje planet</h2>
               <div className={styles.list}>
                 {byKind.opposition.map((e) => (
                   <NextEvent key={e.id} event={e} now={date} onPick={setDate} />
@@ -340,7 +340,7 @@ export function PhenomenaSection({ onClose }: SectionProps) {
               </div>
             </div>
             <div>
-              <p className={styles.sectionTitle}>Największe elongacje Merkurego i Wenus</p>
+              <h2 className={styles.sectionTitle}>Największe elongacje Merkurego i Wenus</h2>
               <div className={styles.list}>
                 {byKind.elongation.map((e) => (
                   <NextEvent key={e.id} event={e} now={date} onPick={setDate} />
@@ -358,7 +358,7 @@ export function PhenomenaSection({ onClose }: SectionProps) {
           <>
             <div className={styles.divider} />
             <div>
-              <p className={styles.sectionTitle}>Najbliższe przesilenia i równonoce</p>
+              <h2 className={styles.sectionTitle}>Najbliższe przesilenia i równonoce</h2>
               <div className={styles.list}>
                 {byKind.season.map((e) => (
                   <div key={e.id} className={styles.row}>

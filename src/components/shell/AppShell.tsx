@@ -354,8 +354,30 @@ export function AppShell({
   const sectionWide = openRoute ? Boolean(openRoute.wide) : true;
   /* Aktualności są pełną podstroną, a nie panelem nad mapą. Oś czasu i panel obiektu
    * nie mają tam czego szukać, bo dotyczą nieba, a nie czytanego tekstu. */
-  const fullPage =
-    routerLocation.pathname.startsWith('/aktualnosci') || routerLocation.pathname.startsWith('/konto');
+  const fullPage = routerLocation.pathname.startsWith('/aktualnosci');
+
+  /*
+   * Skąd przyszło zaznaczenie.
+   *
+   * Na telefonie karta obiektu chowała się zawsze, gdy otwarta była sekcja. Dotknięcie
+   * planety na liście zaznaczało ją więc w ukryciu i z punktu widzenia użytkownika nie
+   * działo się nic. Karta ustępuje teraz tylko wtedy, gdy obiekt wybrano wcześniej,
+   * gdzie indziej. Wybrany w otwartej sekcji staje nad nią, a zamknięcie karty wraca
+   * do listy. Stan jest wyliczany przy rysowaniu, a nie w efekcie, żeby karta nie
+   * mignęła na jedną klatkę w złym położeniu.
+   */
+  const pathname = routerLocation.pathname;
+  const [wybor, setWybor] = useState({ selected, pathname, zSekcji: false });
+  const [kartaZwinieta, setKartaZwinieta] = useState(false);
+  if (wybor.selected !== selected || wybor.pathname !== pathname) {
+    const nowyObiekt = wybor.selected !== selected;
+    setWybor({
+      selected,
+      pathname,
+      zSekcji: nowyObiekt && selected !== null && wybor.pathname === pathname,
+    });
+    if (nowyObiekt) setKartaZwinieta(false);
+  }
 
   return (
     <div className={styles.shell}>
@@ -380,7 +402,12 @@ export function AppShell({
 
       {selected && !fullPage && (
         <Suspense fallback={null}>
-          <ObjectPanel catalog={catalog} hiddenOnNarrow={sectionOpen} />
+          <ObjectPanel
+            catalog={catalog}
+            hiddenOnNarrow={sectionOpen && !wybor.zSekcji}
+            collapsed={kartaZwinieta}
+            onCollapsedChange={setKartaZwinieta}
+          />
         </Suspense>
       )}
 
@@ -390,14 +417,15 @@ export function AppShell({
         * Wyłącznie nad mapą. Przy otwartej sekcji zasłaniał jej nagłówek, bo na wąskim
         * ekranie panel zajmuje całą wysokość i nie ma miejsca, w które pasek mógłby wejść
         * niczego nie przykrywając. Nad mapą takie miejsce jest, bo mapa jest tłem.
+        * Przy zaznaczonym obiekcie też czeka, bo zasłaniał nazwę na jego karcie.
         */}
-      {!sectionOpen && <CookieBanner />}
+      {!sectionOpen && !selected && <CookieBanner />}
 
       {!fullPage && (
         <div
           className={`${styles.dock} ${
             sectionOpen ? (sectionWide ? styles.dockHidden : styles.dockAside) : ''
-          } ${selected ? styles.dockUnderDetail : ''}`}
+          } ${selected && !kartaZwinieta ? styles.dockUnderDetail : ''}`}
         >
           <NightTimeline />
         </div>

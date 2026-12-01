@@ -106,12 +106,10 @@
 }
 
 .groupLabel {
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: var(--text-sm);
   color: var(--text-tertiary);
   padding: var(--space-3) var(--space-3) var(--space-2);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .result {
@@ -164,7 +162,6 @@
 
 .resultValue {
   flex: none;
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: var(--text-xs);
   color: var(--text-secondary);
@@ -189,7 +186,6 @@
 
 .footerCount {
   margin-left: auto;
-  font-family: var(--font-mono);
 }
 
 @media (max-width: 900px) {

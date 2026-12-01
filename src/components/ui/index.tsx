@@ -309,7 +309,7 @@ export function EmptyState({
     <div className={styles.empty}>
       <p className={styles.emptyTitle}>{title}</p>
       <p className={styles.emptyBody}>{children}</p>
-      {action}
+      {action && <div className={styles.emptyAction}>{action}</div>}
     </div>
   );
 }

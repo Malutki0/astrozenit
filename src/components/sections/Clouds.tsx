@@ -233,7 +233,7 @@ export function CloudsSection({ onClose }: SectionProps) {
 
         {current && (
           <div>
-            <p className={styles.sectionTitle}>Teraz</p>
+            <h2 className={styles.sectionTitle}>Teraz</h2>
             <div className={styles.grid}>
               <Stat label="Zachmurzenie" value={`${Math.round(current.cloudCover)} %`} />
               <Stat label="Widzialność" value={`${formatNumber(current.visibility / 1000)} km`} />
@@ -244,11 +244,10 @@ export function CloudsSection({ onClose }: SectionProps) {
               <Chip tone={current.cloudCover < 30 ? 'accent' : current.cloudCover < 70 ? 'warn' : 'down'} dot>
                 {cloudLabel(current.cloudCover)}
               </Chip>
-              <Chip>niskie {Math.round(current.cloudLow)} %</Chip>
-              <Chip>średnie {Math.round(current.cloudMid)} %</Chip>
-              <Chip>wysokie {Math.round(current.cloudHigh)} %</Chip>
             </div>
             <p className={styles.hint}>
+              Chmury niskie {Math.round(current.cloudLow)} %, średnie{' '}
+              {Math.round(current.cloudMid)} %, wysokie {Math.round(current.cloudHigh)} %.{' '}
               {current.temperature - current.dewPoint < 2.5
                 ? `Temperatura jest o ${formatNumber(current.temperature - current.dewPoint, 1)}°C wyższa od punktu rosy, więc optyka szybko zajdzie mgłą. Przyda się osłona przeciwrosna albo grzałka.`
                 : `Do punktu rosy brakuje ${formatNumber(current.temperature - current.dewPoint, 1)}°C, więc wyroszenie optyki raczej nie grozi.`}
@@ -260,7 +259,7 @@ export function CloudsSection({ onClose }: SectionProps) {
           <>
             <div className={styles.divider} />
             <div>
-              <p className={styles.sectionTitle}>Przebieg najbliższej nocy</p>
+              <h2 className={styles.sectionTitle}>Przebieg najbliższej nocy</h2>
               {nightHours.length === 0 ? (
                 <p className={styles.hint} style={{ marginTop: 0 }}>
                   {report
@@ -281,11 +280,8 @@ export function CloudsSection({ onClose }: SectionProps) {
                       />
                     ))}
                   </div>
-                  <div className={styles.chipRow}>
-                    <Chip>ciemniejsze tło: noc astronomiczna</Chip>
-                    <Chip>wysokość słupka: pokrycie nieba</Chip>
-                  </div>
                   <p className={styles.hint}>
+                    Wysokość słupka to pokrycie nieba, a ciemniejsze tło to noc astronomiczna.
                     Odcień słupka mówi o piętrze chmur: najjaśniejszy pas na dole to chmury
                     niskie, które zamykają niebo szczelnie, a najsłabszy u góry to wysokie
                     cirrusy, przez które przebijają się jaśniejsze gwiazdy i planety.
@@ -310,7 +306,7 @@ export function CloudsSection({ onClose }: SectionProps) {
           <>
             <div className={styles.divider} />
             <div>
-              <p className={styles.sectionTitle}>Zachmurzenie w promieniu dwustu kilometrów</p>
+              <h2 className={styles.sectionTitle}>Zachmurzenie w promieniu dwustu kilometrów</h2>
               {gridStatus === 'loading' && !grid ? (
                 <Skeleton height={320} />
               ) : grid ? (

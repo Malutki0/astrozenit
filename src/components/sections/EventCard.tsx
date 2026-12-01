@@ -51,6 +51,9 @@ const PALETTES: Record<AstroEvent['kind'], Palette> = {
  * konkretną datę, więc karta pierwszej kwadry pokazuje połowę tarczy, a nie symbol
  * pierwszej kwadry.
  */
+/** Data otwiera wiersz karty, więc dzień tygodnia zaczyna się wielką literą. */
+const wielka = (tekst: string) => tekst.charAt(0).toUpperCase() + tekst.slice(1);
+
 function MoonArt({ date, size = 74 }: { date: Date; size?: number }) {
   const { fraction, waxing } = useMemo(() => {
     const phase = MoonPhase(date);
@@ -277,7 +280,7 @@ export function EventCard({
             * karty było gradientem w tej barwie, co na liście dawało pas fioletów
             * i granatów, a akcentem aplikacji jest bursztyn. */}
           <span className={styles.kindDot} style={{ background: palette.dot }} aria-hidden="true" />
-          {formatWeekday(event.date)}, {formatDate(event.date)}
+          {wielka(formatWeekday(event.date))}, {formatDate(event.date)}
         </span>
         <span className={styles.title}>{event.title}</span>
         <span className={styles.meta}>

@@ -1,4 +1,5 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import { Icon, type IconName } from '@/components/ui';
 import { ALL_BODY_KEYS, BODY_PROFILES } from '@/lib/astro/constants';
@@ -153,6 +154,9 @@ export function CommandPalette({
     return scored.slice(0, 24).map((s) => s.candidate);
   }, [index, deferred]);
 
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
   useEffect(() => setActive(0), [deferred]);
   useEffect(() => inputRef.current?.focus(), []);
 
@@ -168,6 +172,8 @@ export function CommandPalette({
     if (detail && detail.altitude > -5) {
       focusOn(detail.azimuth, detail.altitude, candidate.ref.kind === 'constellation' ? 58 : 24);
     }
+    /* Aktualności przykrywają mapę, więc wynik wybrany stamtąd nie miałby się gdzie pokazać. */
+    if (pathname.startsWith('/aktualnosci')) navigate('/');
     onClose();
   };
 

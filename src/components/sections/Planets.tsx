@@ -89,7 +89,7 @@ export function PlanetsSection({ onClose, catalog }: SectionProps) {
             const profile = key ? BODY_PROFILES[key] : null;
             return (
               <div key={`karta-${detail.name}`}>
-                <p className={styles.sectionTitle}>{detail.name}</p>
+                <h2 className={styles.sectionTitle}>{detail.name}</h2>
                 <div className={styles.grid}>
                   <Stat label="Wschód" value={formatTime(detail.riseSet.rise)} />
                   <Stat label="Górowanie" value={formatTime(detail.riseSet.transit)} />

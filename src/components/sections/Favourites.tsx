@@ -5,6 +5,7 @@ import { Panel } from '@/components/shell/Panel';
 import { Button, EmptyState, Icon, PhotoThumb } from '@/components/ui';
 import { PlanetGlobe } from '@/components/panels/PlanetGlobe';
 import type { BodyKey } from '@/lib/astro/types';
+import { kontaNaSerwerze } from '@/lib/auth';
 import { formatDate } from '@/lib/format';
 import { usePhotos } from '@/state/usePhotos';
 import { useAuthStore } from '@/state/useAuth';
@@ -99,18 +100,18 @@ export function FavouritesSection({ onClose }: SectionProps) {
   if (!session) {
     return (
       <Panel title="Ulubione" onClose={onClose}>
-        <div className={styles.stack}>
-          <EmptyState title="Ulubione wymagają konta">
-            Konto i lista zapisują się w tej przeglądarce, więc na innym urządzeniu trzeba
-            założyć osobne. Wspólna lista na telefonie i komputerze przyjdzie razem z kontami
-            na serwerze.
-          </EmptyState>
-          <div>
+        <EmptyState
+          title="Ulubione wymagają konta"
+          action={
             <Button variant="primary" onClick={() => navigate('/konto')}>
               Załóż konto albo zaloguj się
             </Button>
-          </div>
-        </div>
+          }
+        >
+          {kontaNaSerwerze
+            ? 'Zapisujesz tu obiekty do zobaczenia, odhaczasz zobaczone i dopisujesz notatki. Lista jest przypisana do konta, więc po zalogowaniu masz ją na telefonie i na komputerze.'
+            : 'Zapisujesz tu obiekty do zobaczenia, odhaczasz zobaczone i dopisujesz notatki. Konto i lista zostają w tej przeglądarce, więc na innym urządzeniu trzeba założyć osobne.'}
+        </EmptyState>
       </Panel>
     );
   }
@@ -195,9 +196,9 @@ export function FavouritesSection({ onClose }: SectionProps) {
     >
       <div className={styles.stack}>
         <p className={styles.lead}>
-          Obiekty zapisane do obejrzenia. Dodasz je przyciskiem gwiazdki w panelu obiektu,
-          po wybraniu czegokolwiek na mapie. Po obserwacji odhacz pozycję: lista działa
-          wtedy i jako plan, i jako dziennik tego, co się już widziało.
+          Obiekty zapisane do obejrzenia. Dodasz je zakładką na karcie obiektu, po wybraniu
+          go na mapie albo na liście. Po obserwacji odhacz pozycję, a lista będzie też
+          dziennikiem tego, co już udało się zobaczyć.
         </p>
 
         {items.length === 0 ? (
@@ -209,14 +210,14 @@ export function FavouritesSection({ onClose }: SectionProps) {
           <>
             {doZobaczenia.length > 0 && (
               <div>
-                <p className={styles.sectionTitle}>Do zobaczenia</p>
+                <h2 className={styles.sectionTitle}>Do zobaczenia</h2>
                 <div className={styles.list}>{doZobaczenia.map(wiersz)}</div>
               </div>
             )}
 
             {zobaczone.length > 0 && (
               <div>
-                <p className={styles.sectionTitle}>Zobaczone</p>
+                <h2 className={styles.sectionTitle}>Zobaczone</h2>
                 <div className={styles.list}>{zobaczone.map(wiersz)}</div>
               </div>
             )}
@@ -232,10 +233,9 @@ export function FavouritesSection({ onClose }: SectionProps) {
         <div className={styles.divider} />
 
         <p className={styles.hint}>
-          Lista jest dziś zapisywana w tej przeglądarce, osobno dla każdego konta.
-          Po uruchomieniu serwera przeniesie się na zaplecze i będzie dostępna na
-          każdym urządzeniu, na którym się zalogujesz. Kształt danych jest już taki,
-          jakiego wymaga tabela na serwerze, więc przeniesienie niczego nie zgubi.
+          {kontaNaSerwerze
+            ? 'Lista zapisuje się na Twoim koncie i jest dostępna na każdym urządzeniu, na którym się zalogujesz.'
+            : 'Lista zapisuje się w tej przeglądarce, osobno dla każdego konta.'}
         </p>
       </div>
     </Panel>

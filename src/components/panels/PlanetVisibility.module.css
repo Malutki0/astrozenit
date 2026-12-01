@@ -27,7 +27,6 @@
   position: absolute;
   top: 0;
   transform: translateX(-50%);
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 10px;
   color: var(--text-tertiary);
@@ -153,7 +152,6 @@
 .barTime {
   position: absolute;
   top: 17px;
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 10.5px;
   color: oklch(1 0 0 / 0.62);

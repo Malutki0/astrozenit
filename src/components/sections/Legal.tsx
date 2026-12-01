@@ -42,7 +42,7 @@ function Braki() {
 }
 
 function Naglowek({ tytul }: { tytul: string }) {
-  return <p className={styles.sectionTitle}>{tytul}</p>;
+  return <h2 className={styles.sectionTitle}>{tytul}</h2>;
 }
 
 function Administrator() {

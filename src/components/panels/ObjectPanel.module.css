@@ -28,7 +28,6 @@
   inset: 0;
   display: grid;
   place-items: center;
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: var(--text-sm);
   color: var(--text-primary);
@@ -46,6 +45,13 @@
   margin-bottom: 2px;
 }
 
+.verdictRise {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--text-xs);
+  color: var(--text-primary);
+}
+
 .verdictReason {
   font-size: var(--text-xs);
   color: var(--text-tertiary);
@@ -56,7 +62,8 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  /* Dwie kolumny. Przy trzech azymut z kierunkiem i odległość łamały się w połowie. */
+  grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
   gap: var(--space-4) var(--space-3);
 }
 
@@ -67,10 +74,10 @@
 }
 
 .sectionTitle {
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-tertiary);
+  font-size: var(--text-md);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-title);
+  color: var(--text-primary);
   font-weight: 600;
 }
 
@@ -100,7 +107,6 @@
 .chartLabel {
   position: absolute;
   bottom: 4px;
-  font-family: var(--font-mono);
   font-size: 10.5px;
   color: var(--text-tertiary);
 }
@@ -132,7 +138,6 @@
 }
 
 .factValue {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   color: var(--text-secondary);
   text-align: right;
@@ -142,6 +147,69 @@
 .actions {
   display: flex;
   gap: var(--space-2);
+}
+
+/*
+ * Karta zwinięta do paska, tylko na telefonie. Stoi pod paskiem górnym, bo na dole
+ * jest oś czasu, a przesuwanie czasu przy zaznaczonym obiekcie to główny powód,
+ * żeby patrzeć na mapę, a nie na kartę.
+ */
+.mini {
+  composes: surfaceThin from '../../styles/glass.module.css';
+  position: absolute;
+  top: calc(var(--topbar-height) + var(--space-2) * 2);
+  left: var(--space-2);
+  right: var(--space-2);
+  z-index: var(--z-panel);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 6px var(--space-2) 6px var(--space-3);
+  border-radius: var(--radius-lg);
+}
+
+.miniMain {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap-min);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  text-align: left;
+  color: var(--text-secondary);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.mini > button:last-child {
+  flex: none;
+  width: var(--tap-min);
+  height: var(--tap-min);
+}
+
+.miniMain:active {
+  transform: scale(0.99);
+}
+
+.miniText {
+  min-width: 0;
+}
+
+.miniName {
+  display: block;
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.miniMeta {
+  display: block;
+  font-size: var(--text-xs);
+}
+
+.miniChevron {
+  flex: none;
 }
 
 @media (max-width: 900px) {

@@ -9,32 +9,54 @@
 .page {
   position: absolute;
   inset: 0;
-  /* Podstrona przykrywa mapę i górny pas, ale zostaje pod szyną nawigacji. */
-  z-index: var(--z-panel);
+  /* Podstrona przykrywa mapę, ale zostaje pod górnym pasem i szyną nawigacji, więc
+   * nazwa serwisu i wyszukiwarka są w tym samym miejscu, co w każdej innej sekcji. */
+  z-index: calc(var(--z-topbar) - 1);
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--surface-void);
+  --tlo-strony: oklch(0.115 0.022 265);
+  background: var(--tlo-strony);
 }
 
-/* Delikatna poświata u góry, żeby strona nie zaczynała się płaską czernią. */
-.page::before {
+/*
+ * Wygaszenie treści pod górnym pasem i, na telefonie, pod paskiem zakładek. Oba są ze
+ * szkła, więc bez wygaszenia przewijany tekst przenikał się z ich napisami.
+ */
+.page::before,
+.page::after {
   content: '';
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 420px;
-  background: radial-gradient(
-    120% 100% at 50% 0%,
-    oklch(0.17 0.035 265) 0%,
-    oklch(0.09 0.018 265) 70%
-  );
+  position: sticky;
+  display: block;
+  z-index: 1;
   pointer-events: none;
+}
+
+.page::before {
+  top: 0;
+  height: calc(var(--topbar-height) + var(--space-6));
+  margin-bottom: calc((var(--topbar-height) + var(--space-6)) * -1);
+  background: linear-gradient(to bottom, var(--tlo-strony) 68%, transparent);
+}
+
+.page::after {
+  display: none;
+  bottom: 0;
+  height: 120px;
+  margin-top: -120px;
+  background: linear-gradient(to top, var(--tlo-strony) 45%, transparent);
+}
+
+@media (max-width: 900px) {
+  .page::after {
+    display: block;
+  }
 }
 
 .inner {
   position: relative;
   max-width: calc(var(--content-max) + var(--rail-width));
   margin: 0 auto;
-  padding: var(--space-7) var(--space-6) var(--space-9);
+  padding: calc(var(--topbar-height) + var(--space-7)) var(--space-6) var(--space-9);
   padding-left: calc(var(--rail-width) + var(--space-6));
 }
 
@@ -48,11 +70,10 @@
 
 .eyebrow {
   display: block;
-  font-size: var(--text-2xs);
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--text-tertiary);
-  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-2);
 }
 
 .pageTitle {
@@ -83,9 +104,7 @@
   display: flex;
   gap: var(--space-2);
   flex-wrap: wrap;
-  margin: var(--space-6) 0 var(--space-5);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--hairline);
+  margin: 0 0 var(--space-5);
 }
 
 .filter {
@@ -95,9 +114,10 @@
   min-height: 32px;
   padding: 0 var(--space-3);
   border-radius: var(--radius-pill);
-  border: 1px solid var(--hairline);
-  color: var(--text-tertiary);
-  font-size: var(--text-xs);
+  border: 1px solid var(--hairline-strong);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
   transition:
     color var(--dur-hint) var(--ease-out),
     border-color var(--dur-hint) var(--ease-out),
@@ -116,11 +136,18 @@
   transform: scale(0.97);
 }
 
+@media (pointer: coarse) {
+  .filter {
+    min-height: 38px;
+  }
+}
+
+/* Ten sam stan wybrany, co w filtrach Kalendarza i Gwiazd. */
 .filterActive,
 .filterActive:hover {
-  color: var(--text-primary);
-  background: var(--surface-raised);
-  border-color: var(--hairline-strong);
+  color: var(--accent);
+  background: var(--accent-faint);
+  border-color: color-mix(in oklab, var(--accent) 45%, transparent);
 }
 
 .filterDot {
@@ -134,13 +161,15 @@
 
 .list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 
 /* Pierwszy wpis dostaje pełną szerokość i większy krój, reszta układa się w dwie kolumny. */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  /* Na ekranie 320 pikseli trzysta nie mieści się między marginesami. */
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: var(--space-4);
 }
 
@@ -153,11 +182,10 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: var(--space-5);
-  border-radius: var(--radius-2xl);
+  padding: var(--space-4);
+  border-radius: var(--radius-xl);
   border: 1px solid var(--hairline);
-  background: var(--glass-fill), var(--surface-deep);
-  box-shadow: var(--glass-edge-soft);
+  background: oklch(0.15 0.024 265);
   text-align: left;
   transition:
     border-color var(--dur-hint) var(--ease-out),
@@ -168,7 +196,7 @@
 @media (hover: hover) and (pointer: fine) {
   .item:hover {
     border-color: var(--hairline-strong);
-    background: var(--glass-fill-hover), var(--surface-raised);
+    background: oklch(0.175 0.026 265);
   }
 }
 
@@ -176,9 +204,44 @@
   transform: scale(0.995);
 }
 
+.itemText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-1);
+}
+
 .itemLead {
-  padding: var(--space-6);
-  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+/* Karta otwierająca ze zdjęciem: obraz i tekst obok siebie, żeby tytuł był widoczny
+ * bez przewijania, a zdjęcie nie zajmowało całego pierwszego ekranu. */
+@media (min-width: 901px) {
+  .itemLeadPhoto {
+    flex-direction: row;
+    align-items: stretch;
+    gap: var(--space-6);
+    padding: var(--space-4);
+  }
+
+  .itemLeadPhoto > .cover {
+    flex: 0 0 54%;
+    width: 54%;
+    min-height: 320px;
+    aspect-ratio: auto;
+  }
+
+  .itemLeadPhoto > .itemText {
+    padding: var(--space-4) var(--space-4) var(--space-3) 0;
+    gap: var(--space-4);
+  }
+}
+
+.itemLeadPhoto .itemTitle {
+  text-wrap: balance;
 }
 
 .meta {
@@ -193,9 +256,7 @@
 .category {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  gap: 6px;
   font-weight: 600;
 }
 
@@ -221,6 +282,13 @@
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: var(--tracking-display);
+}
+
+/* Obok zdjęcia tytuł ma połowę szerokości, więc rośnie wolniej niż na pełnej karcie. */
+@media (min-width: 901px) {
+  .itemLeadPhoto .itemTitle {
+    font-size: clamp(1.5rem, 0.9rem + 1.4vw, 2.25rem);
+  }
 }
 
 .itemBody {
@@ -416,7 +484,7 @@
 
 @media (max-width: 900px) {
   .inner {
-    padding: var(--space-5) var(--space-4) 84px;
+    padding: calc(var(--topbar-height) + var(--space-6)) var(--space-4) 132px;
     padding-left: var(--space-4);
     max-width: none;
   }
@@ -426,13 +494,13 @@
    * Ustawienie ich pod zapowiedzią zostawiało samotny przycisk zamknięcia w środku
    * strony, daleko od miejsca, w którym kciuk go szuka.
    */
-  .top {
+  .topWithActions {
     flex-direction: column-reverse;
     align-items: stretch;
     gap: var(--space-4);
   }
 
-  .top .actions {
+  .topWithActions .actions {
     justify-content: flex-end;
   }
 
@@ -515,10 +583,17 @@
   background: var(--surface-deep);
 }
 
+.accountLead {
+  font-size: var(--text-base);
+  line-height: var(--leading-prose);
+  color: var(--text-secondary);
+}
+
 .accountRow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-3) var(--space-4);
 }
 
 .accountAvatar {

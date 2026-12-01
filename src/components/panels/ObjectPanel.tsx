@@ -1,13 +1,16 @@
 import { useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import { Panel } from '@/components/shell/Panel';
-import { Button, Chip, IconButton, PhotoFrame, Stat } from '@/components/ui';
+import { Button, Icon, IconButton, PhotoFrame, Stat } from '@/components/ui';
 import { toObserver } from '@/lib/astro/ephemeris';
-import { altitudeCurve } from '@/lib/astro/riseSet';
+import { altitudeCurve, riseSetOf, riseSetOfFixed } from '@/lib/astro/riseSet';
 import { GRADE_TONE } from '@/lib/astro/visibility';
 import type { CatalogBundle } from '@/lib/catalog/types';
 import {
+  compassPoint,
   formatAzimuth,
+  formatDate,
   formatDegrees,
   formatDec,
   formatKm,
@@ -17,6 +20,7 @@ import {
   formatTime,
 } from '@/lib/format';
 import { resolveRef } from '@/lib/objects';
+import { useCompactLayout } from '@/state/useCompactLayout';
 import { useSkyStore } from '@/state/useSkyStore';
 import { useSkyContext } from '@/state/useSkyContext';
 import { usePhotos } from '@/state/usePhotos';
@@ -136,10 +140,17 @@ function AltitudeChart({
 export function ObjectPanel({
   catalog,
   hiddenOnNarrow,
+  collapsed,
+  onCollapsedChange,
 }: {
   catalog: CatalogBundle;
   hiddenOnNarrow?: boolean;
+  /** Tylko telefon: karta zwinięta do paska, żeby było widać obiekt na mapie. */
+  collapsed: boolean;
+  onCollapsedChange: (collapsed: boolean) => void;
 }) {
+  const navigate = useNavigate();
+  const compact = useCompactLayout();
   const selected = useSkyStore((s) => s.selected);
   const select = useSkyStore((s) => s.select);
   const focusOn = useSkyStore((s) => s.focusOn);
@@ -171,7 +182,57 @@ export function ObjectPanel({
     return null;
   }, [selected, catalog]);
 
+  /*
+   * Najbliższy wschód obiektu, który jest teraz pod horyzontem.
+   *
+   * Pole riseSet liczy się od początku doby, więc wieczorem potrafi wskazywać wschód,
+   * który już minął. Tu szukamy od bieżącej godziny. Klucz jest zaokrąglony do godziny,
+   * żeby przewijanie czasu nie uruchamiało wyszukiwania w każdej klatce.
+   */
+  const godzina = Math.floor(date.getTime() / 3_600_000);
+  const podHoryzontem = detail !== null && detail.altitude <= 0;
+  const klucz = selected ? refKey(selected) : '';
+  const najblizszyWschod = useMemo(() => {
+    if (!selected || !detail || !podHoryzontem || selected.kind === 'satellite') return null;
+    const observer = toObserver(location);
+    const od = new Date(godzina * 3_600_000);
+    return selected.kind === 'body'
+      ? riseSetOf(selected.key, observer, od).rise
+      : riseSetOfFixed(detail.ra, detail.dec, observer, od).rise;
+    // Obiekt i jego współrzędne wchodzą przez klucz, bo detail powstaje na nowo co sekundę.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [klucz, podHoryzontem, location, godzina]);
+
   if (!selected || !detail) return null;
+
+  /* Na telefonie karta zajmuje cały ekran, więc samo ustawienie mapy niczego by nie
+   * pokazało. Karta zwija się do paska, a otwarta sekcja się zamyka. */
+  const pokazNaMapie = () => {
+    focusOn(detail.azimuth, detail.altitude, 26);
+    if (compact) {
+      onCollapsedChange(true);
+      navigate('/');
+    }
+  };
+
+  if (compact && collapsed && !hiddenOnNarrow) {
+    return (
+      <div className={styles.mini}>
+        <button type="button" className={styles.miniMain} onClick={() => onCollapsedChange(false)}>
+          <span className={styles.miniText}>
+            <span className={styles.miniName}>{detail.name}</span>
+            <span className={styles.miniMeta}>
+              {podHoryzontem
+                ? 'pod horyzontem'
+                : `${formatDegrees(detail.altitude, 0)} nad horyzontem, ${compassPoint(detail.azimuth)}`}
+            </span>
+          </span>
+          <Icon name="chevronDown" size={16} className={styles.miniChevron} />
+        </button>
+        <IconButton icon="close" label="Odznacz obiekt" onClick={() => select(null)} />
+      </div>
+    );
+  }
 
   const naLiscie = ulubione.some((i) => i.ref === refKey(detail.ref));
 
@@ -211,7 +272,8 @@ export function ObjectPanel({
         }
       >
         <div className={styles.body}>
-          {detail.subtitle && (
+          {/* Podpis „planeta” stoi już w nadtytule, więc drugi raz go nie powtarzamy. */}
+          {detail.subtitle && detail.subtitle !== detail.kind && (
             <p className={styles.verdictReason} style={{ marginTop: 'calc(var(--space-4) * -1)' }}>
               {detail.subtitle}
             </p>
@@ -259,11 +321,16 @@ export function ObjectPanel({
                 {visibility.grade === 'niewidoczne' ? 'Teraz nie do zobaczenia' : `Warunki ${visibility.grade}`}
               </span>
               <span className={styles.verdictReason}>{visibility.reason}</span>
+              {najblizszyWschod && (
+                <span className={styles.verdictRise}>
+                  Wschodzi {formatDate(najblizszyWschod)} o {formatTime(najblizszyWschod)}.
+                </span>
+              )}
             </div>
           </div>
 
           <div className={styles.section}>
-            <p className={styles.sectionTitle}>Położenie teraz</p>
+            <h2 className={styles.sectionTitle}>Położenie teraz</h2>
             <div className={styles.grid}>
               <Stat label="Wysokość" value={formatDegrees(detail.altitude)} />
               <Stat label="Azymut" value={formatAzimuth(detail.azimuth)} />
@@ -280,7 +347,7 @@ export function ObjectPanel({
           </div>
 
           <div className={styles.section}>
-            <p className={styles.sectionTitle}>Wysokość nad horyzontem w ciągu doby</p>
+            <h2 className={styles.sectionTitle}>Wysokość nad horyzontem w ciągu doby</h2>
             <AltitudeChart ra={detail.ra} dec={detail.dec} location={location} date={date} />
             <div className={styles.grid}>
               {riseSet.circumpolar ? (
@@ -307,7 +374,7 @@ export function ObjectPanel({
           {detail.note && <p className={styles.note}>{detail.note}</p>}
 
           <div className={styles.section}>
-            <p className={styles.sectionTitle}>Dane szczegółowe</p>
+            <h2 className={styles.sectionTitle}>Dane szczegółowe</h2>
             <div className={styles.facts}>
               <div className={styles.fact}>
                 <span className={styles.factLabel}>Rektascensja</span>
@@ -331,18 +398,12 @@ export function ObjectPanel({
               icon="target"
               variant="secondary"
               fullWidth
-              onClick={() => focusOn(detail.azimuth, detail.altitude, 26)}
+              onClick={pokazNaMapie}
               disabled={detail.altitude <= -5}
             >
               Pokaż na mapie
             </Button>
           </div>
-
-          {detail.altitude <= 0 && (
-            <Chip tone="down" dot>
-              Obiekt pod horyzontem
-            </Chip>
-          )}
         </div>
       </Panel>
     </div>

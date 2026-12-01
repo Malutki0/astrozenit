@@ -162,7 +162,7 @@ export function MoonSection({ onClose, catalog }: SectionProps) {
         <div className={styles.divider} />
 
         <div>
-          <p className={styles.sectionTitle}>Wschód i zachód</p>
+          <h2 className={styles.sectionTitle}>Wschód i zachód</h2>
           <div className={styles.grid}>
             {data.riseSet.circumpolar ? (
               <Stat label="Widoczność" value="nie zachodzi" />
@@ -186,7 +186,7 @@ export function MoonSection({ onClose, catalog }: SectionProps) {
         </div>
 
         <div>
-          <p className={styles.sectionTitle}>Libracja</p>
+          <h2 className={styles.sectionTitle}>Libracja</h2>
           <div className={styles.grid}>
             <Stat label="Długość" value={formatDegrees(state.librationLon, 2)} />
             <Stat label="Szerokość" value={formatDegrees(state.librationLat, 2)} />
@@ -200,7 +200,7 @@ export function MoonSection({ onClose, catalog }: SectionProps) {
         <div className={styles.divider} />
 
         <div>
-          <p className={styles.sectionTitle}>Najbliższe kwadry</p>
+          <h2 className={styles.sectionTitle}>Najbliższe kwadry</h2>
           <div className={styles.list}>
             {data.quarters.map((q) => (
               <button
@@ -222,7 +222,7 @@ export function MoonSection({ onClose, catalog }: SectionProps) {
         </div>
 
         <div>
-          <p className={styles.sectionTitle}>Fazy w miesiącu: {formatMonthYear(date)}</p>
+          <h2 className={styles.sectionTitle}>Fazy w miesiącu: {formatMonthYear(date)}</h2>
           <div className={styles.phaseStrip}>
             {data.illumination.map((day) => {
               const quarter = data.monthQuarters.find((q) => q.date.getDate() === day.day);

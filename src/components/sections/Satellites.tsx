@@ -1,9 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
 
 import { Panel } from '@/components/shell/Panel';
-import { Button, Chip, Icon, Segmented, Skeleton, Stat, Toggle } from '@/components/ui';
+import { Button, Icon, Segmented, Skeleton, Stat, Toggle } from '@/components/ui';
 import { toObserver } from '@/lib/astro/ephemeris';
-import { compassPoint, formatDate, formatNumber, formatTime } from '@/lib/format';
+import {
+  compassPoint,
+  formatDate,
+  formatDegrees,
+  formatNumber,
+  formatTime,
+  toDateInput,
+} from '@/lib/format';
 import { findPasses, mergePasses } from '@/lib/satellites/passes';
 import type { SatellitePass } from '@/lib/satellites/types';
 import { fixesAbove } from '@/lib/satellites/propagate';
@@ -75,6 +82,34 @@ function passTargets(all: SatelliteRecord[]): SatelliteRecord[] {
 function magnitudeLabel(mag: number | null): string {
   if (mag === null) return 'jasność nieznana';
   return `${formatNumber(mag, 1)} mag`;
+}
+
+const POL_DOBY_MS = 12 * 3_600_000;
+
+/*
+ * Przeloty pogrupowane nocami, a nie dniami kalendarza.
+ *
+ * Przelot o pierwszej w nocy należy do tej samej nocy, co ten z wieczora, a data
+ * w kalendarzu jest już następna. Cofnięcie o pół doby sprowadza całą noc do jednego
+ * dnia, tego, w którym się zaczęła.
+ */
+function wedlugNocy(passes: SatellitePass[]) {
+  const noce: { klucz: string; tytul: string; passes: SatellitePass[] }[] = [];
+  for (const pass of passes) {
+    const wieczor = new Date(pass.start.getTime() - POL_DOBY_MS);
+    const klucz = toDateInput(wieczor);
+    let noc = noce.find((n) => n.klucz === klucz);
+    if (!noc) {
+      const ranek = new Date(wieczor);
+      ranek.setDate(ranek.getDate() + 1);
+      const poczatek =
+        wieczor.getMonth() === ranek.getMonth() ? String(wieczor.getDate()) : formatDate(wieczor);
+      noc = { klucz, tytul: `Noc z ${poczatek} na ${formatDate(ranek)}`, passes: [] };
+      noce.push(noc);
+    }
+    noc.passes.push(pass);
+  }
+  return noce;
 }
 
 export function SatellitesSection({ onClose }: SectionProps) {
@@ -235,7 +270,7 @@ export function SatellitesSection({ onClose }: SectionProps) {
 
             {view === 'przeloty' ? (
               <div>
-                <p className={styles.sectionTitle}>Widoczne przeloty przez najbliższe dwie doby</p>
+                <h2 className={styles.sectionTitle}>Widoczne przeloty przez najbliższe dwie doby</h2>
                 {computingPasses && passes.length === 0 ? (
                   /*
                    * Liczenie trwa około sekundy, rozłożonej na porcje. Przez ten czas
@@ -261,35 +296,42 @@ export function SatellitesSection({ onClose }: SectionProps) {
                     w którym u nas jest już ciemno, a na wysokości orbity wciąż świeci Słońce.
                   </p>
                 ) : (
-                  <div className={styles.list}>
-                    {passes.map((pass) => (
-                      <div key={`${pass.id}-${pass.start.getTime()}`} className={styles.row}>
-                        <span className={styles.rowIcon}>
-                          <Icon name="satellite" size={16} />
-                        </span>
-                        <span className={styles.rowMain}>
-                          <span className={styles.rowTitle}>
-                            {pass.label ?? pass.name}
-                            {/* Numer katalogowy przy nazwach, które się powtarzają:
-                              * na orbicie krąży kilkanaście członów rakiet tego samego typu. */}
-                            {!pass.label && <span className={styles.rowNote}> NORAD {pass.id}</span>}
-                          </span>
-                          <span className={styles.rowSub}>
-                            {formatDate(pass.start)}, od {formatTime(pass.start)} do{' '}
-                            {formatTime(pass.end)}. Wschodzi na {compassPoint(pass.startAzimuth)},
-                            góruje {Math.round(pass.maxAltitude)} stopni nad horyzontem na{' '}
-                            {compassPoint(pass.peakAzimuth)}, znika na {compassPoint(pass.endAzimuth)}.
-                          </span>
-                        </span>
-                        <span className={styles.rowNumbers}>
-                          <span className={`${styles.rowValue} num`}>{magnitudeLabel(pass.magnitude)}</span>
-                          <span className={`${styles.rowValueMuted} num`}>
-                            {Math.round((pass.end.getTime() - pass.start.getTime()) / 60000)} min
-                          </span>
-                        </span>
+                  wedlugNocy(passes).map((noc) => (
+                    <div key={noc.klucz} className={styles.nightGroup}>
+                      <h3 className={styles.nightTitle}>{noc.tytul}</h3>
+                      <div className={styles.list}>
+                        {noc.passes.map((pass) => (
+                          <div key={`${pass.id}-${pass.start.getTime()}`} className={styles.row}>
+                            <span className={`${styles.passTime} num`}>{formatTime(pass.start)}</span>
+                            <span className={styles.rowMain}>
+                              <span className={styles.rowTitle}>
+                                {pass.label ?? pass.name}
+                                {/* Numer katalogowy przy nazwach, które się powtarzają:
+                                  * na orbicie krąży kilkanaście członów rakiet tego samego typu. */}
+                                {!pass.label && (
+                                  <span className={styles.rowNote}>NORAD {pass.id}</span>
+                                )}
+                              </span>
+                              <span className={styles.rowSub}>
+                                Wschodzi na {compassPoint(pass.startAzimuth)}, góruje{' '}
+                                {formatDegrees(pass.maxAltitude, 0)} nad horyzontem na{' '}
+                                {compassPoint(pass.peakAzimuth)}, znika na{' '}
+                                {compassPoint(pass.endAzimuth)} o {formatTime(pass.end)}.
+                              </span>
+                            </span>
+                            <span className={styles.passNumbers}>
+                              <span className={`${styles.rowValue} num`}>
+                                {magnitudeLabel(pass.magnitude)}
+                              </span>
+                              <span className={`${styles.rowValue} ${styles.rowValueMuted} num`}>
+                                {Math.round((pass.end.getTime() - pass.start.getTime()) / 60000)} min
+                              </span>
+                            </span>
+                          </div>
+                        ))}
                       </div>
-                    ))}
-                  </div>
+                    </div>
+                  ))
                 )}
                 <p className={styles.hint}>
                   Satelita wygląda jak gwiazda, która równo sunie przez niebo i nie miga.
@@ -299,9 +341,9 @@ export function SatellitesSection({ onClose }: SectionProps) {
               </div>
             ) : (
               <div>
-                <p className={styles.sectionTitle}>
+                <h2 className={styles.sectionTitle}>
                   Nad horyzontem o {formatTime(date)}
-                </p>
+                </h2>
                 <div className={styles.grid}>
                   <Stat label="Obiektów powyżej 10 stopni" value={String(above.length)} />
                   <Stat
@@ -337,7 +379,7 @@ export function SatellitesSection({ onClose }: SectionProps) {
                         </span>
                         <span className={styles.rowNumbers}>
                           <span className={`${styles.rowValue} num`}>
-                            {Math.round(fix.altitude)} st
+                            {formatDegrees(fix.altitude, 0)}
                           </span>
                           <span className={`${styles.rowValueMuted} num`}>
                             {compassPoint(fix.azimuth)}
@@ -351,13 +393,11 @@ export function SatellitesSection({ onClose }: SectionProps) {
             )}
 
             <div className={styles.divider} />
-            <div className={styles.chipRow}>
-              <Chip>{set.builtin ? 'kopia wbudowana w aplikację' : set.source}</Chip>
-              <Chip>
-                elementy z {formatDate(new Date(set.fetchedAt))}, {formatTime(new Date(set.fetchedAt))}
-              </Chip>
-            </div>
-            <p className={styles.hint} style={{ marginTop: 'var(--space-2)' }}>
+            <p className={styles.hint} style={{ marginTop: 0 }}>
+              Dane: {set.builtin ? 'kopia wbudowana w aplikację' : set.source}, elementy z{' '}
+              {formatDate(new Date(set.fetchedAt))}, {formatTime(new Date(set.fetchedAt))}.
+            </p>
+            <p className={styles.hint} style={{ marginTop: 0 }}>
               Położenia liczy model SGP4 na elementach orbitalnych z Celestraku, które są
               w domenie publicznej. Elementy starzeją się: po tygodniu błąd momentu przelotu
               sięga kilku minut, dlatego przy każdym wejściu sprawdzamy, czy nie ma świeższych.

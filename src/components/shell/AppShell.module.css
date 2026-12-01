@@ -160,6 +160,8 @@
   letter-spacing: 0.01em;
   line-height: 1.15;
   text-align: center;
+  /* „O projekcie” łamało się po pierwszej literze. Mieści się w jednym wierszu. */
+  white-space: nowrap;
 }
 
 .railDivider {
@@ -306,7 +308,10 @@
   right: var(--space-3);
   z-index: var(--z-panel);
   width: 356px;
-  max-height: calc(100vh - var(--topbar-height) - var(--space-3) * 4 - 132px);
+  /* Cała wysokość pod paskiem górnym. Oś czasu odsuwa się w lewo, a nie pod kartę:
+   * wcześniej karta kończyła się wyżej, ale i tak zasłaniała róg osi z przyciskiem
+   * powrotu do „teraz”. */
+  max-height: calc(100dvh - var(--topbar-height) - var(--space-3) * 3);
   display: flex;
   flex-direction: column;
   border-radius: var(--radius-2xl);
@@ -345,9 +350,17 @@
 .dock {
   transition:
     left var(--dur-sheet) var(--ease-panel),
+    right var(--dur-sheet) var(--ease-panel),
     opacity var(--dur-panel) var(--ease-out),
     transform var(--dur-panel) var(--ease-out),
     visibility 0s linear 0s;
+}
+
+/* Obok karty obiektu oś czasu środkuje się w tym, co zostało po jej lewej stronie. */
+@media (min-width: 901px) {
+  .dockUnderDetail {
+    right: calc(356px + var(--space-3) * 2);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -372,6 +385,15 @@
 
 @media (max-width: 1259px) {
   .dockAside {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+  }
+}
+
+/* Panel sekcji po lewej i karta po prawej zostawiają środek zbyt wąski na oś czasu. */
+@media (min-width: 901px) and (max-width: 1599px) {
+  .dockAside.dockUnderDetail {
     opacity: 0;
     visibility: hidden;
     transform: translateY(14px);
@@ -595,6 +617,13 @@
   }
 }
 
+/* Szeroki panel ma miejsce na większy tytuł. Wąski i telefon zostają przy podstawowym. */
+@media (min-width: 901px) {
+  .panelWide .panelTitle {
+    font-size: 2.125rem;
+  }
+}
+
 /* ------------------------------------------------- przyciski górnego pasa */
 
 .topbarButton {
@@ -789,7 +818,6 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   pointer-events: none;
   z-index: 0;
 }
@@ -807,31 +835,44 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.92) saturate(0.85) contrast(1.05);
+  filter: brightness(0.96) saturate(0.92);
+  /*
+   * Zdjęcie wygasa w materiał panelu, a nie w prostokąt o wpisanej barwie. Gradient
+   * w stałym kolorze nigdy nie trafiał w kolor szkła pod spodem i kończył się
+   * poziomym szwem przez cały panel.
+   */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 34%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 34%, transparent 100%);
 }
 
 /*
- * Gradient schodzący do barwy panelu. Bez niego dolna krawędź zdjęcia byłaby
- * ostrą poziomą kreską przez środek panelu, a jasne miejsca zdjęcia potrafiłyby
- * zejść z kontrastem tytułu poniżej progu czytelności.
+ * Przyciemnienie od strony tytułu. Tytuł stoi po lewej, więc tam zdjęcie musi zejść
+ * z jasnością: na tarczy Jowisza albo na panelach stacji biały napis się gubił.
+ * Prawa strona zostaje czysta, bo tam jest tylko zdjęcie.
  */
 .panelPhoto::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to bottom,
-    oklch(0.11 0.02 265 / 0.12) 0%,
-    oklch(0.11 0.02 265 / 0.34) 44%,
-    oklch(0.11 0.02 265 / 0.82) 80%,
-    oklch(0.11 0.02 265) 100%
-  );
+  background:
+    linear-gradient(
+      to right,
+      oklch(0.12 0.022 265 / 0.78) 0%,
+      oklch(0.12 0.022 265 / 0.5) 38%,
+      transparent 78%
+    ),
+    linear-gradient(to top, oklch(0.12 0.022 265 / 0.6) 0%, transparent 56%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
 }
 
 .panelPhotoCredit {
   position: absolute;
-  right: var(--space-3);
+  right: var(--space-4);
   bottom: var(--space-2);
+  /* Nad przyciemnieniem. Bez własnej warstwy podpis leżał pod gradientem i był
+   * praktycznie niewidoczny, a licencje wymagają, żeby dało się go przeczytać. */
+  z-index: 1;
   font-size: 10px;
   letter-spacing: 0.02em;
   color: oklch(1 0 0 / 0.74);
@@ -855,8 +896,52 @@
   position: relative;
   overflow: hidden;
   border-bottom: none;
-  padding-top: var(--space-6);
-  padding-bottom: var(--space-6);
+  padding-top: var(--space-7);
+  padding-bottom: 40px;
+}
+
+/* Treść zaczyna się bliżej, bo odstęp robi już wygasające zdjęcie. */
+.panelHeaderOverPhoto + .panelBody {
+  padding-top: var(--space-3);
+}
+
+/*
+ * Telefon trzymany poziomo. Na wysokość zostaje około dwustu pikseli, a nagłówek
+ * ze zdjęciem zajmował je wszystkie i treści nie było widać. Tu przewija się cały
+ * panel razem z nagłówkiem. Tło jest prawie kryjące, bo rozmycie leży na
+ * pseudoelemencie, który przy przewijaniu odjeżdża z pierwszym ekranem.
+ */
+@media (max-width: 900px) and (max-height: 520px) {
+  .panel,
+  .detail {
+    display: block;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: oklch(0.14 0.026 265 / 0.97);
+  }
+
+  .panelBody {
+    overflow: visible;
+    contain: none;
+  }
+
+  .panelHeaderOverPhoto {
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-5);
+  }
+}
+
+@media (pointer: coarse) {
+  .panelClose > button {
+    width: var(--tap-min);
+    height: var(--tap-min);
+  }
+}
+
+/* Krzyżyk stoi na zdjęciu, więc dostaje własne podłoże. */
+.panelHeaderOverPhoto .panelClose > button {
+  background: oklch(0.12 0.022 265 / 0.6);
+  color: var(--text-primary);
 }
 
 .panelHeaderOverPhoto > .panelTitleGroup,

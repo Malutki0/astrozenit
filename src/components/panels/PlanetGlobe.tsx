@@ -169,7 +169,13 @@ export function PlanetGlobe({
 }: PlanetGlobeProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [atlas, setAtlas] = useState<PlanetAtlas | null>(null);
-  const [rings, setRings] = useState<RingProfile | null>(null);
+  const [ringProfile, setRingProfile] = useState<RingProfile | null>(null);
+  /*
+   * Wczytany profil zostaje w stanie, ale rysuje się wyłącznie przy Saturnie. Karta
+   * obiektu używa jednego globusa dla kolejnych planet, więc bez tego warunku Wenus
+   * albo Mars otwarte zaraz po Saturnie dostawały jego pierścienie.
+   */
+  const rings = body === 'saturn' ? ringProfile : null;
   const [dragging, setDragging] = useState(false);
 
   /* Kąty obrotu poza stanem Reacta: zmieniają się w każdej klatce. */
@@ -191,7 +197,7 @@ export function PlanetGlobe({
      * tak samo wyraźnie jak Saturnowe kłamałyby o tym, co widać. */
     if (body === 'saturn') {
       void loadRingProfile().then((loaded) => {
-        if (!cancelled) setRings(loaded);
+        if (!cancelled) setRingProfile(loaded);
       });
     }
     return () => {

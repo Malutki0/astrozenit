@@ -54,6 +54,7 @@ export function TonightSection({ onClose, catalog }: SectionProps) {
 
   const groups = ['Planety', 'Obiekty głębokiego nieba', 'Jasne gwiazdy'];
   const total = picks.length;
+  const zachmurzenie = ctx.weather?.cloudCover ?? null;
 
   return (
     <Panel
@@ -65,7 +66,7 @@ export function TonightSection({ onClose, catalog }: SectionProps) {
     >
       <div className={styles.stack}>
         <div>
-          <p className={styles.sectionTitle}>Okno ciemności</p>
+          <h2 className={styles.sectionTitle}>Okno ciemności</h2>
           <div className={styles.grid}>
             <Stat label="Zachód" value={formatTime(night.sunset)} />
             <Stat label="Zmierzch" value={formatTime(night.astronomicalDusk)} />
@@ -82,7 +83,7 @@ export function TonightSection({ onClose, catalog }: SectionProps) {
         <div className={styles.divider} />
 
         <div>
-          <p className={styles.sectionTitle}>Kiedy co jest nad horyzontem</p>
+          <h2 className={styles.sectionTitle}>Kiedy co jest nad horyzontem</h2>
           <PlanetVisibility />
         </div>
 
@@ -91,11 +92,12 @@ export function TonightSection({ onClose, catalog }: SectionProps) {
         {total === 0 ? (
           <div>
             <Chip tone="down" dot>
-              Brak obiektów spełniających kryteria
+              Teraz nie ma czego polecić
             </Chip>
             <p className={styles.hint}>
-              O tej porze niebo jest zbyt jasne albo interesujące obiekty są pod horyzontem.
-              Przesuń oś czasu na środek nocy, żeby zobaczyć pełną listę.
+              {zachmurzenie !== null && zachmurzenie >= 70
+                ? `Chmury zasłaniają teraz ${Math.round(zachmurzenie)} % nieba, więc żaden obiekt nie ma dobrych warunków. Godziny z lepszą pogodą pokazuje sekcja Chmury.`
+                : 'O tej porze niebo jest zbyt jasne albo interesujące obiekty są pod horyzontem. Przesuń oś czasu na środek nocy, żeby zobaczyć pełną listę.'}
             </p>
           </div>
         ) : (

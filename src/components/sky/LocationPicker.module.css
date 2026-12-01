@@ -102,7 +102,6 @@
 }
 
 .bortleValue {
-  font-family: var(--font-mono);
   font-size: var(--text-2xs);
   color: var(--text-tertiary);
   width: 1.4em;
@@ -110,11 +109,11 @@
 }
 
 .sectionLabel {
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-tertiary);
-  margin-bottom: var(--space-2);
+  font-size: var(--text-md);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-title);
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
   font-weight: 600;
 }
 
@@ -186,7 +185,6 @@
 }
 
 .currentCoords {
-  font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--text-tertiary);
   margin-top: 3px;

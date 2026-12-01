@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 
 import { Panel } from '@/components/shell/Panel';
-import { Chip, Icon, Stat } from '@/components/ui';
+import { Icon, Stat } from '@/components/ui';
 import { MAP_ATTRIBUTION } from '@/components/map/TileMap';
 import { bugReportHref, safeHref, SITE } from '@/config/site';
 import { kontaNaSerwerze } from '@/lib/auth';
@@ -100,7 +100,7 @@ export function AboutSection({ onClose }: SectionProps) {
         <div className={styles.divider} />
 
         <div>
-          <p className={styles.sectionTitle}>Kto to robi</p>
+          <h2 className={styles.sectionTitle}>Kto to robi</h2>
           <p className={styles.explainBody}>
             AstroZenit to prywatny projekt jednej osoby, pisany po godzinach. Nie stoi za nim
             firma ani redakcja, więc nie ma tu reklam, śledzenia zachowań ani sprzedaży danych.
@@ -118,7 +118,7 @@ export function AboutSection({ onClose }: SectionProps) {
         <div className={styles.divider} />
 
         <div>
-          <p className={styles.sectionTitle}>Wersja beta i zgłaszanie błędów</p>
+          <h2 className={styles.sectionTitle}>Wersja beta i zgłaszanie błędów</h2>
           <p className={styles.explainBody}>
             To wersja beta. Mapa, kalendarz i prognoza działają, ale serwis wciąż się zmienia
             i na pewno ma błędy, których nikt jeszcze nie zauważył. Jeśli coś liczy się źle,
@@ -136,7 +136,7 @@ export function AboutSection({ onClose }: SectionProps) {
         <div className={styles.divider} />
 
         <div>
-          <p className={styles.sectionTitle}>Dlaczego w przeglądarce, a nie w sklepie z aplikacjami</p>
+          <h2 className={styles.sectionTitle}>Dlaczego w przeglądarce, a nie w sklepie z aplikacjami</h2>
           <p className={styles.explainBody}>
             Bo do patrzenia w niebo nie trzeba niczego instalować. Ten sam adres działa na
             iPhonie, na Androidzie i na komputerze, bez konta w sklepie i bez zgód na dostęp
@@ -150,7 +150,7 @@ export function AboutSection({ onClose }: SectionProps) {
         <div className={styles.divider} />
 
         <div>
-          <p className={styles.sectionTitle}>Zanim założysz konto</p>
+          <h2 className={styles.sectionTitle}>Zanim założysz konto</h2>
           {kontaNaSerwerze ? (
             <p className={styles.explainBody}>
               AstroZenit liczy wszystko w Twojej przeglądarce. Serwer podaje pliki strony
@@ -238,12 +238,13 @@ export function AboutSection({ onClose }: SectionProps) {
         <div className={styles.divider} />
 
         <div>
-          <p className={styles.sectionTitle}>Co liczy się na Twoim urządzeniu</p>
+          <h2 className={styles.sectionTitle}>Co liczy się na Twoim urządzeniu</h2>
           <p className={styles.explainBody}>
-            Prawie wszystko, i tak zostanie także po uruchomieniu kont. Położenia gwiazd,
+            Prawie wszystko. Położenia gwiazd,
             planet i Księżyca, wschody i zachody, fazy, zaćmienia, ocena warunków
             obserwacyjnych i cała mapa nieba powstają w przeglądarce, z danych wbudowanych
-            w aplikację. Po pierwszym wczytaniu mapa nieba działa bez połączenia z internetem.
+            w aplikację. Gdy strona jest już otwarta, mapa nieba działa bez połączenia
+            z internetem.
           </p>
           <p className={styles.explainBody}>
             Sieci wymagają tylko cztery rzeczy, i każda mówi o tym wprost, gdy jej brakuje:
@@ -251,14 +252,15 @@ export function AboutSection({ onClose }: SectionProps) {
             miejscowości oraz aktualności.
           </p>
           <p className={styles.explainBody}>
-            Teksty NASA w aktualnościach tłumaczy na polski model językowy Claude firmy
-            Anthropic, raz na dobę, w zadaniu uruchamianym poza serwisem. Trafiają do niego
-            wyłącznie teksty NASA, a nie dane osób, które korzystają z AstroZenitu.
+            Przekłady tekstów NASA w aktualnościach robi model językowy Claude firmy
+            Anthropic, w zadaniu uruchamianym poza serwisem. Wpis bez przekładu ma dopisek
+            „po angielsku”. Do modelu trafiają wyłącznie teksty NASA, a nie dane osób,
+            które korzystają z AstroZenitu.
           </p>
         </div>
 
         <div>
-          <p className={styles.sectionTitle}>Skąd pochodzą dane</p>
+          <h2 className={styles.sectionTitle}>Skąd pochodzą dane</h2>
           <div className={styles.list}>
             {SOURCES.map((source) => (
               <div key={source.name} className={styles.row}>
@@ -280,7 +282,7 @@ export function AboutSection({ onClose }: SectionProps) {
         <div className={styles.divider} />
 
         <div>
-          <p className={styles.sectionTitle}>Kontakt</p>
+          <h2 className={styles.sectionTitle}>Kontakt</h2>
           <div className={styles.list}>
             {contact.map((channel) => (
               <LinkRow key={channel.label} channel={channel} />
@@ -289,16 +291,10 @@ export function AboutSection({ onClose }: SectionProps) {
               <LinkRow key={channel.label} channel={channel} />
             ))}
           </div>
-
-          <div className={styles.chipRow}>
-            <Chip>prywatny projekt</Chip>
-            <Chip>wersja beta</Chip>
-          </div>
         </div>
 
         <p className={styles.hint}>
-          Znalazłeś błąd w liczbach? To najcenniejsza informacja zwrotna, jaką można tu
-          przesłać. Aplikacja ma zestaw kontroli porównujących wyniki z wartościami
+          Błąd w liczbach to najcenniejsza informacja, jaką można tu przesłać. Aplikacja ma zestaw kontroli porównujących wyniki z wartościami
           wzorcowymi, ale żadna kontrola nie zastąpi kogoś, kto stanął na dworze
           i porównał mapę z niebem.
         </p>

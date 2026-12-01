@@ -178,12 +178,18 @@
 
 /* ---------- Etykieta stanu ---------- */
 
+/*
+ * Etykieta stanu ma mały promień, a filtry są pigułkami. Wcześniej jedno i drugie
+ * było pigułką i nie dało się odróżnić opisu od przycisku.
+ */
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
+  gap: 6px;
+  /* W kolumnie elastycznej etykieta rozciągała się na całą szerokość panelu. */
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
   font-size: var(--text-xs);
   font-weight: 590;
   letter-spacing: var(--tracking-caption);
@@ -218,9 +224,15 @@
   color: var(--signal-warn);
 }
 
+/* Tekst jaśniejszy niż kolor stanu, bo własne tło etykiety zabierało mu kontrast.
+ * Barwę stanu niesie kropka. */
 .chipDown {
   background: var(--signal-down-muted);
-  color: var(--signal-down);
+  color: var(--text-secondary);
+}
+
+.chipDown .dot {
+  background: var(--signal-down);
 }
 
 .dot {
@@ -434,8 +446,15 @@
 }
 
 .segmentActive {
-  background: var(--surface-raised);
+  background: var(--surface-overlay);
   color: var(--text-primary);
+}
+
+/* Palec potrzebuje większego celu niż kursor. */
+@media (pointer: coarse) {
+  .segment {
+    min-height: 36px;
+  }
 }
 
 /* ---------- Wskaźniki ładowania i stany puste ---------- */
@@ -473,21 +492,27 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-3);
-  padding: var(--space-6) var(--space-5);
-  border: 1px dashed var(--hairline);
+  padding: var(--space-5);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
+  background: oklch(1 0 0 / 0.025);
 }
 
 .emptyTitle {
   font-family: var(--font-display);
+  font-weight: 600;
   font-size: var(--text-md);
   color: var(--text-primary);
 }
 
 .emptyBody {
   font-size: var(--text-sm);
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   max-width: 46ch;
+}
+
+.emptyAction {
+  margin-top: var(--space-2);
 }
 
 /* ---------- Wartość opisana ---------- */

@@ -55,7 +55,8 @@
   margin-top: -2px;
   padding-bottom: var(--space-2);
   border-bottom: 1px solid var(--hairline);
-  max-width: 52ch;
+  /* Tekst ma najwyżej 52 znaki, ale kreska pod nim biegnie przez cały panel. */
+  padding-right: max(0px, calc(100% - 52ch));
 }
 
 .toggles > div:last-child .toggleHint {
@@ -64,17 +65,20 @@
 }
 
 /*
- * Nagłówek grupy w spisie. Wzorzec z list zgrupowanych w iOS: wersaliki, drobne,
- * w kolorze drugorzędnym. Wersaliki są tu na miejscu, bo to etykieta sekcji,
- * a nie treść: czyta się ją raz i służy do orientacji, nie do lektury.
+ * Nagłówek grupy: zwykłe zdanie, pierwszoplanowe.
+ *
+ * Wcześniej były to drobne szare wersaliki. Przy kilkunastu takich etykietach na panel
+ * wszystkie wyglądały jednakowo i żadna nie prowadziła wzroku, a w regulaminie tytuły
+ * punktów były mniejsze od treści, którą otwierały.
  */
 .sectionTitle {
-  font-size: var(--text-xs);
+  font-size: var(--text-md);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-tertiary);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-title);
+  color: var(--text-primary);
   margin-bottom: var(--space-3);
+  text-wrap: balance;
 }
 
 /*
@@ -153,8 +157,9 @@
 
 .rowTitle {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--space-2);
+  gap: 0 var(--space-2);
   font-size: var(--text-md);
   font-weight: 400;
   letter-spacing: var(--tracking-normal);
@@ -242,9 +247,6 @@
   align-items: center;
   gap: var(--space-2);
   flex-wrap: wrap;
-  padding-bottom: var(--space-4);
-  border-bottom: 1px solid var(--hairline);
-  margin-bottom: var(--space-2);
 }
 
 .count {
@@ -252,6 +254,43 @@
   color: var(--text-tertiary);
   margin-left: auto;
   font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Wiersz przelotu. Godzina stoi z przodu, bo od niej zaczyna się każda decyzja
+ * o wyjściu na dwór, a jasność i czas trwania stoją jedno pod drugim, żeby na
+ * telefonie nie zabierały opisowi połowy szerokości.
+ */
+.passTime {
+  flex: none;
+  align-self: flex-start;
+  width: 3.25rem;
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.passNumbers {
+  flex: none;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.nightGroup + .nightGroup {
+  margin-top: var(--space-5);
+}
+
+.nightTitle {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: var(--tracking-body);
+  line-height: var(--leading-snug);
+  margin-bottom: var(--space-1);
 }
 
 /*
@@ -275,10 +314,9 @@
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-3);
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-tertiary);
+  font-size: var(--text-base);
+  letter-spacing: var(--tracking-title);
+  color: var(--text-primary);
   margin: var(--space-4) 0 var(--space-2);
   font-weight: 600;
 }
@@ -317,9 +355,9 @@
   min-height: 32px;
   padding: 0 var(--space-3);
   border-radius: var(--radius-pill);
-  border: 1px solid var(--hairline);
-  color: var(--text-tertiary);
-  font-size: var(--text-base);
+  border: 1px solid var(--hairline-strong);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
   font-weight: 500;
   letter-spacing: var(--tracking-body);
   transition:
@@ -340,6 +378,12 @@
   transform: scale(0.96);
 }
 
+@media (pointer: coarse) {
+  .chipButton {
+    min-height: 38px;
+  }
+}
+
 .chipButtonActive,
 .chipButtonActive:hover {
   color: var(--accent);
@@ -349,10 +393,13 @@
 
 /* ------------------------------------------------------------ karty figur */
 
+/* Karty mają wewnętrzny odstęp na podświetlenie, więc siatka cofa go na zewnątrz
+ * i miniatury stoją w tej samej osi, co reszta panelu. */
 .figureGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: var(--space-2);
+  margin: 0 calc(var(--space-3) * -1);
 }
 
 .figureCard {
@@ -442,6 +489,7 @@
 }
 
 .moonPercent {
+  font-weight: 600;
   font-family: var(--font-display);
   font-size: var(--text-2xl);
   line-height: 1;
@@ -751,6 +799,18 @@
   justify-content: flex-end;
   border-radius: 4px;
   background: color-mix(in oklch, var(--surface-raised) 55%, transparent);
+}
+
+/* Na najwęższych telefonach osiemnaście godzin musi się zmieścić bez przewijania w bok. */
+@media (max-width: 359px) {
+  .cloudChart {
+    gap: 1px;
+    padding: var(--space-1);
+  }
+
+  .cloudHour {
+    min-width: 12px;
+  }
 }
 
 /* Noc astronomiczna dostaje ciemniejsze tło, tak jak pasek na osi czasu. */

@@ -133,7 +133,9 @@ export function ObjectRow({
             {detail.altitude > 0 ? formatDegrees(detail.altitude, 0) : 'pod horyzontem'}
           </span>
         )}
-        <ScoreBar visibility={detail.visibility} />
+        {/* Pod horyzontem ocena jest zawsze zerowa, a stan mówi już tekst obok.
+          * Szereg pustych pasków wyglądał jak niewczytane dane. */}
+        {detail.altitude > 0 && <ScoreBar visibility={detail.visibility} />}
       </span>
     </button>
   );

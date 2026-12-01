@@ -149,13 +149,15 @@ ol {
   outline: none;
 }
 
-/* Liczby nie skacza przy zmianie wartosci w czasie rzeczywistym. */
+/*
+ * Liczby nie skaczą przy zmianie wartości w czasie rzeczywistym.
+ *
+ * Stałą szerokość dają cyfry tabelaryczne tego samego kroju, co reszta tekstu. Krój
+ * maszynowy stał tu obok zwykłego i w jednym wierszu spotykały się dwa różne zera.
+ */
 .num,
 [data-num] {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-feature-settings: 'tnum' 1;
-  letter-spacing: -0.01em;
 }
 
 /* Pasek przewijania dopasowany do ciemnej powierzchni. */

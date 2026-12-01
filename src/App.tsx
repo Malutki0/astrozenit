@@ -184,7 +184,7 @@ function NotFound() {
     <Panel eyebrow="Nie znaleziono" title="Nie ma takiej strony" onClose={() => navigate('/')}>
       <div style={{ display: 'grid', gap: 'var(--space-4)', maxWidth: '52ch' }}>
         <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-          Adres, pod który trafiłeś, nie odpowiada żadnej sekcji AstroZenitu. Mógł się
+          Ten adres nie odpowiada żadnej sekcji AstroZenitu. Mógł się
           zmienić albo zawierać literówkę. Mapa nieba działa niezależnie od tego i czeka
           pod przyciskiem poniżej.
         </p>

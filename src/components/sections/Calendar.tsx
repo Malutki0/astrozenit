@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
 import { Panel } from '@/components/shell/Panel';
-import { Chip, IconButton, Segmented, Skeleton } from '@/components/ui';
+import { IconButton, Segmented, Skeleton } from '@/components/ui';
 import { toObserver } from '@/lib/astro/ephemeris';
 import { generateEvents } from '@/lib/astro/events';
 import { monthIllumination } from '@/lib/astro/moon';
@@ -282,10 +282,10 @@ export function CalendarSection({ onClose }: SectionProps) {
               {horizonGroups.map((group) => (
                 <div key={group.label}>
                   <div className={styles.groupHead}>
-                    <p className={styles.sectionTitle} style={{ margin: 0 }}>
+                    <h2 className={styles.sectionTitle} style={{ margin: 0 }}>
                       {group.label}
-                    </p>
-                    <Chip>{group.events.length}</Chip>
+                    </h2>
+                    <span className={styles.count}>{group.events.length}</span>
                   </div>
                   <div className={styles.cardStack}>
                     {group.events.map((event) => (
@@ -353,9 +353,9 @@ export function CalendarSection({ onClose }: SectionProps) {
 
             {selectedDate ? (
               <div>
-                <p className={styles.sectionTitle}>
+                <h2 className={styles.sectionTitle}>
                   {formatWeekday(selectedDate)}, {formatDate(selectedDate)}
-                </p>
+                </h2>
                 {selectedEvents.length === 0 ? (
                   <p className={styles.hint} style={{ marginTop: 0 }}>
                     Tego dnia nie wypada żadne szczególne zjawisko. To dobra noc na spokojne

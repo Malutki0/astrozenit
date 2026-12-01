@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
-import { Button, Chip, Field, IconButton } from '@/components/ui';
+import { Panel } from '@/components/shell/Panel';
+import sekcje from '@/components/sections/sections.module.css';
+import { Button, Chip, Field } from '@/components/ui';
 import {
   ADMIN_LOGIN,
   authProvider,
@@ -84,7 +86,7 @@ function LoginForm() {
     if (ok) {
       setPassword('');
       setPassword2('');
-      setUdane('Konto założone. Jesteś zalogowany.');
+      setUdane('Konto założone, logowanie gotowe.');
     }
   };
 
@@ -143,7 +145,7 @@ function LoginForm() {
           label="Nazwa wyświetlana"
           value={displayName}
           autoComplete="nickname"
-          hint="Nieobowiązkowa. Tak podpisane będą twoje obserwacje w Ulubionych."
+          hint="Nieobowiązkowa. Tak podpisane będą Twoje obserwacje w Ulubionych."
           onChange={(e) => setDisplayName(e.target.value)}
         />
       )}
@@ -302,7 +304,9 @@ function NewPasswordForm({ token, onDone }: { token: string; onDone: (tekst: str
 
   return (
     <form className={styles.editor} onSubmit={submit}>
-      <p className={styles.eyebrow}>Nowe hasło</p>
+      <h2 className={sekcje.sectionTitle} style={{ margin: 0 }}>
+        Nowe hasło
+      </h2>
       <Field
         label="Nowe hasło"
         type="password"
@@ -352,7 +356,12 @@ function ChangePasswordForm() {
     const result = await authProvider.changePassword(current, next);
     setBusy(false);
     if (result.ok) {
-      setMessage({ ok: true, text: 'Hasło zmienione. Zapamiętaj je, nie da się go odtworzyć.' });
+      setMessage({
+        ok: true,
+        text: kontaNaSerwerze
+          ? 'Hasło zmienione.'
+          : 'Hasło zmienione. Zapamiętaj je, nie da się go odtworzyć.',
+      });
       setCurrent('');
       setNext('');
       setRepeat('');
@@ -448,8 +457,8 @@ function DeleteAccountForm({ login }: { login: string }) {
   return (
     <form className={styles.editor} onSubmit={submit}>
       <p className={styles.accountMeta}>
-        Konto zniknie z tej przeglądarki razem z listą ulubionych i notatkami. Tego nie da się
-        cofnąć. Wpisz hasło, żeby potwierdzić.
+        {kontaNaSerwerze ? 'Konto zniknie z serwera' : 'Konto zniknie z tej przeglądarki'} razem
+        z listą ulubionych i notatkami. Tego nie da się cofnąć. Wpisz hasło, żeby potwierdzić.
       </p>
       <Field
         label="Hasło"
@@ -496,38 +505,29 @@ export function AccountPage() {
   }, [session]);
 
   return (
-    <div className={styles.page}>
-      <div className={styles.inner}>
-        <div className={styles.top}>
-          <div style={{ minWidth: 0 }}>
-            <span className={styles.eyebrow}>Konto</span>
-            <h1 className={styles.pageTitle}>{session ? 'Zalogowany' : 'Konto'}</h1>
-            {/*
-              * Opis zależny od roli.
-              *
-              * Wcześniej każdy zalogowany czytał, że ma dostęp do panelu redakcyjnego, także
-              * czytelnik, który dostępu nie ma. Aplikacja blokowała go poprawnie, ale mówiła
-              * co innego, niż robiła, a to jest gorsze niż sama blokada: użytkownik wyciąga
-              * z tego wniosek, że coś się popsuło.
-              */}
-            <p className={styles.lede}>
-              {kontaNaSerwerze
-                ? !session
-                  ? 'Konto służy do zbierania obiektów w Ulubionych i działa na każdym urządzeniu, na którym się zalogujesz. Reszta serwisu działa bez niego.'
-                  : session.role === 'admin'
-                    ? 'Masz dostęp do panelu redakcyjnego. Zostajesz zalogowany przez trzydzieści dni albo do wylogowania.'
-                    : 'Konto czytelnika: zbierasz obiekty w Ulubionych. Zostajesz zalogowany przez trzydzieści dni albo do wylogowania.'
-                : !session
-                  ? 'Konto służy do zbierania obiektów w Ulubionych. Zapisuje się tylko w tej przeglądarce, a reszta serwisu działa bez niego.'
-                  : session.role === 'admin'
-                    ? 'Masz dostęp do panelu redakcyjnego. Sesja kończy się po zamknięciu karty albo po ośmiu godzinach.'
-                    : 'Konto czytelnika: zbierasz obiekty w Ulubionych. Sesja kończy się po zamknięciu karty.'}
-            </p>
-          </div>
-          <div className={styles.actions}>
-            <IconButton icon="close" label="Wróć na mapę nieba" bordered onClick={() => navigate('/')} />
-          </div>
-        </div>
+    <Panel title="Konto" onClose={() => navigate('/')}>
+      <div className={sekcje.stack}>
+        {/*
+          * Opis zależny od roli.
+          *
+          * Wcześniej każdy zalogowany czytał, że ma dostęp do panelu redakcyjnego, także
+          * czytelnik, który dostępu nie ma. Aplikacja blokowała go poprawnie, ale mówiła
+          * co innego, niż robiła, a to jest gorsze niż sama blokada: użytkownik wyciąga
+          * z tego wniosek, że coś się popsuło.
+          */}
+        <p className={styles.accountLead}>
+          {kontaNaSerwerze
+            ? !session
+              ? 'Konto służy do zbierania obiektów w Ulubionych i działa na każdym urządzeniu, na którym się zalogujesz. Reszta serwisu działa bez niego.'
+              : session.role === 'admin'
+                ? 'Masz dostęp do panelu redakcyjnego. Sesja trwa trzydzieści dni albo do wylogowania.'
+                : 'Konto czytelnika: zbierasz obiekty w Ulubionych. Sesja trwa trzydzieści dni albo do wylogowania.'
+            : !session
+              ? 'Konto służy do zbierania obiektów w Ulubionych. Zapisuje się tylko w tej przeglądarce, a reszta serwisu działa bez niego.'
+              : session.role === 'admin'
+                ? 'Masz dostęp do panelu redakcyjnego. Sesja kończy się po zamknięciu karty albo po ośmiu godzinach.'
+                : 'Konto czytelnika: zbierasz obiekty w Ulubionych. Sesja kończy się po zamknięciu karty.'}
+        </p>
 
         {session ? (
           <div className={styles.editor}>
@@ -572,13 +572,13 @@ export function AccountPage() {
             </div>
 
             <div>
-              <p className={styles.eyebrow}>Zmiana hasła</p>
+              <h2 className={sekcje.sectionTitle}>Zmiana hasła</h2>
               <ChangePasswordForm />
             </div>
 
             {session.role !== 'admin' && authProvider.deleteAccount && (
               <div>
-                <p className={styles.eyebrow}>Usunięcie konta</p>
+                <h2 className={sekcje.sectionTitle}>Usunięcie konta</h2>
                 <DeleteAccountForm login={session.login} />
               </div>
             )}
@@ -600,6 +600,6 @@ export function AccountPage() {
           </div>
         )}
       </div>
-    </div>
+    </Panel>
   );
 }

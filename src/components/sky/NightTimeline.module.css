@@ -14,9 +14,10 @@
    * Szerokość dobrana do treści, nie do ekranu. Osiemset osiemdziesiąt pikseli
    * zostało po układzie rozstrzelonym do krawędzi, w którym zegar i sterowanie
    * stały po przeciwnych stronach. Po wyśrodkowaniu najszerszym wierszem jest rząd
-   * skoków do wschodu i świtu, a on mieści się w sześciuset dwudziestu.
+   * skoków do wschodu i świtu: cztery pigułki mieszczą się w sześciuset osiemdziesięciu,
+   * a przy sześciuset dwudziestu ostatnia spadała sama do drugiego wiersza.
    */
-  width: min(620px, 100%);
+  width: min(680px, 100%);
   padding: var(--space-3) var(--space-4) var(--space-4);
   border-radius: var(--radius-2xl);
   composes: surface from '../../styles/glass.module.css';
@@ -75,10 +76,10 @@
 }
 
 .time {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: var(--text-lg);
-  letter-spacing: -0.02em;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-display);
   color: var(--text-primary);
   line-height: 1;
 }
@@ -145,7 +146,6 @@
   position: absolute;
   bottom: 3px;
   transform: translateX(-50%);
-  font-family: var(--font-mono);
   font-size: 10.5px;
   color: oklch(1 0 0 / 0.5);
   pointer-events: none;
@@ -249,7 +249,6 @@
 }
 
 .jumpTime {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   color: var(--text-secondary);
 }
@@ -347,6 +346,11 @@
   .controls {
     gap: 0;
   }
+
+  /* Prędkość i powrót do „teraz” stały na styk i czytały się jak jeden przycisk. */
+  .speedButton + .nowButton {
+    margin-left: 6px;
+  }
 }
 
 /*
@@ -408,7 +412,6 @@
   border: 1px solid var(--hairline);
   background: var(--surface-raised);
   color: var(--text-tertiary);
-  font-family: var(--font-mono);
   font-size: var(--text-2xs);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
