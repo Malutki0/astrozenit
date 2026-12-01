@@ -50,7 +50,7 @@ export const LEGAL: LegalInfo = {
   /* Wersja 1.1: wymagania techniczne, umowa o konto, reklamacje, hosting i logi serwera,
    * a przy kontach na serwerze także baza kont, zapisy logowań i ciasteczko sesji.
    * Datę trzeba przesunąć, jeżeli wgranie na serwer wypadnie później. */
-  effectiveFrom: '16 listopada 2026',
+  effectiveFrom: '2 grudnia 2026',
   version: '1.1',
   /* Dane z polityki prywatności Hostido (hostido.pl/regulaminy), stan z 16.11.2026. */
   hosting: 'Hostido.pl Gałązka Spółka jawna z siedzibą w Gdańsku, ul. Kartuska 5, 80-103 Gdańsk, KRS 0000872620',
