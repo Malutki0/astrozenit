@@ -140,6 +140,17 @@
  * zastępnik oryginałem: obraz tła jest realnie przesuwany przy krawędziach, osobno
  * dla każdej składowej barwy. Pierścień wtedy znika, bo nie ma czego udawać.
  */
+/*
+ * PRZECIEK FILTRU POZA PANEL
+ *
+ * Chrome rysuje wynik filtru SVG w backdrop-filter także poza prostokątem elementu.
+ * Zmierzone 2.12.2026: pod osią czasu napisy kierunków i gwiazdy do stu pikseli
+ * obok panelu były rozmyte, choć leżały poza nim. Nie pomaga ani region filtru
+ * ustawiony na sto procent, ani clip-path na pseudoelemencie. Pomaga contain: paint
+ * na samym panelu, więc dopisują je komponenty, których zawartość nie wychodzi poza
+ * panel. Nie ma go tu, w klasie bazowej, bo zawężenie działa też jak blok zawierający
+ * dla elementów position: fixed i ucięłoby na przykład menu „Więcej” na telefonie.
+ */
 @supports (backdrop-filter: url(#zenit-szklo)) {
   .surface::before {
     backdrop-filter: url(#zenit-szklo) saturate(1.35);

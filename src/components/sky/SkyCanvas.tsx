@@ -220,6 +220,7 @@ export function SkyCanvas({ catalog, onRendererReady }: Props) {
       const sygnatura =
         `${state.view.azimuth},${state.view.altitude},${state.view.fov},${state.magLimit}`;
       const bezZmian =
+        !renderer.dirty &&
         !czasIstotny &&
         sygnatura === ostatniRysunek.sygnatura &&
         state.layers === ostatniRysunek.layers &&

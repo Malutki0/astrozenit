@@ -32,18 +32,53 @@ import { loadImage } from '../loadImage';
  * Źródło: eso0932a, wersja Large JPEG (cdn.eso.org/images/large/eso0932a.jpg).
  * Pliki powstały przez zmniejszenie filtrem Lanczosa i zapis narzędziem cwebp
  * z opcją -sharp_yuv, jakość 78 dla 4096 i 82 dla 2560. JPEG ma jakość 88.
+ * milkyway-6000.webp to pełny plik ESO bez zmniejszania, jakość 76.
  */
 const TEXTURE_HI = ['/data/milkyway-4096.webp', '/data/milkyway.webp', '/data/milkyway.jpg'];
 const TEXTURE_LO = ['/data/milkyway.webp', '/data/milkyway.jpg'];
+
+/*
+ * Pełna panorama ESO, 6000 na 3000, tylko dla wersji na karcie graficznej. W JavaScripcie
+ * byłaby za ciężka. Waży 2,9 MB, więc dostają ją tylko duże ekrany.
+ */
+const TEXTURE_FULL = ['/data/milkyway-6000.webp', ...TEXTURE_HI];
+
+function longestScreenSide(): number {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  return Math.max(window.screen?.width ?? 0, window.screen?.height ?? 0) * dpr;
+}
+
+/** Tekstura dla karty graficznej: pełna na dużych ekranach, o ile karta przyjmie taki rozmiar. */
+export function chooseGpuTextureUrls(maxTextureSize: number): string[] {
+  const base = chooseTextureUrls();
+  if (maxTextureSize < 4096) return TEXTURE_LO;
+  if (base === TEXTURE_HI && maxTextureSize >= 6000 && longestScreenSide() >= 2560) return TEXTURE_FULL;
+  return base;
+}
+
+let imageLoading: Promise<HTMLImageElement | null> | null = null;
+
+/** Wczytuje panoramę jako obraz, zdekodowany zawczasu, żeby wgranie na kartę nie przycinało klatki. */
+export function loadMilkyWayImage(urls: string[]): Promise<HTMLImageElement | null> {
+  if (imageLoading) return imageLoading;
+  imageLoading = loadImage(urls).then(async (image) => {
+    if (!image) return null;
+    try {
+      await image.decode();
+    } catch {
+      /* Obraz i tak jest wczytany, dekodowanie odbędzie się przy wgraniu. */
+    }
+    return image;
+  });
+  return imageLoading;
+}
 
 /** Duża tekstura tylko tam, gdzie ekran ją pokaże i gdzie nikt nie prosi o oszczędzanie danych. */
 function chooseTextureUrls(): string[] {
   if (typeof window === 'undefined') return TEXTURE_LO;
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   if (connection?.saveData) return TEXTURE_LO;
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  const longest = Math.max(window.screen?.width ?? 0, window.screen?.height ?? 0) * dpr;
-  return longest >= 1800 ? TEXTURE_HI : TEXTURE_LO;
+  return longestScreenSide() >= 1800 ? TEXTURE_HI : TEXTURE_LO;
 }
 
 /** Odstęp węzłów siatki interpolacyjnej, w pikselach bufora. */

@@ -23,6 +23,8 @@ import {
   loadMilkyWayTexture,
   type MilkyWayTexture,
 } from './layers/milkyway';
+import { chooseGpuTextureUrls, loadMilkyWayImage } from './layers/milkyway';
+import { MilkyWayGl } from './layers/milkywayGl';
 import { drawSaturnRings, PlanetDiscCache, saturnRings } from './layers/planets';
 import { rgb, skyTint, type SkyTint } from './layers/skyBackground';
 
@@ -179,6 +181,14 @@ export class SkyRenderer {
   private mwHiCtx: CanvasRenderingContext2D | null = null;
   private mwHiImage: ImageData | null = null;
   private mwHiKey = '';
+  /*
+   * Droga Mleczna na karcie graficznej (milkywayGl.ts). undefined: jeszcze nie próbowano,
+   * null: WebGL2 niedostępny. Po nieudanym wgraniu tekstury albo utracie kontekstu
+   * renderer przechodzi na wersję w JavaScripcie.
+   */
+  private mwGl: MilkyWayGl | null | undefined = undefined;
+  private mwGlRequested = false;
+  private mwGlFailed = false;
 
   private horizontal: HorizontalBuffer;
   private rotation: SkyRotation;
@@ -215,6 +225,13 @@ export class SkyRenderer {
   lastFrameMs = 0;
 
   /*
+   * Prośba o nową klatkę, gdy coś doszło bez zmiany widoku, na przykład wczytała się
+   * panorama Drogi Mlecznej. Pętla klatek pomija klatki bez zmian, więc bez tej flagi
+   * pas pojawiał się dopiero po kilku sekundach, przy pierwszym obrocie nieba.
+   */
+  dirty = false;
+
+  /*
    * Czy klatka jest częścią ruchu: przeciągania, przybliżania, wybiegu kamery
    * albo przewijania czasu.
    *
@@ -249,6 +266,7 @@ export class SkyRenderer {
     this.milkyWayRequested = true;
     void loadMilkyWayTexture().then((texture) => {
       this.milkyWayTexture = texture;
+      this.dirty = true;
     });
   }
 
@@ -434,6 +452,7 @@ export class SkyRenderer {
     const started = performance.now();
     const { ctx, input } = this;
     if (this.width === 0 || this.height === 0) return;
+    this.dirty = false;
 
     this.setProjectionView(input.view);
 
@@ -607,25 +626,34 @@ export class SkyRenderer {
    * To odwzorowanie tego, co obserwator faktycznie zobaczy, a nie efekt ozdobny.
    */
   private drawMilkyWay(): void {
+    if (this.mwGl === undefined) this.mwGl = MilkyWayGl.create();
+    const gpu = this.mwGl && this.mwGl.usable && !this.mwGlFailed ? this.mwGl : null;
+
+    const bortle = this.input.location.bortle ?? 6;
+    const darkness = Math.max(0, Math.min(1, (7.6 - bortle) / 4.4));
+    /*
+     * Przy silnym przybliżeniu panorama byłaby rozciągnięta na wiele pikseli ekranu,
+     * dlatego wygaszamy ją płynnie. Fizycznie nic nie tracimy: przy wąskim kadrze
+     * i tak patrzy się na gwiazdy, a nie na rozmyty blask tła. Na karcie graficznej
+     * panorama jest pełna i filtrowana sprzętowo, więc zostaje widoczna dłużej.
+     */
+    const zoomFade = gpu
+      ? Math.max(0, Math.min(1, (this.projection.fov - 10) / 20))
+      : Math.max(0, Math.min(1, (this.projection.fov - 12) / 28));
+    const strength = (1 - this.tint.washout) * darkness * zoomFade * 0.92;
+    if (strength <= 0.02) return;
+
+    if (gpu) {
+      const drawn = this.milkyWayGpu(gpu, strength);
+      if (drawn !== 'cpu') return;
+    }
+
     this.ensureMilkyWayTexture();
     const texture = this.milkyWayTexture;
     const buffer = this.mwCtx;
     const bufferCanvas = this.mwCanvas;
     const image = this.mwImage;
     if (!texture || !buffer || !bufferCanvas || !image) return;
-
-    const bortle = this.input.location.bortle ?? 6;
-    const darkness = Math.max(0, Math.min(1, (7.6 - bortle) / 4.4));
-    /*
-     * Panorama ma rozdzielczość około jednej trzeciej stopnia na piksel.
-     * Przy silnym przybliżeniu byłaby rozciągnięta na kilkanaście pikseli ekranu
-     * i zamiast obłoków pokazywałaby kwadraty, dlatego wygaszamy ją płynnie.
-     * Fizycznie nic nie tracimy: przy wąskim kadrze i tak patrzy się na gwiazdy,
-     * a nie na rozmyty blask tła.
-     */
-    const zoomFade = Math.max(0, Math.min(1, (this.projection.fov - 12) / 28));
-    const strength = (1 - this.tint.washout) * darkness * zoomFade * 0.92;
-    if (strength <= 0.02) return;
 
     const source = this.ruch
       ? this.fillMilkyWayBuffer(buffer, bufferCanvas, image, texture, strength)
@@ -640,6 +668,46 @@ export class SkyRenderer {
     ctx.imageSmoothingQuality = this.ruch ? 'medium' : 'high';
     ctx.drawImage(source, 0, 0, this.width, this.height);
     ctx.restore();
+  }
+
+  /*
+   * Pas z karty graficznej, w pełnej rozdzielczości ekranu, w ruchu i w spoczynku.
+   * Zwraca 'cpu', gdy trzeba przejść na wersję w JavaScripcie.
+   */
+  private milkyWayGpu(gl: MilkyWayGl, strength: number): 'drawn' | 'pending' | 'cpu' {
+    if (!gl.hasTexture) {
+      if (!this.mwGlRequested) {
+        this.mwGlRequested = true;
+        void loadMilkyWayImage(chooseGpuTextureUrls(gl.maxTextureSize)).then((img) => {
+          if (!img || !gl.setTexture(img)) this.mwGlFailed = true;
+          this.dirty = true;
+        });
+      }
+      return this.mwGlFailed ? 'cpu' : 'pending';
+    }
+    const p = this.projection;
+    const canvas = gl.render({
+      width: this.width,
+      height: this.height,
+      cx: p.cx,
+      cy: p.cy,
+      scale: p.scale,
+      forward: [p.fn, p.fw, p.fu],
+      right: [p.rn, p.rw, p.ru],
+      up: [p.un, p.uw, p.uu],
+      matrix: this.galacticMatrix,
+      strength,
+    });
+    if (!canvas) {
+      this.mwGlFailed = true;
+      return 'cpu';
+    }
+    const { ctx } = this;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.drawImage(canvas, 0, 0);
+    ctx.restore();
+    return 'drawn';
   }
 
   /** Liczy pas do podanego bufora. Zwraca bufor albo null, gdy nie ma czego rysować. */

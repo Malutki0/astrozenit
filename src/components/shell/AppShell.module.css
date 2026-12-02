@@ -198,6 +198,8 @@
   border-radius: var(--radius-2xl);
   composes: surfaceStrong from '../../styles/glass.module.css';
   overflow: hidden;
+  /* Przycina filtr szkła do panelu. Zob. komentarz o przecieku w glass.module.css. */
+  contain: paint;
   transition:
     transform var(--dur-panel) var(--ease-panel),
     opacity var(--dur-panel) var(--ease-panel);
@@ -317,6 +319,8 @@
   border-radius: var(--radius-2xl);
   composes: surfaceStrong from '../../styles/glass.module.css';
   overflow: hidden;
+  /* Przycina filtr szkła do panelu. Zob. komentarz o przecieku w glass.module.css. */
+  contain: paint;
   transition:
     transform var(--dur-panel) var(--ease-panel),
     opacity var(--dur-panel) var(--ease-panel);
@@ -1203,6 +1207,7 @@
   padding: var(--space-4) var(--space-4) var(--space-3);
   border-radius: var(--radius-xl);
   composes: surfaceStrong from '../../styles/glass.module.css';
+  contain: paint;
   animation: panelWjazdPrawy 320ms var(--ease-panel) both;
 }
 

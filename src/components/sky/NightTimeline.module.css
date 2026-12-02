@@ -21,6 +21,8 @@
   padding: var(--space-3) var(--space-4) var(--space-4);
   border-radius: var(--radius-2xl);
   composes: surface from '../../styles/glass.module.css';
+  /* Przycina filtr szkła do panelu. Zob. komentarz o przecieku w glass.module.css. */
+  contain: paint;
 }
 
 /*
@@ -464,6 +466,7 @@
   position: relative;
   border-radius: var(--radius-pill);
   composes: surfaceThin from '../../styles/glass.module.css';
+  contain: paint;
   color: var(--text-secondary);
   cursor: pointer;
   transition:
