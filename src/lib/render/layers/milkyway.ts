@@ -20,9 +20,31 @@ import { loadImage } from '../loadImage';
  * przypada około tysiąca dokładnych przeliczeń zamiast kilkudziesięciu tysięcy.
  */
 
-/* WebP przy tej samej widocznej jakości waży połowę JPEG: 497 KB zamiast 962 KB.
- * JPEG zostaje jako zapas, gdyby WebP się nie wczytał. */
-const TEXTURE_URLS = ['/data/milkyway.webp', '/data/milkyway.jpg'];
+/*
+ * Dwie wersje panoramy, obie zmniejszone z pliku ESO 6000 na 3000 pikseli.
+ *
+ * 4096 na 2048 to ponad jedenaście pikseli na stopień. Na monitorze przy domyślnym
+ * kadrze ekran ma ich około piętnastu do dwudziestu, więc obraz rozciąga się już
+ * tylko półtora raza, a nie trzy jak przy poprzedniej teksturze. Waży 1,4 MB.
+ * 2560 na 1280 (550 KB) dostają telefony i tryb oszczędzania danych.
+ * JPEG zostaje jako zapas, gdyby WebP się nie wczytał.
+ *
+ * Źródło: eso0932a, wersja Large JPEG (cdn.eso.org/images/large/eso0932a.jpg).
+ * Pliki powstały przez zmniejszenie filtrem Lanczosa i zapis narzędziem cwebp
+ * z opcją -sharp_yuv, jakość 78 dla 4096 i 82 dla 2560. JPEG ma jakość 88.
+ */
+const TEXTURE_HI = ['/data/milkyway-4096.webp', '/data/milkyway.webp', '/data/milkyway.jpg'];
+const TEXTURE_LO = ['/data/milkyway.webp', '/data/milkyway.jpg'];
+
+/** Duża tekstura tylko tam, gdzie ekran ją pokaże i gdzie nikt nie prosi o oszczędzanie danych. */
+function chooseTextureUrls(): string[] {
+  if (typeof window === 'undefined') return TEXTURE_LO;
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  if (connection?.saveData) return TEXTURE_LO;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const longest = Math.max(window.screen?.width ?? 0, window.screen?.height ?? 0) * dpr;
+  return longest >= 1800 ? TEXTURE_HI : TEXTURE_LO;
+}
 
 /** Odstęp węzłów siatki interpolacyjnej, w pikselach bufora. */
 const GRID = 8;
@@ -36,7 +58,7 @@ export interface MilkyWayTexture {
 let loading: Promise<MilkyWayTexture | null> | null = null;
 
 /** Wczytuje panoramę i wypakowuje jej piksele. Kolejne wywołania korzystają z tej samej obietnicy. */
-export function loadMilkyWayTexture(urls = TEXTURE_URLS): Promise<MilkyWayTexture | null> {
+export function loadMilkyWayTexture(urls = chooseTextureUrls()): Promise<MilkyWayTexture | null> {
   if (loading) return loading;
   loading = loadImage(urls).then((image) => {
     if (!image) return null;
@@ -47,8 +69,13 @@ export function loadMilkyWayTexture(urls = TEXTURE_URLS): Promise<MilkyWayTextur
     if (!ctx) return null;
     ctx.drawImage(image, 0, 0);
     try {
-      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      return { width: canvas.width, height: canvas.height, data: pixels.data };
+      const { width, height } = canvas;
+      const pixels = ctx.getImageData(0, 0, width, height);
+      /* Płótno pomocnicze nie jest już potrzebne. Wyzerowanie zwalnia jego pamięć od razu,
+       * a przy dużej teksturze to ponad 30 MB. */
+      canvas.width = 0;
+      canvas.height = 0;
+      return { width, height, data: pixels.data };
     } catch {
       /* Odczyt pikseli może się nie powieść przy nietypowej konfiguracji przeglądarki.
        * Warstwa po prostu się wtedy nie pojawia, reszta mapy działa dalej. */
@@ -119,6 +146,12 @@ export interface MilkyWayDrawOptions {
   clipToHorizon: boolean;
   /** Bufor pikseli tworzony raz i używany ponownie, żeby nie obciążać odśmiecacza. */
   image: ImageData;
+  /**
+   * Interpolacja dwuliniowa między pikselami tekstury. Bez niej każdy piksel bufora bierze
+   * najbliższy piksel panoramy, co przy buforze gęstszym od tekstury daje kwadraty,
+   * a przy rzadszym migotanie drobnych gwiazd w czasie ruchu.
+   */
+  smooth?: boolean;
 }
 
 /**
@@ -130,6 +163,7 @@ export interface MilkyWayDrawOptions {
 export function drawMilkyWayToBuffer(options: MilkyWayDrawOptions): boolean {
   const { ctx, width, height, downscale, unproject, matrix, texture, strength, clipToHorizon, image } =
     options;
+  const smooth = options.smooth ?? true;
   if (strength <= 0.02 || width < 2 || height < 2) return false;
 
   const out = image.data;
@@ -252,14 +286,43 @@ export function drawMilkyWayToBuffer(options: MilkyWayDrawOptions): boolean {
           const tv = vL + (vR - vL) * fx;
           tu -= Math.floor(tu);
 
-          const tx = (tu * tw) | 0;
-          const ty = Math.max(0, Math.min(th - 1, (tv * th) | 0));
-          const t = (ty * tw + (tx >= tw ? tw - 1 : tx)) * 4;
-
           const gain = strength * extinction;
-          out[rowOffset] = tex[t] * gain;
-          out[rowOffset + 1] = tex[t + 1] * gain;
-          out[rowOffset + 2] = tex[t + 2] * gain;
+
+          if (smooth) {
+            /* Środki pikseli tekstury leżą w połówkach, stąd przesunięcie o pół piksela.
+             * W poziomie panorama się zawija, w pionie przycinamy do skrajnych wierszy. */
+            const fxT = tu * tw - 0.5;
+            let fyT = tv * th - 0.5;
+            if (fyT < 0) fyT = 0;
+            else if (fyT > th - 1) fyT = th - 1;
+            let x0t = Math.floor(fxT);
+            const ax = fxT - x0t;
+            if (x0t < 0) x0t += tw;
+            const x1t = x0t + 1 < tw ? x0t + 1 : 0;
+            const y0t = fyT | 0;
+            const ay = fyT - y0t;
+            const y1t = y0t + 1 < th ? y0t + 1 : y0t;
+            const t00 = (y0t * tw + x0t) * 4;
+            const t10 = (y0t * tw + x1t) * 4;
+            const t01 = (y1t * tw + x0t) * 4;
+            const t11 = (y1t * tw + x1t) * 4;
+            const w00 = (1 - ax) * (1 - ay) * gain;
+            const w10 = ax * (1 - ay) * gain;
+            const w01 = (1 - ax) * ay * gain;
+            const w11 = ax * ay * gain;
+            out[rowOffset] = tex[t00] * w00 + tex[t10] * w10 + tex[t01] * w01 + tex[t11] * w11;
+            out[rowOffset + 1] =
+              tex[t00 + 1] * w00 + tex[t10 + 1] * w10 + tex[t01 + 1] * w01 + tex[t11 + 1] * w11;
+            out[rowOffset + 2] =
+              tex[t00 + 2] * w00 + tex[t10 + 2] * w10 + tex[t01 + 2] * w01 + tex[t11 + 2] * w11;
+          } else {
+            const tx = (tu * tw) | 0;
+            const ty = Math.max(0, Math.min(th - 1, (tv * th) | 0));
+            const t = (ty * tw + (tx >= tw ? tw - 1 : tx)) * 4;
+            out[rowOffset] = tex[t] * gain;
+            out[rowOffset + 1] = tex[t + 1] * gain;
+            out[rowOffset + 2] = tex[t + 2] * gain;
+          }
           out[rowOffset + 3] = 255;
           any = true;
           rowOffset += 4;

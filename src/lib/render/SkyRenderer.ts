@@ -87,6 +87,8 @@ const LUMA_PELNEJ_MGLY = 160;
  * byłoby potrzebne.
  */
 const MW_TARGET_WIDTH = 1200;
+/* Górna granica bufora Drogi Mlecznej dla obrazu, który stoi. Zob. milkyWayStill. */
+const MW_STILL_MAX_PIXELS = 2_400_000;
 const D2R = Math.PI / 180;
 
 /* Siatka zajętości używana przy rozmieszczaniu podpisów. Komórka ma 46 na 18 pikseli. */
@@ -167,6 +169,16 @@ export class SkyRenderer {
   private terrainCanvas: HTMLCanvasElement | null = null;
   private terrainCtx: CanvasRenderingContext2D | null = null;
   private mwImage: ImageData | null = null;
+  /*
+   * Drugi bufor Drogi Mlecznej, do klatek bez ruchu. Ma tyle pikseli na stopień,
+   * ile tekstura, więc pokazuje wszystkie jej szczegóły, a koszt liczenia płacimy
+   * tylko raz po zatrzymaniu obrazu. Klucz mówi, dla jakiego kadru, czasu i jasności
+   * bufor jest policzony. Kolejna klatka z tym samym kluczem bierze gotowy obraz.
+   */
+  private mwHiCanvas: HTMLCanvasElement | null = null;
+  private mwHiCtx: CanvasRenderingContext2D | null = null;
+  private mwHiImage: ImageData | null = null;
+  private mwHiKey = '';
 
   private horizontal: HorizontalBuffer;
   private rotation: SkyRotation;
@@ -615,8 +627,30 @@ export class SkyRenderer {
     const strength = (1 - this.tint.washout) * darkness * zoomFade * 0.92;
     if (strength <= 0.02) return;
 
-    buffer.setTransform(1, 0, 0, 1, 0, 0);
+    const source = this.ruch
+      ? this.fillMilkyWayBuffer(buffer, bufferCanvas, image, texture, strength)
+      : this.milkyWayStill(texture, strength);
+    if (!source) return;
 
+    const { ctx } = this;
+    ctx.save();
+    /* Tryb rozjaśniania, bo pas dodaje światła do tła nieba, a nie zastępuje go. */
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = this.ruch ? 'medium' : 'high';
+    ctx.drawImage(source, 0, 0, this.width, this.height);
+    ctx.restore();
+  }
+
+  /** Liczy pas do podanego bufora. Zwraca bufor albo null, gdy nie ma czego rysować. */
+  private fillMilkyWayBuffer(
+    buffer: CanvasRenderingContext2D,
+    bufferCanvas: HTMLCanvasElement,
+    image: ImageData,
+    texture: MilkyWayTexture,
+    strength: number,
+  ): HTMLCanvasElement | null {
+    buffer.setTransform(1, 0, 0, 1, 0, 0);
     const drawn = drawMilkyWayToBuffer({
       ctx: buffer,
       width: bufferCanvas.width,
@@ -632,17 +666,56 @@ export class SkyRenderer {
        * a nie ucina. Tak samo jak gwiazdy. */
       clipToHorizon: false,
       image,
+      /* W ruchu najbliższy piksel tekstury wystarcza, a interpolacja kosztowała
+       * przy przeciąganiu około 7 ms na klatkę. */
+      smooth: !this.ruch,
     });
-    if (!drawn) return;
+    return drawn ? bufferCanvas : null;
+  }
 
-    const { ctx } = this;
-    ctx.save();
-    /* Tryb rozjaśniania, bo pas dodaje światła do tła nieba, a nie zastępuje go. */
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = this.ruch ? 'medium' : 'high';
-    ctx.drawImage(bufferCanvas, 0, 0, this.width, this.height);
-    ctx.restore();
+  /*
+   * Pas w pełnej jakości, dla obrazu, który stoi.
+   *
+   * Bufor ma tyle pikseli na stopień, ile tekstura. Gęstszy nie dodałby szczegółów,
+   * bo więcej ich w panoramie nie ma, a rzadszy by je gubił. Przy domyślnym kadrze
+   * na monitorze wychodzi około półtora miliona pikseli i kilkadziesiąt milisekund
+   * liczenia, raz na zatrzymanie. Górna granica chroni przed bardzo dużymi ekranami.
+   */
+  private milkyWayStill(texture: MilkyWayTexture, strength: number): HTMLCanvasElement | null {
+    if (!this.mwHiCanvas) {
+      this.mwHiCanvas = document.createElement('canvas');
+      this.mwHiCtx = this.mwHiCanvas.getContext('2d', { alpha: true });
+    }
+    const canvas = this.mwHiCanvas;
+    const buffer = this.mwHiCtx;
+    if (!buffer) return null;
+
+    const texelsPerDegree = texture.width / 360;
+    let divisor = Math.max(1, this.projection.pixelsPerDegree() / texelsPerDegree);
+    const pixels = (this.width / divisor) * (this.height / divisor);
+    if (pixels > MW_STILL_MAX_PIXELS) divisor *= Math.sqrt(pixels / MW_STILL_MAX_PIXELS);
+    const w = Math.max(1, Math.ceil(this.width / divisor));
+    const h = Math.max(1, Math.ceil(this.height / divisor));
+    if (canvas.width !== w || canvas.height !== h || !this.mwHiImage) {
+      canvas.width = w;
+      canvas.height = h;
+      this.mwHiImage = buffer.createImageData(w, h);
+      this.mwHiKey = '';
+    }
+
+    const p = this.projection;
+    const m = this.galacticMatrix;
+    const key = [
+      w, h, this.width, this.height, p.azimuth, p.altitude, p.fov,
+      m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7], m[8],
+      strength.toFixed(3), texture.width,
+    ].join(',');
+    if (key === this.mwHiKey) return canvas;
+
+    const filled = this.fillMilkyWayBuffer(buffer, canvas, this.mwHiImage, texture, strength);
+    /* Gdy nie ma czego rysować, klucz kasujemy, żeby kolejna klatka nie wzięła starego obrazu. */
+    this.mwHiKey = filled ? key : '';
+    return filled;
   }
 
   private drawGrid(): void {
