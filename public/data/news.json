@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T23:58:03.146Z",
+  "updated": "2026-12-03T05:10:15.546Z",
   "sources": [
     {
       "label": "NASA Science",
@@ -19,25 +19,51 @@
   ],
   "posts": [
     {
-      "id": "nasa-1ipe4li",
-      "title": "Servicing Mission 4 from the Ground Up",
-      "lead": "Supporting the final mission to the Hubble Space Telescope.",
-      "date": "2026-12-01T21:46:32.000Z",
-      "category": "teleskop",
-      "source": "https://science.nasa.gov/gallery/servicing-mission-4-from-the-ground-up/",
-      "sourceLabel": "NASA Science",
-      "language": "en"
-    },
-    {
-      "id": "nasa-1tq37dl",
-      "title": "NASA Launches Foundation Model to Support Medical Research",
-      "lead": "Scientists at NASA have created BridgeRNA, an open-source machine learning model trained on biological data, opening the door for studies that could improve health outcomes in space and on Earth.",
-      "date": "2026-12-01T20:00:48.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/science-research/biological-foundation-model-open-source/",
+      "id": "nasa-n71pe7",
+      "title": "Tons of New Science and Supplies Unpacked and Activated Aboard Station",
+      "lead": "Two new cargo spacecraft arrived at the International Space Station within one week of each other replenishing the Expedition 75 crew with nearly nine tons of science and supplies.",
+      "date": "2026-12-02T20:39:32.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/02/tons-of-new-science-and-supplies-unpacked-and-activated-aboard-station/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/ai-for-science/iss-7.jpeg?w=1200&fit=clip",
+      "image": "https://images-assets.nasa.gov/image/iss075e0281302/iss075e0281302~large.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-fml9f3",
+      "title": "Expedition 74 Crew Reflects on Mission, Honors Teams on Earth",
+      "lead": "On Nov. 17, astronauts, cosmonauts, their families, and members of the NASA workforce gathered at Space Center Houston to celebrate the Expedition 74 crew’s return from a science expedition aboard the International Space Station.",
+      "date": "2026-12-02T20:22:56.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/centers-and-facilities/johnson/expedition-74-crew-reflects-on-mission-honors-teams-on-earth/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/jsc2026e427194.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-jvd643",
+      "title": "Approach Above Africa",
+      "lead": "In this Nov. 26, 2026, image, a Progress 97 cargo spacecraft, carrying about three tons of food, fuel, and supplies, approaches the International Space Station above the sand dunes, rocky plateaus, and isolated bedrock hills of Algeria’s Sa...",
+      "date": "2026-12-02T18:18:09.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/image-article/approach-above-africa/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/iss075e0279522orig.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-1dn6q2s",
+      "title": "Visualizations for Museums and Planetariums",
+      "lead": "SVS SVS Home SVS Galleries SVS Search Help Museums and Planetariums The SVS creates content for digital planetariums and museum exhibits.",
+      "date": "2026-12-02T17:48:53.000Z",
+      "category": "odkrycie",
+      "source": "https://science.nasa.gov/svs/visualizations-for-museums-and-planetariums/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/images/gallery/EarthInformationCenter/KSC_EIC.jpg?w=1200&fit=clip",
       "body": ""
     },
     {
@@ -49,78 +75,6 @@
       "source": "https://astronet.pl/astronautyka/podsumowania/kosmiczny-przeglad-miesiaca-astronetu-listopad-2026-roku/?utm_source=rss&utm_medium=rss&utm_campaign=kosmiczny-przeglad-miesiaca-astronetu-listopad-2026-roku",
       "sourceLabel": "AstroNET",
       "language": "pl"
-    },
-    {
-      "id": "nasa-16kzs1r",
-      "title": "Announcing 2027 AstroTech Summer School",
-      "lead": "The Institute for Scientist & Engineer Educators (ISEE) at University of California Observatories and the University of California, Berkeley is pleased to announce the 2027 AstroTech Summer School.",
-      "date": "2026-12-01T18:52:42.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/announcing-2027-astrotech-summer-school/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JNP8W5NRMR5WD6MR37F9GEGK.png?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-mkiq6s",
-      "title": "What’s Up: December 2026 Skywatching Tips from NASA",
-      "lead": "A Spacecraft Visit, a Meteor Shower, and a Supermoon Europa Clipper swings past Earth, the Geminids meteor shower peaks under dark skies, and a supermoon closes out the year.",
-      "date": "2026-12-01T17:00:05.000Z",
-      "category": "wydarzenie",
-      "source": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-december-2026-skywatching-tips-from-nasa/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/europa-clipper/images/1-Clipper_EGA_still.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-mpo1wj",
-      "title": "Roman’s First Images to be Revealed",
-      "lead": "NASA will release the first images from its Nancy Grace Roman Space Telescope during a live stream from the next annual meeting of the American Geophysical Union (AGU26) at 3:30p Eastern (12:30p Pacific) on Monday 7 Dec 2026.",
-      "date": "2026-12-01T16:17:34.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/romans-first-images-to-be-revealed/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JNP8W5NRMR5WD6MR37F9GEGK.png?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-1jlvb9y",
-      "title": "Hubble Spots Sea of Stars",
-      "lead": "An expanse of stars gleams in a rainbow of colors in this Nov. 25, 2026, image from NASA’s Hubble Space Telescope. This image, along with two others, focuses on an area of sky toward the galactic bulge, a densely packed, spherical region of...",
-      "date": "2026-12-01T16:13:32.000Z",
-      "category": "teleskop",
-      "source": "https://www.nasa.gov/image-article/hubble-spots-sea-of-stars/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/11/55673381894-ff4ac25433-o.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-t3doh5",
-      "title": "How Machine Learning Helps Build Moon Maps",
-      "lead": "NASA has collected a lot of data about the Moon over half a century of human and robotic exploration. As humanity returns to the Moon through the Artemis program, lunar scientists like NASA’s Mike Barker are turning to a cutting-edge new te...",
-      "date": "2026-12-01T14:30:34.000Z",
-      "category": "misja",
-      "source": "https://www.nasa.gov/podcasts/curious-universe/how-machine-learning-helps-build-moon-maps/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2023/10/cu06-illustration-16x9-v01.png?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-hexxeb",
-      "title": "Cygnus XL Installed on Station for Cargo Operations",
-      "lead": "Northrop Grumman’s Cygnus XL cargo spacecraft was installed on the Earth-facing port of the Unity module at 5:37 a.m. EST today completing its two-day journey to the International Space Station.",
-      "date": "2026-12-01T10:51:23.000Z",
-      "category": "misja",
-      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/01/cygnus-xl-installed-on-station-for-cargo-operations/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/iss-12-01-26.png?w=1200&fit=clip",
-      "body": ""
     },
     {
       "id": "astronet-48yor2",
