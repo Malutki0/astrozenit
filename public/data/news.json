@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T05:10:15.546Z",
+  "updated": "2026-12-04T06:01:49.793Z",
   "sources": [
     {
       "label": "NASA Science",
@@ -19,51 +19,27 @@
   ],
   "posts": [
     {
-      "id": "nasa-n71pe7",
-      "title": "Tons of New Science and Supplies Unpacked and Activated Aboard Station",
-      "lead": "Two new cargo spacecraft arrived at the International Space Station within one week of each other replenishing the Expedition 75 crew with nearly nine tons of science and supplies.",
-      "date": "2026-12-02T20:39:32.000Z",
+      "id": "nasa-1afx6ek",
+      "title": "Astrobiology in Missions",
+      "lead": "Explore This Section &hellip; Astrobiology Astrobiology in Missions Astrobiology Home Astrobiology at NASA Overview Missions News Learning Resources Overview Astrobiology Graphic Histories Coloring Pages Astrobiology Hero Posters Multimedia...",
+      "date": "2026-12-04T02:02:22.000Z",
       "category": "misja",
-      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/02/tons-of-new-science-and-supplies-unpacked-and-activated-aboard-station/",
+      "source": "https://science.nasa.gov/astrobiology/missions/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://images-assets.nasa.gov/image/iss075e0281302/iss075e0281302~large.jpg?w=1200&fit=clip",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/creative/smd-fleet/2023_SMD%20FLEET_WIDE_PPT.jpg?w=1200&fit=clip",
       "body": ""
     },
     {
-      "id": "nasa-fml9f3",
-      "title": "Expedition 74 Crew Reflects on Mission, Honors Teams on Earth",
-      "lead": "On Nov. 17, astronauts, cosmonauts, their families, and members of the NASA workforce gathered at Space Center Houston to celebrate the Expedition 74 crew’s return from a science expedition aboard the International Space Station.",
-      "date": "2026-12-02T20:22:56.000Z",
-      "category": "misja",
-      "source": "https://www.nasa.gov/centers-and-facilities/johnson/expedition-74-crew-reflects-on-mission-honors-teams-on-earth/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/jsc2026e427194.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-jvd643",
-      "title": "Approach Above Africa",
-      "lead": "In this Nov. 26, 2026, image, a Progress 97 cargo spacecraft, carrying about three tons of food, fuel, and supplies, approaches the International Space Station above the sand dunes, rocky plateaus, and isolated bedrock hills of Algeria’s Sa...",
-      "date": "2026-12-02T18:18:09.000Z",
-      "category": "misja",
-      "source": "https://www.nasa.gov/image-article/approach-above-africa/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/iss075e0279522orig.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-1dn6q2s",
-      "title": "Visualizations for Museums and Planetariums",
-      "lead": "SVS SVS Home SVS Galleries SVS Search Help Museums and Planetariums The SVS creates content for digital planetariums and museum exhibits.",
-      "date": "2026-12-02T17:48:53.000Z",
+      "id": "nasa-1o6ltyf",
+      "title": "HD 112987 b",
+      "lead": "HD 112987 b is a gas giant exoplanet that orbits a -type star. Its mass is 8.48 Jupiters, it takes 1.5 years to complete one orbit of its star, and is 1.64 AU from its star. Its discovery was announced in 2026.",
+      "date": "2026-12-03T23:08:33.000Z",
       "category": "odkrycie",
-      "source": "https://science.nasa.gov/svs/visualizations-for-museums-and-planetariums/",
+      "source": "https://science.nasa.gov/exoplanet-catalog/hd-112987-b/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/images/gallery/EarthInformationCenter/KSC_EIC.jpg?w=1200&fit=clip",
+      "image": "https://science.nasa.gov/wp-content/uploads/2023/06/dusty-universe.png?w=1200&fit=clip",
       "body": ""
     },
     {
