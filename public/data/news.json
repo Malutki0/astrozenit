@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T06:01:49.793Z",
+  "updated": "2026-12-05T14:27:30.823Z",
   "sources": [
     {
       "label": "NASA Science",
@@ -19,28 +19,72 @@
   ],
   "posts": [
     {
-      "id": "nasa-1afx6ek",
-      "title": "Astrobiology in Missions",
-      "lead": "Explore This Section &hellip; Astrobiology Astrobiology in Missions Astrobiology Home Astrobiology at NASA Overview Missions News Learning Resources Overview Astrobiology Graphic Histories Coloring Pages Astrobiology Hero Posters Multimedia...",
-      "date": "2026-12-04T02:02:22.000Z",
+      "id": "astronet-12dxwkn",
+      "title": "Isar Aerospace zapowiada rakietę klasy Super Heavy",
+      "lead": "Niemiecka spółka Isar Aerospace opublikowała plany zbudowania nowej rakiety wielokrotnego użytku, Spectrum Super Heavy. Ma ona wynosić na niską orbitę okołoziemską 50 ton ładunku i zadebiutować w ciągu najbliższych pięciu lat.",
+      "date": "2026-12-05T12:00:56.000Z",
+      "category": "sprzet",
+      "source": "https://astronet.pl/astronautyka/isar-aerospace-zapowiada-rakiete-klasy-super-heavy/?utm_source=rss&utm_medium=rss&utm_campaign=isar-aerospace-zapowiada-rakiete-klasy-super-heavy",
+      "sourceLabel": "AstroNET",
+      "language": "pl"
+    },
+    {
+      "id": "nasa-g75sna",
+      "title": "CINEMA",
+      "lead": "NASA’s CINEMA (Cross-scale Investigation of Earth’s Magnetotail and Aurora) is a heliophysics mission that will study what causes the magnetosphere, a magnetic shield surrounding Earth, to explosively release energy, causing auroras and spa...",
+      "date": "2026-12-04T23:20:18.000Z",
       "category": "misja",
-      "source": "https://science.nasa.gov/astrobiology/missions/",
+      "source": "https://science.nasa.gov/mission/cinema/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/creative/smd-fleet/2023_SMD%20FLEET_WIDE_PPT.jpg?w=1200&fit=clip",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/cinema/CINEMACoverComp_Upscale.png?w=1200&fit=clip",
       "body": ""
     },
     {
-      "id": "nasa-1o6ltyf",
-      "title": "HD 112987 b",
-      "lead": "HD 112987 b is a gas giant exoplanet that orbits a -type star. Its mass is 8.48 Jupiters, it takes 1.5 years to complete one orbit of its star, and is 1.64 AU from its star. Its discovery was announced in 2026.",
-      "date": "2026-12-03T23:08:33.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/exoplanet-catalog/hd-112987-b/",
+      "id": "nasa-r4cmp7",
+      "title": "DAPHNE",
+      "lead": "NASA’s DAPHNE (Dynamic Atmosphere-Ionosphere Explorer) is a heliophysics mission that will study the interaction of Earth weather and space weather through atmospheric waves.",
+      "date": "2026-12-04T23:17:58.000Z",
+      "category": "misja",
+      "source": "https://science.nasa.gov/mission/daphne/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://science.nasa.gov/wp-content/uploads/2023/06/dusty-universe.png?w=1200&fit=clip",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/daphne/DAPHNE%20Illustration.jpg?w=1200&fit=clip",
       "body": ""
+    },
+    {
+      "id": "nasa-18ifzeh",
+      "title": "Flight-Tested Technologies Support Moon",
+      "lead": "Flight Testing Matures Technology for Sustained Lunar Exploration Establishing a lasting and productive human presence on the lunar surface requires overcoming formidable technical challenges, and NASA’s Flight Opportunities program is adva...",
+      "date": "2026-12-04T18:08:39.000Z",
+      "category": "odkrycie",
+      "source": "https://www.nasa.gov/stmd-flight-opportunities/transitions-of-flight-tested-technologies/flight-tested-technologies-support-moon/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/08/stmd-exteriorlunarbase-hdlandscapeversion-2026-0521.png?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-an37y3",
+      "title": "Artemis III Crew Inspects Orion",
+      "lead": "In this Nov. 17, 2026, photo, NASA astronauts Randy Bresnick (left) and Frank Rubio (middle left), ESA (European Space Agency) astronaut Luca Parmitano (middle right), and NASA astronaut Andre Douglas (right) smile as they inspect an Orion...",
+      "date": "2026-12-04T17:19:39.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/image-article/artemis-iii-crew-inspects-orion/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/ksc-20261117-ph-kls01-0048orig.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "astronet-1u545js",
+      "title": "Nowy katalog danych misji Gaia ujrzał światło dzienne. Wywiad z prof. Łukaszem Wyrzykowskim",
+      "lead": "2 grudnia 2026 roku, w samo południe, Europejska Agencja Kosmiczna opublikowała czwarty, przełomowy katalog danych z misji Gaia: Data Release 4.",
+      "date": "2026-12-04T14:00:19.000Z",
+      "category": "misja",
+      "source": "https://astronet.pl/polska-w-kosmosie/nowy-katalog-danych-misji-gaia-ujrzal-swiatlo-dzienne-wywiad-z-prof-lukaszem-wyrzykowskim/?utm_source=rss&utm_medium=rss&utm_campaign=nowy-katalog-danych-misji-gaia-ujrzal-swiatlo-dzienne-wywiad-z-prof-lukaszem-wyrzykowskim",
+      "sourceLabel": "AstroNET",
+      "language": "pl"
     },
     {
       "id": "astronet-bdwsdl",
@@ -99,26 +143,6 @@
       "date": "2026-11-27T09:42:40.000Z",
       "category": "odkrycie",
       "source": "https://astronet.pl/astronomia/nowa-podstawa-programowa-z-astronomii-wywiad-ze-wspolautorem-piotrem-lubisem/?utm_source=rss&utm_medium=rss&utm_campaign=nowa-podstawa-programowa-z-astronomii-wywiad-ze-wspolautorem-piotrem-lubisem",
-      "sourceLabel": "AstroNET",
-      "language": "pl"
-    },
-    {
-      "id": "astronet-fzuydh",
-      "title": "Gaia Day 2 grudnia w PJATK: światowa premiera katalogu gwiazd połączona z wystawą nauki i sztuki",
-      "lead": "2 grudnia 2026 r., dokładnie o godz. 12:00, Europejska Agencja Kosmiczna udostępni światu czwarty katalog misji Gaia (Gaia DR4), największy i najdokładniejszy zbiór danych o gwiazdach naszej Galaktyki w historii.",
-      "date": "2026-11-23T09:00:01.000Z",
-      "category": "misja",
-      "source": "https://astronet.pl/wydarzenia/gaia-day-2-grudnia-w-pjatk-swiatowa-premiera-katalogu-gwiazd-polaczona-z-wystawa-nauki-i-sztuki/?utm_source=rss&utm_medium=rss&utm_campaign=gaia-day-2-grudnia-w-pjatk-swiatowa-premiera-katalogu-gwiazd-polaczona-z-wystawa-nauki-i-sztuki",
-      "sourceLabel": "AstroNET",
-      "language": "pl"
-    },
-    {
-      "id": "astronet-lm5cnt",
-      "title": "Poradnik OA. Fotometria: Wstęp, Fizyka światła",
-      "lead": "[latexpage] Poprzedzając naukę o dziale fotometrii w astronomii, przypomnimy najważniejsze wiadomości, które będą nam potrzebne.",
-      "date": "2026-11-22T18:36:30.000Z",
-      "category": "odkrycie",
-      "source": "https://astronet.pl/oa/poradnik-oa-fotometria-wstep-fizyka-swiatla/?utm_source=rss&utm_medium=rss&utm_campaign=poradnik-oa-fotometria-wstep-fizyka-swiatla",
       "sourceLabel": "AstroNET",
       "language": "pl"
     }
