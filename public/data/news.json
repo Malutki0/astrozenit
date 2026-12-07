@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T14:29:40.224Z",
+  "updated": "2026-12-07T17:10:09.199Z",
   "sources": [
     {
       "label": "NASA Science",
@@ -19,6 +19,75 @@
   ],
   "posts": [
     {
+      "id": "nasa-3dixtn",
+      "title": "The Ionosphere and Thermosphere Respond to May 2024 Solar Storm",
+      "lead": "Visualizations by: AJ Christensen Produced by: Lacey Young and Joy Ng Scientific consulting by: Slava Merkin, Wenbin Wang, Nikhil Rao, Michael Wiltberger, and Katherine Garcia-Sage From May 7-11, 2024, multiple strong solar flares and at le...",
+      "date": "2026-12-07T17:00:00.000Z",
+      "category": "odkrycie",
+      "source": "https://science.nasa.gov/svs/the-ionosphere-and-thermosphere-respond-to-may-2024-solar-storm/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/images/gallery/EarthInformationCenter/NMNH_EIC.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-k3ixb9",
+      "title": "Habitable Worlds Observatory SIG Seminar, 16 Dec 2026",
+      "lead": "This seminar will feature updates from the Project Office, CSIT, and recent HWO-related works.",
+      "date": "2026-12-07T12:20:12.000Z",
+      "category": "teleskop",
+      "source": "https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/community/habitable-worlds-observatory-sig-seminar-16-dec-2026/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "body": ""
+    },
+    {
+      "id": "nasa-1v0r3mr",
+      "title": "AI/ML STIG Lecture Series, 7 Dec 2026",
+      "lead": "Taming the Wild West of AI-Driven Physics. Speaker: Nesar Ramachandra",
+      "date": "2026-12-07T12:16:58.000Z",
+      "category": "odkrycie",
+      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/ai-ml-stig-lecture-series-7-dec-2026/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JNP8W5NRMR5WD6MR37F9GEGK.png?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-1khv6hs",
+      "title": "IR STIG Seminar, 8 Dec 2026",
+      "lead": "Superconducting Nanowire Single Photon Detector Arrays for Time-Resolved Imaging and Infrared Detection. Speaker: Matthew Shaw, JPL",
+      "date": "2026-12-07T12:16:38.000Z",
+      "category": "odkrycie",
+      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/ir-stig-seminar-8-dec-2026/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JNP8W5NRMR5WD6MR37F9GEGK.png?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-mvc3fu",
+      "title": "ASTRA Initiative Presentation, 11 Dec 2026",
+      "lead": "The chairs of the three associated Program Analysis Groups, PhysPAG, COPAG, and ExoPAG, will jointly present community prioritizations to the head of the NASA Astrophysics Division.",
+      "date": "2026-12-07T12:16:27.000Z",
+      "category": "odkrycie",
+      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/astra-initiative-presentation-11-dec-2026/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JNP8W5NRMR5WD6MR37F9GEGK.png?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "astronet-7l85sr",
+      "title": "Poradnik OA. Fotometria 2: Obserwacje przez atmosferę. Jej przepuszczalność i perturbacje",
+      "lead": "[latexpage] W poprzednim artykule omówiliśmy sposób w jaki astronomowie mierzą ilość docierającego do nas światła. Światło pokonuje długą drogę zanim jesteśmy w stanie je zaobserwować.",
+      "date": "2026-12-06T15:09:27.000Z",
+      "category": "wydarzenie",
+      "source": "https://astronet.pl/oa/poradnik-oa-fotometria-2-obserwacje-przez-atmosfere-jej-przepuszczalnosc-i-perturbacje/?utm_source=rss&utm_medium=rss&utm_campaign=poradnik-oa-fotometria-2-obserwacje-przez-atmosfere-jej-przepuszczalnosc-i-perturbacje",
+      "sourceLabel": "AstroNET",
+      "language": "pl"
+    },
+    {
       "id": "astronet-12dxwkn",
       "title": "Isar Aerospace zapowiada rakietę klasy Super Heavy",
       "lead": "Niemiecka spółka Isar Aerospace opublikowała plany zbudowania nowej rakiety wielokrotnego użytku, Spectrum Super Heavy. Ma ona wynosić na niską orbitę okołoziemską 50 ton ładunku i zadebiutować w ciągu najbliższych pięciu lat.",
@@ -27,42 +96,6 @@
       "source": "https://astronet.pl/astronautyka/isar-aerospace-zapowiada-rakiete-klasy-super-heavy/?utm_source=rss&utm_medium=rss&utm_campaign=isar-aerospace-zapowiada-rakiete-klasy-super-heavy",
       "sourceLabel": "AstroNET",
       "language": "pl"
-    },
-    {
-      "id": "nasa-g75sna",
-      "title": "CINEMA",
-      "lead": "NASA’s CINEMA (Cross-scale Investigation of Earth’s Magnetotail and Aurora) is a heliophysics mission that will study what causes the magnetosphere, a magnetic shield surrounding Earth, to explosively release energy, causing auroras and spa...",
-      "date": "2026-12-04T23:20:18.000Z",
-      "category": "misja",
-      "source": "https://science.nasa.gov/mission/cinema/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/cinema/CINEMACoverComp_Upscale.png?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-r4cmp7",
-      "title": "DAPHNE",
-      "lead": "NASA’s DAPHNE (Dynamic Atmosphere-Ionosphere Explorer) is a heliophysics mission that will study the interaction of Earth weather and space weather through atmospheric waves.",
-      "date": "2026-12-04T23:17:58.000Z",
-      "category": "misja",
-      "source": "https://science.nasa.gov/mission/daphne/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/daphne/DAPHNE%20Illustration.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-18ifzeh",
-      "title": "Flight-Tested Technologies Support Moon",
-      "lead": "Flight Testing Matures Technology for Sustained Lunar Exploration Establishing a lasting and productive human presence on the lunar surface requires overcoming formidable technical challenges, and NASA’s Flight Opportunities program is adva...",
-      "date": "2026-12-04T18:08:39.000Z",
-      "category": "odkrycie",
-      "source": "https://www.nasa.gov/stmd-flight-opportunities/transitions-of-flight-tested-technologies/flight-tested-technologies-support-moon/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/08/stmd-exteriorlunarbase-hdlandscapeversion-2026-0521.png?w=1200&fit=clip",
-      "body": ""
     },
     {
       "id": "astronet-1u545js",
