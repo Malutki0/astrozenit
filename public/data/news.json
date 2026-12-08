@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T17:10:09.199Z",
+  "updated": "2026-12-08T16:49:58.322Z",
   "sources": [
     {
       "label": "NASA Science",
@@ -19,62 +19,69 @@
   ],
   "posts": [
     {
-      "id": "nasa-3dixtn",
-      "title": "The Ionosphere and Thermosphere Respond to May 2024 Solar Storm",
-      "lead": "Visualizations by: AJ Christensen Produced by: Lacey Young and Joy Ng Scientific consulting by: Slava Merkin, Wenbin Wang, Nikhil Rao, Michael Wiltberger, and Katherine Garcia-Sage From May 7-11, 2024, multiple strong solar flares and at le...",
-      "date": "2026-12-07T17:00:00.000Z",
+      "id": "nasa-d0040b",
+      "title": "Astrophysics from the Moon, Mars, and Beyond Science and Technology Interest Group (AMMB STIG)",
+      "lead": "In order to guide NASA Astrophysics in developing its strategy for utilizing the moon as an astrophysics platform, and to foster the growing community of astrophysicists interested in this area, an Astrophysics from the Moon, Mars, and Beyo...",
+      "date": "2026-12-08T16:19:01.000Z",
       "category": "odkrycie",
-      "source": "https://science.nasa.gov/svs/the-ionosphere-and-thermosphere-respond-to-may-2024-solar-storm/",
+      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/ammb-stig/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/images/gallery/EarthInformationCenter/NMNH_EIC.jpg?w=1200&fit=clip",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/astro/programs/physics-of-the-cosmos/images/ammb-sig/artemis-ii-at-the-pad-full-snow-moon-02012026-4large.webp?w=1200&fit=clip",
       "body": ""
     },
     {
-      "id": "nasa-k3ixb9",
-      "title": "Habitable Worlds Observatory SIG Seminar, 16 Dec 2026",
-      "lead": "This seminar will feature updates from the Project Office, CSIT, and recent HWO-related works.",
-      "date": "2026-12-07T12:20:12.000Z",
+      "id": "astronet-zf3yow",
+      "title": "Sonda Lucy dociera do okolic planetoid trojańskich po 5 latach podróży",
+      "lead": "Grupa asteroid trojańskich, odkrytych przez Maxa Wolfa, w końcu zostanie zbadana. Sonda wystrzelona 16 października 2021 roku właśnie zbliża się w obszar punktu Lagrange'a Jowisza(L4).",
+      "date": "2026-12-08T12:32:05.000Z",
+      "category": "misja",
+      "source": "https://astronet.pl/astronomia/planety/sonda-lucy-dociera-do-okolic-planetoid-trojanskich-po-5-latach-podrozy/?utm_source=rss&utm_medium=rss&utm_campaign=sonda-lucy-dociera-do-okolic-planetoid-trojanskich-po-5-latach-podrozy",
+      "sourceLabel": "AstroNET",
+      "language": "pl"
+    },
+    {
+      "id": "astronet-2aicku",
+      "title": "Pierwsze zdjęcia teleskopu Nancy Grace Roman",
+      "lead": "7 grudnia 2026 r. o godzinie 21:30 czasu polskiego (15:30 czasu wschodnioamerykańskiego) NASA opublikowała pierwsze zdjęcia nowego teleskopu kosmicznego Nancy Grace Roman.",
+      "date": "2026-12-08T11:40:02.000Z",
       "category": "teleskop",
-      "source": "https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/community/habitable-worlds-observatory-sig-seminar-16-dec-2026/",
+      "source": "https://astronet.pl/astronomia/pierwsze-zdjecia-teleskopu-nancy-grace-roman/?utm_source=rss&utm_medium=rss&utm_campaign=pierwsze-zdjecia-teleskopu-nancy-grace-roman",
+      "sourceLabel": "AstroNET",
+      "language": "pl"
+    },
+    {
+      "id": "nasa-7sni4n",
+      "title": "Moon Base Envisioned Futures",
+      "lead": "The Advanced Concepts Lab at NASA’s Langley Research Center developed these concept renderings to visualize the future of the Moon Base. These images are not meant to prescribe implementation, approach, or scope.",
+      "date": "2026-12-08T02:04:33.000Z",
+      "category": "odkrycie",
+      "source": "https://www.nasa.gov/gallery/moon-base-envisioned-futures/",
+      "sourceLabel": "NASA Science",
+      "language": "en"
+    },
+    {
+      "id": "nasa-10lenxf",
+      "title": "Roman Image Gallery",
+      "lead": "Roman Home About Roman Mission Overview Why is Roman Important? Who is Nancy Grace Roman? Frequently Asked Questions Partners Meet the Team Launch Details Science Science Overview Dark Energy Dark Matter Exoplanets Planned Observations Gene...",
+      "date": "2026-12-07T23:32:34.000Z",
+      "category": "teleskop",
+      "source": "https://science.nasa.gov/mission/roman-space-telescope/images/",
       "sourceLabel": "NASA Science",
       "language": "en",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/releases/2026/12/STScI-01M912197P56F57W76FA1F75HH.jpg?w=1200&fit=clip",
       "body": ""
     },
     {
-      "id": "nasa-1v0r3mr",
-      "title": "AI/ML STIG Lecture Series, 7 Dec 2026",
-      "lead": "Taming the Wild West of AI-Driven Physics. Speaker: Nesar Ramachandra",
-      "date": "2026-12-07T12:16:58.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/ai-ml-stig-lecture-series-7-dec-2026/",
+      "id": "nasa-cgo0jn",
+      "title": "Roman Video Gallery",
+      "lead": "Roman Home About Roman Mission Overview Why is Roman Important? Who is Nancy Grace Roman? Frequently Asked Questions Partners Meet the Team Launch Details Science Science Overview Dark Energy Dark Matter Exoplanets Planned Observations Gene...",
+      "date": "2026-12-07T23:32:30.000Z",
+      "category": "teleskop",
+      "source": "https://science.nasa.gov/mission/roman-space-telescope/videos/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JNP8W5NRMR5WD6MR37F9GEGK.png?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-1khv6hs",
-      "title": "IR STIG Seminar, 8 Dec 2026",
-      "lead": "Superconducting Nanowire Single Photon Detector Arrays for Time-Resolved Imaging and Infrared Detection. Speaker: Matthew Shaw, JPL",
-      "date": "2026-12-07T12:16:38.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/ir-stig-seminar-8-dec-2026/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JNP8W5NRMR5WD6MR37F9GEGK.png?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-mvc3fu",
-      "title": "ASTRA Initiative Presentation, 11 Dec 2026",
-      "lead": "The chairs of the three associated Program Analysis Groups, PhysPAG, COPAG, and ExoPAG, will jointly present community prioritizations to the head of the NASA Astrophysics Division.",
-      "date": "2026-12-07T12:16:27.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/astra-initiative-presentation-11-dec-2026/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JNP8W5NRMR5WD6MR37F9GEGK.png?w=1200&fit=clip",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/science/first-images/orion-nebula/Roman%20Orion%20YT%20Thumb%201080.jpg?w=1200&fit=clip",
       "body": ""
     },
     {
@@ -144,26 +151,6 @@
       "date": "2026-11-29T16:48:53.000Z",
       "category": "odkrycie",
       "source": "https://astronet.pl/oa/poradnik-oa-fotometria-1-podstawowe-pojecia-oraz-wzor-pogsona/?utm_source=rss&utm_medium=rss&utm_campaign=poradnik-oa-fotometria-1-podstawowe-pojecia-oraz-wzor-pogsona",
-      "sourceLabel": "AstroNET",
-      "language": "pl"
-    },
-    {
-      "id": "astronet-13z9qj5",
-      "title": "Zostań Ambasadorem Edukacji Kosmicznej!",
-      "lead": "Metoda uczenia poprzez działanie jest myślą przewodnią Biura Edukacji Kosmicznej ESERO-Polska w Centrum Nauki Kopernik, wokół której orbitują wszystkie ich aktywności.",
-      "date": "2026-11-27T15:17:28.000Z",
-      "category": "odkrycie",
-      "source": "https://astronet.pl/wydarzenia/zostan-ambasadorem-edukacji-kosmicznej-2/?utm_source=rss&utm_medium=rss&utm_campaign=zostan-ambasadorem-edukacji-kosmicznej-2",
-      "sourceLabel": "AstroNET",
-      "language": "pl"
-    },
-    {
-      "id": "astronet-1x5s1pq",
-      "title": "Nowa podstawa programowa z astronomii. Wywiad ze współautorem, Piotrem Łubisem",
-      "lead": "Obrazek wyróżniający: Urania Wywiad przeprowadził Jakub Bartkowiak. Pełna wersja wywiadu na YouTube. Od 1 września 2027 roku do szkół ponadpodstawowych może wrócić astronomia jako osobny przedmiot do wyboru przez dyrektora.",
-      "date": "2026-11-27T09:42:40.000Z",
-      "category": "odkrycie",
-      "source": "https://astronet.pl/astronomia/nowa-podstawa-programowa-z-astronomii-wywiad-ze-wspolautorem-piotrem-lubisem/?utm_source=rss&utm_medium=rss&utm_campaign=nowa-podstawa-programowa-z-astronomii-wywiad-ze-wspolautorem-piotrem-lubisem",
       "sourceLabel": "AstroNET",
       "language": "pl"
     }
