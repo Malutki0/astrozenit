@@ -296,24 +296,26 @@ export function NightTimeline() {
           * dotknięcia w tym samym miejscu ekranu, więc nie trzeba go szukać za drugim
           * razem. Rząd sterowania jest przy tym i tak ciasny na telefonie.
           */}
-        <button
-          type="button"
-          className={styles.clock}
-          onClick={() => setCollapsed(true)}
-          title="Zwiń oś czasu"
-        >
-          <span className={styles.time}>{formatTime(date)}</span>
-          <span className={styles.date}>{formatDate(date)}</span>
-          <Icon name="chevronDown" size={14} className={styles.clockChevron} />
-        </button>
+        <div className={styles.clockGroup}>
+          <button
+            type="button"
+            className={styles.clock}
+            onClick={() => setCollapsed(true)}
+            title="Zwiń oś czasu"
+          >
+            <span className={styles.time}>{formatTime(date)}</span>
+            <span className={styles.date}>{formatDate(date)}</span>
+            <Icon name="chevronDown" size={14} className={styles.clockChevron} />
+          </button>
 
-        <div className={styles.spacer} />
-
-        {night.darkMinutes !== null && (
-          <p className={styles.summary}>
-            Noc astronomiczna trwa {formatDuration(night.darkMinutes)}
-          </p>
-        )}
+          {/* Długość nocy pod zegarem, a nie w osobnym wierszu: to dopisek do daty,
+            * a nie osobna informacja, która potrzebuje własnego miejsca. */}
+          {night.darkMinutes !== null && (
+            <p className={styles.summary}>
+              Noc astronomiczna trwa {formatDuration(night.darkMinutes)}
+            </p>
+          )}
+        </div>
 
         <div className={styles.controls}>
           <Segmented

@@ -550,7 +550,7 @@
 .statValue {
   font-variant-numeric: tabular-nums;
   font-size: var(--text-lg);
-  font-weight: 500;
+  font-weight: 400;
   color: var(--text-primary);
   letter-spacing: var(--tracking-title);
   line-height: 1.15;

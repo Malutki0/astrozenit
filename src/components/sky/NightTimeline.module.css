@@ -18,7 +18,10 @@
    * a przy sześciuset dwudziestu ostatnia spadała sama do drugiego wiersza.
    */
   width: min(680px, 100%);
-  padding: var(--space-3) var(--space-4) var(--space-4);
+  /* Oś pyta o własną szerokość, a nie o szerokość okna: zwęża się także wtedy,
+   * gdy obok otwarta jest karta obiektu albo panel sekcji. */
+  container-type: inline-size;
+  padding: var(--space-3) var(--space-3) var(--space-2);
   border-radius: var(--radius-2xl);
   composes: surface from '../../styles/glass.module.css';
   /* Przycina filtr szkła do panelu. Zob. komentarz o przecieku w glass.module.css. */
@@ -38,11 +41,16 @@
  * w drugim, oba w osi panelu. Zawijanie nadal działa, ale zawija symetrycznie,
  * więc nie ma jak wyjść źle.
  */
+/*
+ * Jeden wiersz: zegar po lewej, sterowanie po prawej, długość nocy pomiędzy.
+ * Wcześniej trzy wyśrodkowane rzędy jeden pod drugim robiły z osi czasu osobny
+ * panel na pół ekranu. W jednym wierszu oś jest paskiem narzędzi pod niebem.
+ */
 .header {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
+  padding-left: 2px;
 }
 
 .clock {
@@ -77,11 +85,13 @@
   flex: none;
 }
 
+/* Duża godzina w cienkim kroju, jak zegar na ekranie blokady: czyta się z daleka
+ * i nie krzyczy. Cyfry tabelaryczne, żeby nie skakały przy przewijaniu czasu. */
 .time {
   font-variant-numeric: tabular-nums;
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: var(--tracking-display);
+  font-size: 1.75rem;
+  font-weight: 300;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
   line-height: 1;
 }
@@ -93,24 +103,21 @@
 }
 
 /* Rozpychacz przestał być potrzebny razem z układem rozstrzelonym do krawędzi. */
-.spacer {
-  display: none;
-}
-
 .controls {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   gap: var(--space-1);
-  flex-wrap: wrap;
+  margin-left: auto;
+  flex: none;
 }
 
 /* ------------------------------------------------------------------- tor */
 
 .track {
   position: relative;
-  height: 42px;
-  border-radius: var(--radius-md);
+  height: 38px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   cursor: ew-resize;
   touch-action: none;
@@ -210,25 +217,25 @@
 /* Skoki do wschodu, zmierzchu i świtu, wyśrodkowane pod torem jak reszta panelu. */
 .jumps {
   display: flex;
-  justify-content: center;
-  gap: var(--space-2);
+  justify-content: space-between;
+  gap: var(--space-1);
   flex-wrap: wrap;
 }
 
+/* Skoki do zmierzchu i świtu jako ciche podpisy pod osią, nie rząd obramowanych
+ * przycisków. Wciąż są przyciskami, ale wizualnie należą do osi, a nie konkurują z nią. */
 .jump {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  height: 30px;
-  padding: 0 var(--space-3);
+  gap: 6px;
+  height: 28px;
+  padding: 0 var(--space-2);
   border-radius: var(--radius-pill);
-  border: 1px solid var(--hairline);
   color: var(--text-tertiary);
   font-size: var(--text-xs);
   white-space: nowrap;
   transition:
     color var(--dur-hint) var(--ease-out),
-    border-color var(--dur-hint) var(--ease-out),
     background-color var(--dur-hint) var(--ease-out),
     transform var(--dur-press) var(--ease-out);
 }
@@ -236,8 +243,7 @@
 @media (hover: hover) and (pointer: fine) {
   .jump:hover:not(:disabled) {
     color: var(--text-primary);
-    border-color: var(--hairline-strong);
-    background: var(--surface-raised);
+    background: oklch(1 0 0 / 0.07);
   }
 }
 
@@ -256,13 +262,49 @@
 }
 
 .summary {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  font-size: var(--text-sm);
+  min-width: 0;
+  padding-left: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-2xs);
   color: var(--text-tertiary);
-  text-align: center;
+}
+
+.clockGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  flex: none;
+}
+
+/*
+ * Wąska oś, na przykład na tablecie obok karty obiektu. Zegar i sterowanie nie mieszczą
+ * się wtedy w jednym wierszu, więc rozchodzą się na dwa, oba wyśrodkowane, tak jak
+ * na telefonie. Skoki do zmierzchu i świtu dostają drobniejszy krój, żeby cztery
+ * zmieściły się w jednym rzędzie.
+ */
+@container (max-width: 600px) {
+  .header {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: var(--space-2);
+  }
+
+  .clockGroup {
+    align-items: center;
+    margin: 0 auto;
+  }
+
+  .controls {
+    margin: 0 auto;
+  }
+
+  .jump {
+    padding: 0 4px;
+    font-size: var(--text-2xs);
+  }
 }
 
 /*
@@ -319,7 +361,13 @@
    */
   .header {
     flex-wrap: wrap;
+    justify-content: center;
     gap: var(--space-2);
+  }
+
+  .clockGroup {
+    align-items: center;
+    margin: 0 auto;
   }
 
   /*
@@ -331,14 +379,11 @@
     width: auto;
     justify-content: center;
     gap: var(--space-2);
-  }
-
-  .spacer {
-    display: none;
+    margin: 0 auto;
   }
 
   .time {
-    font-size: var(--text-md);
+    font-size: 1.375rem;
   }
 
   .date {

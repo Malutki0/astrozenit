@@ -6,14 +6,58 @@
 
 /* ----------------------------------------------------- ocena widoczności */
 
+/*
+ * Zdjęcie na okładce karty, na całą jej szerokość. Podpis autora na zdjęciu,
+ * w dolnym rogu, z cieniem pod literami, bo licencja wymaga, żeby dało się go przeczytać.
+ */
+.heroPhoto {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.heroPhoto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.97) saturate(0.95);
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+}
+
+.heroCredit {
+  position: absolute;
+  left: var(--space-4);
+  bottom: var(--space-2);
+  z-index: 1;
+  max-width: 72%;
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: oklch(1 0 0 / 0.78);
+  text-shadow: 0 1px 3px oklch(0.08 0.02 265 / 0.9), 0 0 8px oklch(0.08 0.02 265 / 0.7);
+}
+
+.heroCredit a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: oklch(1 0 0 / 0.35);
+  text-underline-offset: 0.2em;
+}
+
+/*
+ * Ocena warunków. Tafla o ton jaśniejsza od karty zamiast czarnej wnęki: czarny
+ * prostokąt w środku szklanej karty wyglądał jak dziura, a nie jak wyróżnienie.
+ */
 .verdict {
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  padding: var(--space-4);
+  padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--hairline);
-  background: var(--surface-void);
+  background: oklch(1 0 0 / 0.045);
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.06);
 }
 
 .gauge {
@@ -93,8 +137,8 @@
   position: relative;
   height: 88px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--hairline);
-  background: var(--surface-void);
+  background: oklch(1 0 0 / 0.035);
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.06);
   overflow: hidden;
 }
 

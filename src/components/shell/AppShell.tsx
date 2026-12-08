@@ -87,6 +87,21 @@ export const TOOLS: SectionRoute[] = [
  */
 const GLOWNE: string[] = ['/', '/dzis', '/planety', '/kalendarz'];
 
+/*
+ * DOK NA SZEROKIM EKRANIE
+ *
+ * Wcześniej stała tu pełna szyna z osiemnastoma podpisanymi pozycjami od góry do dołu
+ * okna. Działała, ale robiła z mapy nieba aplikację biurową z menu po lewej. Niebo
+ * ma być bohaterem, więc na stałe zostaje tylko to, po co sięga się w trakcie
+ * obserwacji, w wąskim doku z samymi ikonami. Reszta jest pod przyciskiem Więcej,
+ * w tym samym spisie, który na telefonie wysuwa się od dołu.
+ *
+ * Podpis każdej ikony nadal jest w drzewie dokumentu, tylko schowany wizualnie,
+ * więc czytnik ekranu czyta nazwę sekcji, a myszka dostaje dymek z atrybutu title.
+ */
+const DOK: string[] = ['/', '/dzis', '/planety', '/ksiezyc', '/chmury', '/kalendarz'];
+const DOK_NARZEDZIA: string[] = ['/warstwy'];
+
 function Rail() {
   const waski = useCompactLayout();
   const [wiecej, setWiecej] = useState(false);
@@ -137,21 +152,18 @@ function Rail() {
     </NavLink>
   );
 
-  if (!waski) {
-    return (
-      <nav className={styles.rail} aria-label="Sekcje aplikacji">
-        {SECTIONS.map((item) => render(item))}
-        <span className={styles.railDivider} aria-hidden="true" />
-        {TOOLS.map((item) => render(item))}
-      </nav>
-    );
-  }
+  const wszystkie = [...SECTIONS, ...TOOLS];
+  const znajdz = (sciezki: string[]) =>
+    sciezki
+      .map((p) => wszystkie.find((s) => s.path === p))
+      .filter((s): s is SectionRoute => Boolean(s));
 
-  const glowne = GLOWNE.map((p) => SECTIONS.find((s) => s.path === p)).filter(
-    (s): s is SectionRoute => Boolean(s),
-  );
-  const resztaNieba = SECTIONS.filter((s) => !GLOWNE.includes(s.path));
-  const reszta = [...resztaNieba, ...TOOLS];
+  const naPasku = waski ? GLOWNE : [...DOK, ...DOK_NARZEDZIA];
+  const glowne = znajdz(waski ? GLOWNE : DOK);
+  const narzedziaDoku = waski ? [] : znajdz(DOK_NARZEDZIA);
+  const resztaNieba = SECTIONS.filter((s) => !naPasku.includes(s.path));
+  const resztaNarzedzi = TOOLS.filter((s) => !naPasku.includes(s.path));
+  const reszta = [...resztaNieba, ...resztaNarzedzi];
   /* Podświetlamy przycisk reszty, gdy otwarta sekcja pochodzi właśnie stamtąd.
    * Bez tego pasek pokazywałby, że nie jesteśmy nigdzie. */
   const wResztcie = reszta.some((s) => routerLocation.pathname === s.path);
@@ -160,6 +172,8 @@ function Rail() {
     <>
       <nav className={styles.rail} aria-label="Sekcje aplikacji">
         {glowne.map((item) => render(item, wiecej))}
+        {narzedziaDoku.length > 0 && <span className={styles.railDivider} aria-hidden="true" />}
+        {narzedziaDoku.map((item) => render(item, wiecej))}
         <button
           type="button"
           ref={przyciskWiecej}
@@ -167,6 +181,7 @@ function Rail() {
           onClick={() => setWiecej((v) => !v)}
           aria-expanded={wiecej}
           aria-label="Pozostałe sekcje"
+          title="Pozostałe sekcje"
         >
           <Icon name={wiecej ? 'close' : 'menu'} size={19} />
           <span className={styles.railLabel}>Więcej</span>
@@ -189,7 +204,7 @@ function Rail() {
             <div className={styles.moreGrid}>{resztaNieba.map((item) => render(item))}</div>
             <p className={styles.moreGroup}>Ustawienia, konto i dokumenty</p>
             <div className={styles.moreGrid}>
-              {TOOLS.map((item) => render(item))}
+              {resztaNarzedzi.map((item) => render(item))}
               <a className={styles.railItem} href={bugReportHref()}>
                 <Icon name="mail" size={19} />
                 <span className={styles.railLabel}>Zgłoś błąd</span>
@@ -216,6 +231,12 @@ function TopBar({ onSearch }: { onSearch: () => void }) {
   const navigate = useNavigate();
   const info = bortleInfo(location.bortle);
 
+  /*
+   * Pasek górny jako kilka osobnych kapsułek, a nie jedna belka przez całą szerokość.
+   * Belka przykrywała pas nieba nawet tam, gdzie nic na niej nie było. Teraz szkło
+   * leży tylko pod tym, co naprawdę jest przyciskiem, a między nimi widać niebo.
+   * Zgłoszenie błędu przeszło do spisu Więcej, tak jak wcześniej na telefonie.
+   */
   return (
     <header className={styles.topbar}>
       <div className={styles.brand}>
@@ -223,58 +244,58 @@ function TopBar({ onSearch }: { onSearch: () => void }) {
         <span className={styles.brandDot} aria-hidden="true" />
       </div>
 
-      <button
-        type="button"
-        className={styles.topbarButton}
-        onClick={() => navigate('/lokalizacja')}
-        /*
-         * Podpis obok ikony chowa się w układzie telefonu, więc bez aria-label zostawał
-         * tam przycisk bez nazwy. Nazwa niesie miejsce, bo sam atrybut title czytniki
-         * ekranu traktują różnie i nie można na nim opierać nazwy dostępnej.
-         */
-        aria-label={`Miejsce obserwacji: ${location.label}. Skala Bortle'a ${location.bortle}: ${info.label}. Zmień miejsce`}
-        title={`Skala Bortle'a ${location.bortle}: ${info.label}`}
-      >
-        <Icon name="location" size={15} />
-        <span className={styles.topbarLabel}>{location.label}</span>
-      </button>
-
-      <span className={styles.topbarTime}>
+      <div className={styles.topbarPill}>
         <button
           type="button"
           className={styles.topbarButton}
-          onClick={() => navigate('/')}
-          aria-label={`Godzina na mapie: ${formatTime(date)}. ${live ? 'Czas bieżący' : 'Czas ustawiony ręcznie'}. Przejdź do mapy`}
-          title={live ? 'Czas bieżący' : 'Czas ustawiony ręcznie'}
+          onClick={() => navigate('/lokalizacja')}
+          /*
+           * Podpis obok ikony chowa się w układzie telefonu, więc bez aria-label zostawał
+           * tam przycisk bez nazwy. Nazwa niesie miejsce, bo sam atrybut title czytniki
+           * ekranu traktują różnie i nie można na nim opierać nazwy dostępnej.
+           */
+          aria-label={`Miejsce obserwacji: ${location.label}. Skala Bortle'a ${location.bortle}: ${info.label}. Zmień miejsce`}
+          title={`Skala Bortle'a ${location.bortle}: ${info.label}`}
         >
-          <Icon name="clock" size={15} />
-          <span className={`${styles.topbarLabel} num`}>{formatTime(date)}</span>
+          <Icon name="location" size={15} />
+          <span className={styles.topbarLabel}>{location.label}</span>
         </button>
-        {/*
-          * Powrót do czasu bieżącego musi być podpisany słowem, a nie samą ikoną zegara.
-          * Po przewinięciu osi czasu trzeba od razu widzieć, że mapa pokazuje inną godzinę,
-          * i mieć jedno oczywiste wyjście z tego stanu.
-          */}
-        {!live && (
+
+        <span className={styles.topbarSeparator} aria-hidden="true" />
+
+        <span className={styles.topbarTime}>
           <button
             type="button"
-            className={styles.liveButton}
-            onClick={goToNow}
-            title="Wróć do czasu bieżącego"
+            className={styles.topbarButton}
+            onClick={() => navigate('/')}
+            aria-label={`Godzina na mapie: ${formatTime(date)}. ${live ? 'Czas bieżący' : 'Czas ustawiony ręcznie'}. Przejdź do mapy`}
+            title={live ? 'Czas bieżący' : 'Czas ustawiony ręcznie'}
           >
-            <span className={styles.liveDot} aria-hidden="true" />
-            Na żywo
+            <Icon name="clock" size={15} />
+            <span className={`${styles.topbarLabel} num`}>{formatTime(date)}</span>
           </button>
-        )}
-      </span>
+          {/*
+            * Powrót do czasu bieżącego musi być podpisany słowem, a nie samą ikoną zegara.
+            * Po przewinięciu osi czasu trzeba od razu widzieć, że mapa pokazuje inną godzinę,
+            * i mieć jedno oczywiste wyjście z tego stanu.
+            */}
+          {!live && (
+            <button
+              type="button"
+              className={styles.liveButton}
+              onClick={goToNow}
+              title="Wróć do czasu bieżącego"
+            >
+              <span className={styles.liveDot} aria-hidden="true" />
+              Na żywo
+            </button>
+          )}
+        </span>
+      </div>
 
       <div className={styles.topbarSpacer} />
 
       <div className={styles.topbarGroup}>
-        <a className={`${styles.topbarButton} ${styles.reportButton}`} href={bugReportHref()}>
-          <Icon name="mail" size={15} />
-          <span>Zgłoś błąd</span>
-        </a>
         {/* Kompas pokazuje się wyłącznie na urządzeniu dotykowym z czujnikiem orientacji. */}
         <CompassButton />
         <button type="button" className={styles.searchButton} onClick={onSearch}>

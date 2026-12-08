@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { Panel } from '@/components/shell/Panel';
-import { Button, Icon, IconButton, PhotoFrame, Stat } from '@/components/ui';
+import { Button, Icon, IconButton, Stat } from '@/components/ui';
 import { toObserver } from '@/lib/astro/ephemeris';
 import { altitudeCurve, riseSetOf, riseSetOfFixed } from '@/lib/astro/riseSet';
 import { GRADE_TONE } from '@/lib/astro/visibility';
@@ -237,6 +237,8 @@ export function ObjectPanel({
   const naLiscie = ulubione.some((i) => i.ref === refKey(detail.ref));
 
   const { visibility, riseSet } = detail;
+  const zdjecie =
+    detail.ref.kind !== 'body' && detail.ref.kind !== 'star' ? photos[refKey(detail.ref)] : undefined;
   const tone = GRADE_TONE[visibility.grade];
 
   return (
@@ -245,6 +247,43 @@ export function ObjectPanel({
         side="right"
         eyebrow={[detail.kind, detail.constellation].filter(Boolean).join(', ')}
         title={detail.name}
+        /*
+         * Okładka karty.
+         *
+         * Globus tylko dla ciał, dla których mamy mapę powierzchni. Dla gwiazd i obiektów
+         * głębokiego nieba nie ma czego obracać: to punkty albo mgławice, a wstawienie
+         * w tym miejscu wymyślonej kuli byłoby ilustracją czegoś, czego nie widać.
+         *
+         * Gwiazda dostaje tarczę liczoną z jej własnych pomiarów: barwa z indeksu B-V,
+         * wielkość korony z jasności. Fotografii gwiazd nie ma, bo poza Słońcem żadna
+         * nie ma dostrzegalnej tarczy.
+         *
+         * Zdjęcie tam, gdzie fotografia naprawdę istnieje. Autor i licencja idą razem
+         * ze zdjęciem, bo tego wymagają warunki, na jakich wolno je tu wyświetlić.
+         * Bez żadnej z tych trzech rzeczy karta zaczyna się od zwykłego nagłówka.
+         */
+        hero={
+          detail.ref.kind === 'body' && HAS_SURFACE.has(detail.ref.key) ? (
+            <PlanetGlobe body={detail.ref.key} size={compact ? 184 : 204} />
+          ) : detail.ref.kind === 'star' ? (
+            <StarDisc
+              colorIndex={indeksBarwy}
+              magnitude={detail.magnitude}
+              label={detail.name}
+              size={168}
+            />
+          ) : zdjecie ? (
+            <figure className={styles.heroPhoto}>
+              <img src={zdjecie.src} alt={detail.name} decoding="async" />
+              <figcaption className={styles.heroCredit}>
+                <a href={zdjecie.zrodlo} target="_blank" rel="noreferrer noopener">
+                  {zdjecie.autor}
+                </a>
+                , {zdjecie.licencja}
+              </figcaption>
+            </figure>
+          ) : undefined
+        }
         onClose={() => select(null)}
         actions={
           /*
@@ -277,41 +316,6 @@ export function ObjectPanel({
             <p className={styles.verdictReason} style={{ marginTop: 'calc(var(--space-4) * -1)' }}>
               {detail.subtitle}
             </p>
-          )}
-
-          {/*
-            * Globus pokazujemy tylko dla ciał, dla których mamy mapę powierzchni.
-            * Dla gwiazd i obiektów głębokiego nieba nie ma czego obracać: to punkty
-            * albo mgławice, a wstawienie w tym miejscu wymyślonej kuli byłoby
-            * ilustracją czegoś, czego nie widać.
-            */}
-          {detail.ref.kind === 'body' && HAS_SURFACE.has(detail.ref.key) && (
-            <PlanetGlobe body={detail.ref.key} size={200} />
-          )}
-
-          {/*
-            * Gwiazda dostaje tarczę liczoną z jej własnych pomiarów: barwa z indeksu
-            * B-V, wielkość korony z jasności. Fotografii gwiazd nie ma, bo poza Słońcem
-            * żadna nie ma dostrzegalnej tarczy, więc rysunek z pomiarów jest tu
-            * uczciwszy od czegokolwiek, co dałoby się w to miejsce wstawić.
-            */}
-          {detail.ref.kind === 'star' && (
-            <StarDisc
-              colorIndex={indeksBarwy}
-              magnitude={detail.magnitude}
-              label={detail.name}
-              size={168}
-            />
-          )}
-
-          {/*
-            * Zdjęcie tam, gdzie fotografia naprawdę istnieje. Mgławica ani gromada
-            * nie są kulami, więc jedyne, co można pokazać wiernie, to fotografia.
-            * Autor i licencja idą razem ze zdjęciem, bo tego wymagają warunki,
-            * na jakich wolno je tu wyświetlić.
-            */}
-          {detail.ref.kind !== 'body' && detail.ref.kind !== 'star' && (
-            <PhotoFrame photo={photos[refKey(detail.ref)]} alt={detail.name} />
           )}
 
           <div className={styles.verdict}>

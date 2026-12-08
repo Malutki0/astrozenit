@@ -18,6 +18,11 @@ interface PanelProps {
    * dla którego nie ma zdjęcia na wolnej licencji, wygląda dokładnie tak jak dotąd.
    */
   photoKey?: string;
+  /**
+   * Okładka nad tytułem: globus planety, tarcza gwiazdy albo zdjęcie obiektu.
+   * Stoi na całą szerokość karty, a tytuł pod nią jest większy niż w zwykłym nagłówku.
+   */
+  hero?: ReactNode;
 }
 
 /**
@@ -37,6 +42,7 @@ export function Panel({
   actions,
   side = 'left',
   photoKey,
+  hero,
 }: PanelProps) {
   const ref = useRef<HTMLElement>(null);
   const photos = usePhotos();
@@ -64,7 +70,12 @@ export function Panel({
       className={`${side === 'right' ? styles.detail : styles.panel} ${wide ? styles.panelWide : ''}`}
     >
       <span className={styles.panelHeaderHandle} aria-hidden="true" />
-      <header className={`${styles.panelHeader} ${photo ? styles.panelHeaderOverPhoto : ''}`}>
+      <header
+        className={`${styles.panelHeader} ${photo ? styles.panelHeaderOverPhoto : ''} ${
+          hero ? styles.panelHeaderHero : ''
+        }`}
+      >
+        {hero && <div className={styles.panelHero}>{hero}</div>}
         {/*
           * Pas fotograficzny wypełnia nagłówek, a nie stały wycinek panelu.
           * Wersja o stałej wysokości wchodziła w treść pod nagłówkiem, przez co

@@ -3,24 +3,26 @@
  * bo należy do tej samej grupy: rzeczy sterujących tym, co widać na mapie.
  */
 .button {
+  /* Ta sama okrągła tafla co przycisk wyszukiwania obok, bo stoi wprost na niebie. */
+  composes: surfaceThin from '../../styles/glass.module.css';
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-sm);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   border: 1px solid transparent;
-  background: transparent;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   cursor: pointer;
+  contain: paint;
   transition:
     color var(--dur-hint) var(--ease-out),
     background var(--dur-hint) var(--ease-out),
     border-color var(--dur-hint) var(--ease-out),
     transform var(--dur-hint) var(--ease-out);
 }
-
 .button:active {
   transform: scale(0.94);
 }
