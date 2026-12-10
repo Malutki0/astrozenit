@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T19:03:17.276Z",
+  "updated": "2026-12-10T20:58:14.971Z",
   "sources": [
     {
       "label": "NASA Science",
@@ -19,63 +19,25 @@
   ],
   "posts": [
     {
-      "id": "nasa-5r48re",
-      "title": "NASA’s Europa Clipper Snaps Earth Images on Way to Jupiter’s Icy Moon",
-      "lead": "NASA’s Europa Clipper captured images of Earth as the spacecraft flew past on Dec. 3, using our home planet’s gravity for a boost on its way to the Jupiter system.",
-      "date": "2026-12-09T17:33:54.000Z",
+      "id": "nasa-cvzn6a",
+      "title": "Best Practices: Life Cycle of a Star Dance",
+      "lead": "Providing multiple ways for learners to engage with science content is a best practice demonstrated in this video. Use this video as an introduction or review of the stages in the life cycle of a star.",
+      "date": "2026-12-10T18:57:29.000Z",
       "category": "odkrycie",
-      "source": "https://www.nasa.gov/missions/europa-clipper/nasas-europa-clipper-snaps-earth-images-on-way-to-jupiters-icy-moon/",
+      "source": "https://science.nasa.gov/eclips/videos/life-cycle-of-a-star-dance/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/1-pia26821-clipper-ethemis-16x9-1.jpg?w=1200&fit=clip",
       "body": ""
     },
     {
-      "id": "nasa-19dr9k6",
-      "title": "NASA’s Europa Clipper Spotted by Palomar Observatory Hale Telescope",
-      "lead": "Description NASA’s Europa Clipper was spotted after its Dec. 3, 2026, Earth flyby, when the spacecraft used our home planet’s gravity to alter its trajectory and increase velocity on its way to the Jupiter system.",
-      "date": "2026-12-09T17:30:08.000Z",
+      "id": "nasa-k3ixb9",
+      "title": "Habitable Worlds Observatory SIG Seminar, 16 Dec 2026",
+      "lead": "This seminar will feature updates from the Project Office, CSIT, and recent HWO-related works.",
+      "date": "2026-12-10T16:53:28.000Z",
       "category": "teleskop",
-      "source": "https://science.nasa.gov/missions/europa-clipper/nasas-europa-clipper-spotted-by-palomar-observatory-hale-telescope/",
+      "source": "https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/community/habitable-worlds-observatory-sig-seminar-16-dec-2026/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia26/pia26825/PIA26825.png?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-9zfrow",
-      "title": "NASA’s Parker Solar Probe Marks 30th Solar Encounter",
-      "lead": "On Dec. 1, NASA’s Parker Solar Probe completed its 30th close approach to the Sun. The spacecraft checked in with flight controllers at the Johns Hopkins Applied Physics Laboratory, where Parker Solar Probe was also designed and built, on D...",
-      "date": "2026-12-09T17:01:29.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/blogs/parker-solar-probe/2026/12/09/nasas-parker-solar-probe-marks-30th-solar-encounter/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/psp/ParkerOrbit30.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-1de8dy",
-      "title": "Nature’s 10: Ten People Who Shaped Science in 2026",
-      "lead": "Award: Nature’s 10 annually recognizes ten people who shaped science in the preceding year. Awarded to: Kelsey Young, Artemis II lunar science lead, NASA’s Goddard Space Flight Center in Greenbelt, Maryland.",
-      "date": "2026-12-09T15:50:24.000Z",
-      "category": "misja",
-      "source": "https://science.nasa.gov/blogs/honors/2026/12/09/natures-10-ten-people-who-shaped-science-in-2026/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://images-assets.nasa.gov/image/jsc2026e019600/jsc2026e019600~large.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-5qhg4a",
-      "title": "NASA’s EXCITE Balloon Mission Ready for Antarctic Flight",
-      "lead": "NASA’s EXCITE scientific balloon mission has completed preparations for a multiday flight from Antarctica.",
-      "date": "2026-12-09T15:37:07.000Z",
-      "category": "misja",
-      "source": "https://science.nasa.gov/missions/scientific-balloons/nasas-excite-balloon-mission-ready-for-antarctic-flight/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/excite/2026/blog-posts/HRK01034.jpg?w=1200&fit=clip",
       "body": ""
     },
     {
@@ -155,16 +117,6 @@
       "date": "2026-11-30T06:00:43.000Z",
       "category": "wydarzenie",
       "source": "https://astronet.pl/obserwacje/na-niebie/niebo-w-grudniu-2026-roku/?utm_source=rss&utm_medium=rss&utm_campaign=niebo-w-grudniu-2026-roku",
-      "sourceLabel": "AstroNET",
-      "language": "pl"
-    },
-    {
-      "id": "astronet-1j3y4in",
-      "title": "Poradnik OA. Fotometria 1: Podstawowe pojęcia oraz wzór Pogsona",
-      "lead": "[latexpage] Fotometria jest działem astronomii zajmującym się pomiarem jasności ciał niebieskich. Mimo tego, iż nie brzmi to zbyt wyniośle, badanie natężenia światła to jedno z najważniejszych narzędzi badawczych, jakimi dysponują naukowcy....",
-      "date": "2026-11-29T16:48:53.000Z",
-      "category": "odkrycie",
-      "source": "https://astronet.pl/oa/poradnik-oa-fotometria-1-podstawowe-pojecia-oraz-wzor-pogsona/?utm_source=rss&utm_medium=rss&utm_campaign=poradnik-oa-fotometria-1-podstawowe-pojecia-oraz-wzor-pogsona",
       "sourceLabel": "AstroNET",
       "language": "pl"
     }
