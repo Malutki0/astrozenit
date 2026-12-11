@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T20:58:14.971Z",
+  "updated": "2026-12-11T22:03:45.868Z",
   "sources": [
     {
       "label": "NASA Science",
@@ -19,25 +19,26 @@
   ],
   "posts": [
     {
-      "id": "nasa-cvzn6a",
-      "title": "Best Practices: Life Cycle of a Star Dance",
-      "lead": "Providing multiple ways for learners to engage with science content is a best practice demonstrated in this video. Use this video as an introduction or review of the stages in the life cycle of a star.",
-      "date": "2026-12-10T18:57:29.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/eclips/videos/life-cycle-of-a-star-dance/",
+      "id": "nasa-kedu4h",
+      "title": "NASA’s Roman Completes Orbital Insertion Burn, Arrives at L2",
+      "lead": "NASA’s Nancy Grace Roman Space Telescope has officially arrived at its operational orbit around the second Sun-Earth Lagrange point (L2).",
+      "date": "2026-12-11T18:19:04.000Z",
+      "category": "teleskop",
+      "source": "https://science.nasa.gov/blogs/roman/2026/12/11/nasas-roman-completes-orbital-insertion-burn-arrives-at-l2/",
       "sourceLabel": "NASA Science",
       "language": "en",
       "body": ""
     },
     {
-      "id": "nasa-k3ixb9",
-      "title": "Habitable Worlds Observatory SIG Seminar, 16 Dec 2026",
-      "lead": "This seminar will feature updates from the Project Office, CSIT, and recent HWO-related works.",
-      "date": "2026-12-10T16:53:28.000Z",
-      "category": "teleskop",
-      "source": "https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/community/habitable-worlds-observatory-sig-seminar-16-dec-2026/",
+      "id": "nasa-mssya3",
+      "title": "NASA’s Perseverance Returns to Normal Radio Operations",
+      "lead": "After resuming use of its primary UHF radio, NASA’s Perseverance Mars rover now is planning new science activities. Perseverance’s science operations were paused when its primary UHF radio, which sends data to Mars orbiters to relay to Eart...",
+      "date": "2026-12-11T18:00:08.000Z",
+      "category": "misja",
+      "source": "https://science.nasa.gov/blogs/mars/2026/12/11/nasas-perseverance-returns-to-normal-radio-operations/",
       "sourceLabel": "NASA Science",
       "language": "en",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/mars2020/2026/Mars_Perseverance_%20Sol-2063_rear-left-hazcam_raw_cap.jpg?w=1200&fit=clip",
       "body": ""
     },
     {
