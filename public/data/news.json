@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T16:03:26.438Z",
+  "updated": "2026-12-17T11:44:58.139Z",
   "sources": [
     {
       "label": "NASA Science",
@@ -19,74 +19,39 @@
   ],
   "posts": [
     {
-      "id": "nasa-1vfipkp",
-      "title": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt",
-      "lead": "Scientists looking for signs of habitability on distant planets may be able to find extraterrestrial oceans by spotting light reflected off their liquid surfaces.",
-      "date": "2026-12-16T16:00:54.000Z",
+      "id": "nasa-1h6hjcd",
+      "title": "Envía tu nombre con Artemis",
+      "lead": "Envía tu nombre con Artemis ¡Acompáñanos en este viaje! Millones de personas del mundo entero han enviado sus nombres para que viajen a bordo de las misiones Artemis.",
+      "date": "2026-12-16T21:35:34.000Z",
       "category": "misja",
-      "source": "https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/",
+      "source": "https://www.nasa.gov/envia-tu-nombre-con-artemis/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/planetary-science-division/2025/StowCam_EarthMoon_DoubleExposure_2.png?w=1200&fit=clip",
+      "image": "https://images-assets.nasa.gov/image/art002e009288/art002e009288~large.jpg?w=1200&fit=clip",
       "body": ""
     },
     {
-      "id": "nasa-1jq2w6g",
-      "title": "NASA’s Hubble Catches an Exploding Star",
-      "lead": "This Hubble image builds on one of the mission’s defining scientific legacies: measuring the expansion rate of the universe, or the Hubble Constant.",
-      "date": "2026-12-16T13:06:22.000Z",
+      "id": "nasa-bssni4",
+      "title": "Send Your Name With Artemis",
+      "lead": "ArtemisArtemisArtemis OverviewArtemis AccordsJoin ArtemisArtemis IArtemis IIArtemis IIIArtemis III OverviewArtemis III CrewOrion SpacecraftSpace Launch System RocketExploration Ground SystemsHuman Landing SystemArtemis ScienceArtemis IVArte...",
+      "date": "2026-12-16T21:34:44.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/send-your-name-with-artemis/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://images-assets.nasa.gov/image/art002e009288/art002e009288~large.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-lpagej",
+      "title": "NASA’s Roman Space Telescope Unveils Its First Images Next Week, And You Can Claim a Pixel!",
+      "lead": "Quick Summary: Click here for Roman’s FIRST IMAGES!! Extraordinary new views: With its expansive field of view, Roman’s new views are revealing the cosmos in breathtaking, never-before-seen panoramic detail.",
+      "date": "2026-12-16T21:08:26.000Z",
       "category": "teleskop",
-      "source": "https://science.nasa.gov/missions/hubble/nasas-hubble-catches-an-exploding-star/",
+      "source": "https://science.nasa.gov/svs/nasas-roman-space-telescope-unveils-its-first-images-next-week-and-you-can-claim-a-pixel/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/stars/supernovae/Hubble_SN2023ONO_v2_final.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-5qz9vq",
-      "title": "HWO SIG Seminar, 16 Dec 2026",
-      "lead": "This seminar will feature updates from the Project Office, CSIT, and recent HWO-related works.",
-      "date": "2026-12-16T11:26:08.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/hwo-sig-seminar-16-dec-2026/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JNP8W5NRMR5WD6MR37F9GEGK.png?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-1sswsj7",
-      "title": "Cosmic Origins at AAS 249, Jan 2026",
-      "lead": "The 249th AAS meeting (joint with the Historical Astronomy Division) will be held 10–14 January 2027 in Salt Lake City at the Salt Palace Convention Center.",
-      "date": "2026-12-16T11:25:52.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/cosmic-origins-at-aas-249-jan-2026/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/astro/programs/physics-of-the-cosmos/events/2026/aas_jan2026/NASA_Science5.png?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-gt7wt2",
-      "title": "Fornax Initiative at AAS 249, January 2027",
-      "lead": "Cloud-Based Workflows for NASA Astrophysics Data. This Splinter will introduce astronomers to cloud-based workflows for discovering, accessing, visualizing, and analyzing NASA Astrophysics Data.",
-      "date": "2026-12-16T11:25:44.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/fornax-initiative-at-aas-249-january-2027/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JNP8W5NRMR5WD6MR37F9GEGK.png?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-k3ixb9",
-      "title": "Habitable Worlds Observatory SIG Seminar, 16 Dec 2026",
-      "lead": "This seminar will feature updates from the Project Office, CSIT, and recent HWO-related works.",
-      "date": "2026-12-16T11:24:44.000Z",
-      "category": "teleskop",
-      "source": "https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/community/habitable-worlds-observatory-sig-seminar-16-dec-2026/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/images/gallery/EarthInformationCenter/NMNH_EIC.jpg?w=1200&fit=clip",
       "body": ""
     },
     {
