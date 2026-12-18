@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T11:44:58.139Z",
+  "updated": "2026-12-18T11:26:03.361Z",
   "sources": [
     {
       "label": "NASA Science",
@@ -18,42 +18,6 @@
     }
   ],
   "posts": [
-    {
-      "id": "nasa-1h6hjcd",
-      "title": "Envía tu nombre con Artemis",
-      "lead": "Envía tu nombre con Artemis ¡Acompáñanos en este viaje! Millones de personas del mundo entero han enviado sus nombres para que viajen a bordo de las misiones Artemis.",
-      "date": "2026-12-16T21:35:34.000Z",
-      "category": "misja",
-      "source": "https://www.nasa.gov/envia-tu-nombre-con-artemis/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://images-assets.nasa.gov/image/art002e009288/art002e009288~large.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-bssni4",
-      "title": "Send Your Name With Artemis",
-      "lead": "ArtemisArtemisArtemis OverviewArtemis AccordsJoin ArtemisArtemis IArtemis IIArtemis IIIArtemis III OverviewArtemis III CrewOrion SpacecraftSpace Launch System RocketExploration Ground SystemsHuman Landing SystemArtemis ScienceArtemis IVArte...",
-      "date": "2026-12-16T21:34:44.000Z",
-      "category": "misja",
-      "source": "https://www.nasa.gov/send-your-name-with-artemis/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://images-assets.nasa.gov/image/art002e009288/art002e009288~large.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-lpagej",
-      "title": "NASA’s Roman Space Telescope Unveils Its First Images Next Week, And You Can Claim a Pixel!",
-      "lead": "Quick Summary: Click here for Roman’s FIRST IMAGES!! Extraordinary new views: With its expansive field of view, Roman’s new views are revealing the cosmos in breathtaking, never-before-seen panoramic detail.",
-      "date": "2026-12-16T21:08:26.000Z",
-      "category": "teleskop",
-      "source": "https://science.nasa.gov/svs/nasas-roman-space-telescope-unveils-its-first-images-next-week-and-you-can-claim-a-pixel/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/images/gallery/EarthInformationCenter/NMNH_EIC.jpg?w=1200&fit=clip",
-      "body": ""
-    },
     {
       "id": "astronet-buqy1b",
       "title": "Poradnik OA. Fotometria 3: Ciało Doskonale Czarne",
