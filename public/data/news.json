@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T10:54:54.156Z",
+  "updated": "2026-12-21T13:08:56.505Z",
   "sources": [
     {
       "label": "NASA Science",
@@ -18,6 +18,30 @@
     }
   ],
   "posts": [
+    {
+      "id": "nasa-16frri8",
+      "title": "Crew Redocks Dragon Spacecraft to Different Station Port",
+      "lead": "At 7:08 a.m. EST, NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and Roscosmos cosmonaut Sergey Teteryatnikov relocated their SpaceX Dragon spacecraft to the space-facing port of the I...",
+      "date": "2026-12-21T12:11:53.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/21/crew-redocks-dragon-spacecraft-to-different-station-port/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://www.nasa.gov/wp-content/uploads/2023/05/iss-12-21-26.png?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-1twrqfh",
+      "title": "Dragon Spacecraft Undocks from Station to Switch Ports",
+      "lead": "The SpaceX Dragon spacecraft carrying NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and Roscosmos cosmonaut Sergey Teteryatnikov undocked at 6:20 a.m.",
+      "date": "2026-12-21T11:23:01.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/21/dragon-spacecraft-undocks-from-station-to-switch-ports/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://www.nasa.gov/wp-content/uploads/2024/05/iss071e052067.jpg?w=1200&fit=clip",
+      "body": ""
+    },
     {
       "id": "nasa-1sswsj7",
       "title": "Cosmic Origins at AAS 249, Jan 2026",
