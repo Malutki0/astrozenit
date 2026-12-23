@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T12:47:15.197Z",
+  "updated": "2026-12-23T12:25:36.737Z",
   "sources": [
     {
       "label": "NASA Science",
@@ -19,96 +19,63 @@
   ],
   "posts": [
     {
-      "id": "nasa-spsij7",
-      "title": "NASA Troubleshooting Space Station Thermal System Issue",
-      "lead": "NASA ground teams are assessing an issue with one of the International Space Station’s two external cooling loops, which help regulate temperatures to keep station systems operating. At approximately 8:30 a.m.",
-      "date": "2026-12-22T00:40:13.000Z",
-      "category": "misja",
-      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/21/nasa-troubleshooting-space-station-thermal-system-issue/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/jsc2021e064216-alt.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-kkys3a",
-      "title": "NASA Awards Contracts to Expand Moon Base Development",
-      "lead": "NASA awarded Voyager Technologies a contract to deliver NASA’s LID-1 (Lunar Infrastructure Demonstration-1) payload developed by Northrop Grumman to the lunar South Pole region as part of the first phase of Moon Base development.",
-      "date": "2026-12-21T22:06:50.000Z",
-      "category": "sprzet",
-      "source": "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "body": ""
-    },
-    {
-      "id": "nasa-108bmdv",
-      "title": "NASA ‘Moon Joy’ Exhibit Shares Artemis II with Orlando Travelers",
-      "lead": "Visitors to Orlando International Airport in Florida can experience the Moon through the eyes of the Artemis II astronauts in “Moon Joy,” a new NASA photography exhibit featuring images selected by the crew and accompanied by their personal...",
-      "date": "2026-12-21T21:27:20.000Z",
-      "category": "misja",
-      "source": "https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/original-bd5248a0-b286-4945-b85d-57d5fce5cb6e.jpeg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-1aqvaev",
-      "title": "NASA Looks Ahead to Moon Base Mission Control",
-      "lead": "NASA leaders and Apollo flight director Gene Kranz came together at Johnson Space Center to share the agency’s vision for Moon Base Mission Control.",
-      "date": "2026-12-21T21:05:16.000Z",
-      "category": "misja",
-      "source": "https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/jsc2026e434193.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-1o0qees",
-      "title": "NASA Learned How to Fly Spacecraft for Decades on Single Tank of Fuel",
-      "lead": "LRO has virtually eliminated the need to fire its thrusters to perform a critical maneuver that previously accounted for most of the spacecraft’s fuel use.",
-      "date": "2026-12-21T20:28:21.000Z",
-      "category": "misja",
-      "source": "https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/lro/Fuel%20Graph%202040.png?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-7ayedd",
-      "title": "2026: The Year of Extraordinary Science, Let’s Take a Look Back",
-      "lead": "2026 has been a banner year for NASA Science and I am excited to share a review of many of the highlights that have defined it.",
-      "date": "2026-12-21T20:25:40.000Z",
-      "category": "misja",
-      "source": "https://science.nasa.gov/directorates/smd/2026-the-year-of-extraordinary-science/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "body": ""
-    },
-    {
-      "id": "nasa-1q59k4a",
-      "title": "NASA’s Ascent Spacecraft Completes Initial Thruster Tests",
-      "lead": "NASA’s APDM (ASCENT Propulsion Dual Mode) spacecraft is officially warming up its engines in low Earth orbit. On Dec. 12, APDM executed the first priming pulses of its chemical thruster.",
-      "date": "2026-12-21T20:20:18.000Z",
-      "category": "misja",
-      "source": "https://www.nasa.gov/blogs/smallsatellites/2026/12/21/apdm-thruster-tests/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "body": ""
-    },
-    {
-      "id": "nasa-v8usod",
-      "title": "Five Ways of Looking at Orientale Basin with LRO",
-      "lead": "Look below the Moon's surface, and more, with NASA's Lunar Reconnaissance Orbiter (LRO). Here's Orientale Basin as observed by 5 of LRO's 7 science instruments.",
-      "date": "2026-12-21T20:18:59.000Z",
+      "id": "nasa-1sswsj7",
+      "title": "Cosmic Origins at AAS 249, Jan 2026",
+      "lead": "The 249th AAS meeting (joint with the Historical Astronomy Division) will be held 10–14 January 2027 in Salt Lake City at the Salt Palace Convention Center.",
+      "date": "2026-12-23T11:53:56.000Z",
       "category": "odkrycie",
-      "source": "https://science.nasa.gov/resource/five-ways-of-looking-at-orientale-basin-with-lro/",
+      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/cosmic-origins-at-aas-249-jan-2026/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/earths-moon/lunar-science/gallery/Orientale-data-views-composite.jpg?w=1200&fit=clip",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/astro/programs/physics-of-the-cosmos/events/2026/aas_jan2026/NASA_Science5.png?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-gt7wt2",
+      "title": "Fornax Initiative at AAS 249, January 2027",
+      "lead": "Cloud-Based Workflows for NASA Astrophysics Data. This Splinter will introduce astronomers to cloud-based workflows for discovering, accessing, visualizing, and analyzing NASA Astrophysics Data.",
+      "date": "2026-12-23T11:53:45.000Z",
+      "category": "odkrycie",
+      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/fornax-initiative-at-aas-249-january-2027/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JNP8W5NRMR5WD6MR37F9GEGK.png?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-1ny63h5",
+      "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage",
+      "lead": "NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo a tanking test at the agency’s Kennedy Space Center in Florida.",
+      "date": "2026-12-22T22:28:49.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://images-assets.nasa.gov/image/KSC-20261026-PH-FMX01_0018/KSC-20261026-PH-FMX01_0018~large.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-1m2oe3f",
+      "title": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
+      "lead": "Editor’s note: This advisory was updated on Dec. 22, 2026, to reflect the latest coverage and U.S. spacewalk 102 start times. NASA will provide coverage of a series of U.S.",
+      "date": "2026-12-22T21:57:06.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://images-assets.nasa.gov/image/iss075e0011109/iss075e0011109~large.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-9d2xsb",
+      "title": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
+      "lead": "2026 was a historic year for NASA. Sending astronauts around the Moon for the first time in more than 50 years and bringing them home safely during the Artemis II mission was just the beginning.",
+      "date": "2026-12-22T20:29:55.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/nhq20260828-admin-0036large.jpg?w=1200&fit=clip",
       "body": ""
     },
     {
