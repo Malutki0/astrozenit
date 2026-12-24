@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T12:25:36.737Z",
+  "updated": "2026-12-24T12:34:57.815Z",
   "sources": [
     {
       "label": "NASA Science",
@@ -19,63 +19,85 @@
   ],
   "posts": [
     {
-      "id": "nasa-1sswsj7",
-      "title": "Cosmic Origins at AAS 249, Jan 2026",
-      "lead": "The 249th AAS meeting (joint with the Historical Astronomy Division) will be held 10–14 January 2027 in Salt Lake City at the Salt Palace Convention Center.",
-      "date": "2026-12-23T11:53:56.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/cosmic-origins-at-aas-249-jan-2026/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/astro/programs/physics-of-the-cosmos/events/2026/aas_jan2026/NASA_Science5.png?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-gt7wt2",
-      "title": "Fornax Initiative at AAS 249, January 2027",
-      "lead": "Cloud-Based Workflows for NASA Astrophysics Data. This Splinter will introduce astronomers to cloud-based workflows for discovering, accessing, visualizing, and analyzing NASA Astrophysics Data.",
-      "date": "2026-12-23T11:53:45.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/fornax-initiative-at-aas-249-january-2027/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JNP8W5NRMR5WD6MR37F9GEGK.png?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-1ny63h5",
-      "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage",
-      "lead": "NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo a tanking test at the agency’s Kennedy Space Center in Florida.",
-      "date": "2026-12-22T22:28:49.000Z",
+      "id": "astronet-i904sn",
+      "title": "Oba stopnie Starshipa odzyskane w jednym locie. Historyczny sukces SpaceX",
+      "lead": "22 grudnia 2026 roku Starship oficjalnie stał się w pełni odzyskiwalną rakietą orbitalną. Zaledwie 37 dni po historycznym przechwyceniu górnego stopnia, SpaceX zdołało powtórzyć ten manewr, odzyskując przy tym również booster Super Heavy, c...",
+      "date": "2026-12-24T12:28:51.000Z",
       "category": "misja",
-      "source": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
+      "source": "https://astronet.pl/astronautyka/oba-stopnie-starshipa-odzyskane-w-jednym-locie-historyczny-sukces-spacex/?utm_source=rss&utm_medium=rss&utm_campaign=oba-stopnie-starshipa-odzyskane-w-jednym-locie-historyczny-sukces-spacex",
+      "sourceLabel": "AstroNET",
+      "language": "pl"
+    },
+    {
+      "id": "nasa-1mgow68",
+      "title": "Spacewalkers Prepare to Fix Thermal Issue, Replace Pump Module",
+      "lead": "NASA is streaming live coverage as two astronauts prepare for a spacewalk outside the International Space Station to restore functionality to one of the orbiting complex’s two external cooling loops, which help regulate temperatures.",
+      "date": "2026-12-24T11:00:56.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/24/spacewalkers-prepare-to-fix-thermal-issue-replace-pump-module/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://images-assets.nasa.gov/image/KSC-20261026-PH-FMX01_0018/KSC-20261026-PH-FMX01_0018~large.jpg?w=1200&fit=clip",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/10/preview-menon-kutryk-102926b.jpg?w=1200&fit=clip",
       "body": ""
     },
     {
-      "id": "nasa-1m2oe3f",
-      "title": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
-      "lead": "Editor’s note: This advisory was updated on Dec. 22, 2026, to reflect the latest coverage and U.S. spacewalk 102 start times. NASA will provide coverage of a series of U.S.",
-      "date": "2026-12-22T21:57:06.000Z",
-      "category": "misja",
-      "source": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+      "id": "nasa-1ubzeb1",
+      "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
+      "lead": "Astronomers using Hubble found a planet whose atmosphere is being removed and funneled toward the star by the star’s magnetic field.",
+      "date": "2026-12-24T10:00:00.000Z",
+      "category": "teleskop",
+      "source": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://images-assets.nasa.gov/image/iss075e0011109/iss075e0011109~large.jpg?w=1200&fit=clip",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg?w=1200&fit=clip",
       "body": ""
     },
     {
-      "id": "nasa-9d2xsb",
-      "title": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
-      "lead": "2026 was a historic year for NASA. Sending astronauts around the Moon for the first time in more than 50 years and bringing them home safely during the Artemis II mission was just the beginning.",
-      "date": "2026-12-22T20:29:55.000Z",
+      "id": "nasa-1hsd1hw",
+      "title": "Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars",
+      "lead": "Written by Lucy Thompson, Senior Research Scientist, University of New Brunswick, Canada Earth planning date: Monday, Dec.",
+      "date": "2026-12-23T22:42:08.000Z",
       "category": "misja",
-      "source": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
+      "source": "https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/nhq20260828-admin-0036large.jpg?w=1200&fit=clip",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/msl/2026/curiosity-rover-updates/december/https___mars.nasa.gov_msl-raw-images_proj_msl_redops_ods_surface_sol_05109_opgs_edr_ncam_NLB_851051066EDR_F1271740NCAM00269M_.JPG?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-1x9ic3q",
+      "title": "Science Office for Mission Assessments",
+      "lead": "About SOMA The Science Office for Mission Assessments (SOMA) at NASA Langley Research Center (LaRC) supports the Science Mission Directorate (SMD) at NASA Headquarters in the acquisition of Earth and space science missions and instruments t...",
+      "date": "2026-12-23T20:49:39.000Z",
+      "category": "misja",
+      "source": "https://science.nasa.gov/researchers/soma/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/soma/SMD_AstroBkgdsm.png?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-1wlzto",
+      "title": "NASA Advances Artemis III Rocket Test Preparations, Spacecraft Build",
+      "lead": "Preparations continue at NASA’s Kennedy Space Center in Florida, where teams are readying the SLS (Space Launch System) rocket and twin solid rocket boosters for rollout from the Vehicle Assembly Building to Launch Pad 39B.",
+      "date": "2026-12-23T19:20:32.000Z",
+      "category": "sprzet",
+      "source": "https://www.nasa.gov/blogs/missions/2026/12/23/nasa-advances-artemis-iii-rocket-test-preparations-spacecraft-build/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/ksc-20261223-ph-csh01-0014.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-cxjro2",
+      "title": "Expedition 75 Crew Prepares for Christmas Eve Spacewalk",
+      "lead": "Expedition 75 is preparing for a pair of spacewalks to replace a failed external pump module that circulates ammonia to cool International Space Station systems.",
+      "date": "2026-12-23T17:35:11.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/23/expedition-75-crew-prepares-for-christmas-eve-spacewalk/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://images-assets.nasa.gov/image/iss075e0311075/iss075e0311075~large.jpg?w=1200&fit=clip",
       "body": ""
     },
     {
@@ -135,16 +157,6 @@
       "date": "2026-12-06T15:09:27.000Z",
       "category": "wydarzenie",
       "source": "https://astronet.pl/oa/poradnik-oa-fotometria-2-obserwacje-przez-atmosfere-jej-przepuszczalnosc-i-perturbacje/?utm_source=rss&utm_medium=rss&utm_campaign=poradnik-oa-fotometria-2-obserwacje-przez-atmosfere-jej-przepuszczalnosc-i-perturbacje",
-      "sourceLabel": "AstroNET",
-      "language": "pl"
-    },
-    {
-      "id": "astronet-12dxwkn",
-      "title": "Isar Aerospace zapowiada rakietę klasy Super Heavy",
-      "lead": "Niemiecka spółka Isar Aerospace opublikowała plany zbudowania nowej rakiety wielokrotnego użytku, Spectrum Super Heavy. Ma ona wynosić na niską orbitę okołoziemską 50 ton ładunku i zadebiutować w ciągu najbliższych pięciu lat.",
-      "date": "2026-12-05T12:00:56.000Z",
-      "category": "sprzet",
-      "source": "https://astronet.pl/astronautyka/isar-aerospace-zapowiada-rakiete-klasy-super-heavy/?utm_source=rss&utm_medium=rss&utm_campaign=isar-aerospace-zapowiada-rakiete-klasy-super-heavy",
       "sourceLabel": "AstroNET",
       "language": "pl"
     }
