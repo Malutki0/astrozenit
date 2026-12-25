@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T12:34:57.815Z",
+  "updated": "2026-12-25T12:20:35.951Z",
   "sources": [
     {
       "label": "NASA Science",
@@ -19,6 +19,30 @@
   ],
   "posts": [
     {
+      "id": "nasa-s69d45",
+      "title": "NASA Updates Spacewalk Dates to Replace Space Station Pump Module",
+      "lead": "NASA will continue its coverage no earlier than Sunday, Dec. 27, for the second in a series of U.S. spacewalks to restore functionality to one of the International Space Station’s two external cooling loops, which help regulate temperatures...",
+      "date": "2026-12-24T23:53:35.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/24/nasa-updates-spacewalk-dates-to-replace-space-station-pump-module/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/jsc2021e064216-alt.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-az3zmg",
+      "title": "Astronauts Complete First Spacewalk for Thermal Repairs",
+      "lead": "NASA astronaut Anil Menon and CSA (Canadian Space Agency) astronaut Joshua Kutryk concluded their spacewalk outside the International Space Station at 1:42 p.m. EST.",
+      "date": "2026-12-24T18:52:02.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/blog-menon-useva-102-122426.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
       "id": "astronet-i904sn",
       "title": "Oba stopnie Starshipa odzyskane w jednym locie. Historyczny sukces SpaceX",
       "lead": "22 grudnia 2026 roku Starship oficjalnie stał się w pełni odzyskiwalną rakietą orbitalną. Zaledwie 37 dni po historycznym przechwyceniu górnego stopnia, SpaceX zdołało powtórzyć ten manewr, odzyskując przy tym również booster Super Heavy, c...",
@@ -27,78 +51,6 @@
       "source": "https://astronet.pl/astronautyka/oba-stopnie-starshipa-odzyskane-w-jednym-locie-historyczny-sukces-spacex/?utm_source=rss&utm_medium=rss&utm_campaign=oba-stopnie-starshipa-odzyskane-w-jednym-locie-historyczny-sukces-spacex",
       "sourceLabel": "AstroNET",
       "language": "pl"
-    },
-    {
-      "id": "nasa-1mgow68",
-      "title": "Spacewalkers Prepare to Fix Thermal Issue, Replace Pump Module",
-      "lead": "NASA is streaming live coverage as two astronauts prepare for a spacewalk outside the International Space Station to restore functionality to one of the orbiting complex’s two external cooling loops, which help regulate temperatures.",
-      "date": "2026-12-24T11:00:56.000Z",
-      "category": "misja",
-      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/24/spacewalkers-prepare-to-fix-thermal-issue-replace-pump-module/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/10/preview-menon-kutryk-102926b.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-1ubzeb1",
-      "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
-      "lead": "Astronomers using Hubble found a planet whose atmosphere is being removed and funneled toward the star by the star’s magnetic field.",
-      "date": "2026-12-24T10:00:00.000Z",
-      "category": "teleskop",
-      "source": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-1hsd1hw",
-      "title": "Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars",
-      "lead": "Written by Lucy Thompson, Senior Research Scientist, University of New Brunswick, Canada Earth planning date: Monday, Dec.",
-      "date": "2026-12-23T22:42:08.000Z",
-      "category": "misja",
-      "source": "https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/msl/2026/curiosity-rover-updates/december/https___mars.nasa.gov_msl-raw-images_proj_msl_redops_ods_surface_sol_05109_opgs_edr_ncam_NLB_851051066EDR_F1271740NCAM00269M_.JPG?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-1x9ic3q",
-      "title": "Science Office for Mission Assessments",
-      "lead": "About SOMA The Science Office for Mission Assessments (SOMA) at NASA Langley Research Center (LaRC) supports the Science Mission Directorate (SMD) at NASA Headquarters in the acquisition of Earth and space science missions and instruments t...",
-      "date": "2026-12-23T20:49:39.000Z",
-      "category": "misja",
-      "source": "https://science.nasa.gov/researchers/soma/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/soma/SMD_AstroBkgdsm.png?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-1wlzto",
-      "title": "NASA Advances Artemis III Rocket Test Preparations, Spacecraft Build",
-      "lead": "Preparations continue at NASA’s Kennedy Space Center in Florida, where teams are readying the SLS (Space Launch System) rocket and twin solid rocket boosters for rollout from the Vehicle Assembly Building to Launch Pad 39B.",
-      "date": "2026-12-23T19:20:32.000Z",
-      "category": "sprzet",
-      "source": "https://www.nasa.gov/blogs/missions/2026/12/23/nasa-advances-artemis-iii-rocket-test-preparations-spacecraft-build/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/ksc-20261223-ph-csh01-0014.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-cxjro2",
-      "title": "Expedition 75 Crew Prepares for Christmas Eve Spacewalk",
-      "lead": "Expedition 75 is preparing for a pair of spacewalks to replace a failed external pump module that circulates ammonia to cool International Space Station systems.",
-      "date": "2026-12-23T17:35:11.000Z",
-      "category": "misja",
-      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/23/expedition-75-crew-prepares-for-christmas-eve-spacewalk/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://images-assets.nasa.gov/image/iss075e0311075/iss075e0311075~large.jpg?w=1200&fit=clip",
-      "body": ""
     },
     {
       "id": "astronet-buqy1b",
