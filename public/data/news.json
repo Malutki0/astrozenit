@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T11:45:29.075Z",
+  "updated": "2026-12-27T11:52:28.750Z",
   "sources": [
     {
       "label": "NASA Science",
@@ -18,6 +18,30 @@
     }
   ],
   "posts": [
+    {
+      "id": "nasa-fvdqfs",
+      "title": "Astronauts Prep for Spacewalk to Continue Thermal Repairs",
+      "lead": "NASA is streaming live coverage as two astronauts prepare for the second in a series of U.S. spacewalks to restore functionality to one of the International Space Station’s two external cooling loops.",
+      "date": "2026-12-27T11:03:52.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/27/astronauts-prep-for-spacewalk-to-continue-thermal-repairs/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/10/preview-menon-kutryk-102926a.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-q4lgcv",
+      "title": "NASA “Go” For US Spacewalk 103 to Replace Pump Module",
+      "lead": "After NASA mission managers and engineers met over last two days, the teams have polled “Go” for the second in a series of U.S.",
+      "date": "2026-12-26T23:25:01.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/26/nasa-go-for-us-spacewalk-103-to-replace-pump-module/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/10/preview-menon-kutryk-102926b-1.jpg?w=1200&fit=clip",
+      "body": ""
+    },
     {
       "id": "nasa-s69d45",
       "title": "NASA Updates Spacewalk Dates to Replace Space Station Pump Module",
