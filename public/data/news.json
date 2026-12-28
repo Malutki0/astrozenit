@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T11:52:28.750Z",
+  "updated": "2026-12-28T14:29:33.422Z",
   "sources": [
     {
       "label": "NASA Science",
@@ -19,6 +19,66 @@
   ],
   "posts": [
     {
+      "id": "nasa-1f2udp6",
+      "title": "Artemis III SLS Short Stack Rolls to Pad for Tanking Test",
+      "lead": "NASA’s Artemis III SLS (Space Launch System) rocket in the short stack configuration, which includes the core stage and solid rocket boosters without the upper stage or the Orion spacecraft, began rolling to Launch Pad 39B shortly after 6 a...",
+      "date": "2026-12-28T12:38:40.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-rolls-to-pad-for-tanking-test/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/sls-short-stack-roll-out-dec-2026.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-1sswsj7",
+      "title": "Cosmic Origins at AAS 249, Jan 2026",
+      "lead": "The 249th AAS meeting (joint with the Historical Astronomy Division) will be held 10–14 January 2027 in Salt Lake City at the Salt Palace Convention Center.",
+      "date": "2026-12-28T12:00:38.000Z",
+      "category": "odkrycie",
+      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/cosmic-origins-at-aas-249-jan-2026/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/astro/programs/physics-of-the-cosmos/events/2026/aas_jan2026/NASA_Science5.png?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-gt7wt2",
+      "title": "Fornax Initiative at AAS 249, January 2027",
+      "lead": "Cloud-Based Workflows for NASA Astrophysics Data. This Splinter will introduce astronomers to cloud-based workflows for discovering, accessing, visualizing, and analyzing NASA Astrophysics Data.",
+      "date": "2026-12-28T12:00:27.000Z",
+      "category": "odkrycie",
+      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/fornax-initiative-at-aas-249-january-2027/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JNP8W5NRMR5WD6MR37F9GEGK.png?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-1p5xijo",
+      "title": "Astronauts Complete Second Spacewalk for Pump Module Replacement",
+      "lead": "NASA astronaut Anil Menon and CSA (Canadian Space Agency) astronaut Joshua Kutryk concluded their spacewalk outside the International Space Station at 1:23 p.m. EST after six hours and nine minutes.",
+      "date": "2026-12-27T18:56:46.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/27/spacewalkers-successfully-install-spare-pump-module/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/blog-menon-useva-103-122726b.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-1ym5ry5",
+      "title": "Second Spacewalk Begins to Replace Failed Pump Module",
+      "lead": "NASA astronaut Anil Menon and CSA (Canadian Space Agency) astronaut Joshua Kutryk began a spacewalk at 7:14 a.m. EST outside the International Space Station. During U.S.",
+      "date": "2026-12-27T12:21:42.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/27/second-spacewalk-begins-to-replace-failed-pump-module/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/blog-kutryk-useva-102-122726c.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
       "id": "nasa-fvdqfs",
       "title": "Astronauts Prep for Spacewalk to Continue Thermal Repairs",
       "lead": "NASA is streaming live coverage as two astronauts prepare for the second in a series of U.S. spacewalks to restore functionality to one of the International Space Station’s two external cooling loops.",
@@ -28,42 +88,6 @@
       "sourceLabel": "NASA Science",
       "language": "en",
       "image": "https://www.nasa.gov/wp-content/uploads/2026/10/preview-menon-kutryk-102926a.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-q4lgcv",
-      "title": "NASA “Go” For US Spacewalk 103 to Replace Pump Module",
-      "lead": "After NASA mission managers and engineers met over last two days, the teams have polled “Go” for the second in a series of U.S.",
-      "date": "2026-12-26T23:25:01.000Z",
-      "category": "misja",
-      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/26/nasa-go-for-us-spacewalk-103-to-replace-pump-module/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/10/preview-menon-kutryk-102926b-1.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-s69d45",
-      "title": "NASA Updates Spacewalk Dates to Replace Space Station Pump Module",
-      "lead": "NASA will continue its coverage no earlier than Sunday, Dec. 27, for the second in a series of U.S. spacewalks to restore functionality to one of the International Space Station’s two external cooling loops, which help regulate temperatures...",
-      "date": "2026-12-24T23:53:35.000Z",
-      "category": "misja",
-      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/24/nasa-updates-spacewalk-dates-to-replace-space-station-pump-module/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/jsc2021e064216-alt.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-az3zmg",
-      "title": "Astronauts Complete First Spacewalk for Thermal Repairs",
-      "lead": "NASA astronaut Anil Menon and CSA (Canadian Space Agency) astronaut Joshua Kutryk concluded their spacewalk outside the International Space Station at 1:42 p.m. EST.",
-      "date": "2026-12-24T18:52:02.000Z",
-      "category": "misja",
-      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/blog-menon-useva-102-122426.jpg?w=1200&fit=clip",
       "body": ""
     },
     {
