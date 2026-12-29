@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T14:29:33.422Z",
+  "updated": "2026-12-29T13:39:56.270Z",
   "sources": [
     {
       "label": "NASA Science",
@@ -19,22 +19,22 @@
   ],
   "posts": [
     {
-      "id": "nasa-1f2udp6",
-      "title": "Artemis III SLS Short Stack Rolls to Pad for Tanking Test",
-      "lead": "NASA’s Artemis III SLS (Space Launch System) rocket in the short stack configuration, which includes the core stage and solid rocket boosters without the upper stage or the Orion spacecraft, began rolling to Launch Pad 39B shortly after 6 a...",
-      "date": "2026-12-28T12:38:40.000Z",
+      "id": "nasa-elswfh",
+      "title": "Spacewalk Begins to Complete Pump Module Installation on Station",
+      "lead": "NASA astronaut Anil Menon and CSA (Canadian Space Agency) astronaut Joshua Kutryk began a spacewalk at 7:06 a.m. EST outside the International Space Station to continue installing a spare pump module on one of the station’s external cooling...",
+      "date": "2026-12-29T12:11:56.000Z",
       "category": "misja",
-      "source": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-rolls-to-pad-for-tanking-test/",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/29/spacewalk-begins-to-complete-pump-module-installation-on-station/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/sls-short-stack-roll-out-dec-2026.jpg?w=1200&fit=clip",
+      "image": "https://images-assets.nasa.gov/image/iss075e0330117/iss075e0330117~large.jpg?w=1200&fit=clip",
       "body": ""
     },
     {
       "id": "nasa-1sswsj7",
       "title": "Cosmic Origins at AAS 249, Jan 2026",
       "lead": "The 249th AAS meeting (joint with the Historical Astronomy Division) will be held 10–14 January 2027 in Salt Lake City at the Salt Palace Convention Center.",
-      "date": "2026-12-28T12:00:38.000Z",
+      "date": "2026-12-29T11:08:26.000Z",
       "category": "odkrycie",
       "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/cosmic-origins-at-aas-249-jan-2026/",
       "sourceLabel": "NASA Science",
@@ -46,7 +46,7 @@
       "id": "nasa-gt7wt2",
       "title": "Fornax Initiative at AAS 249, January 2027",
       "lead": "Cloud-Based Workflows for NASA Astrophysics Data. This Splinter will introduce astronomers to cloud-based workflows for discovering, accessing, visualizing, and analyzing NASA Astrophysics Data.",
-      "date": "2026-12-28T12:00:27.000Z",
+      "date": "2026-12-29T11:08:12.000Z",
       "category": "odkrycie",
       "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/fornax-initiative-at-aas-249-january-2027/",
       "sourceLabel": "NASA Science",
@@ -55,40 +55,60 @@
       "body": ""
     },
     {
-      "id": "nasa-1p5xijo",
-      "title": "Astronauts Complete Second Spacewalk for Pump Module Replacement",
-      "lead": "NASA astronaut Anil Menon and CSA (Canadian Space Agency) astronaut Joshua Kutryk concluded their spacewalk outside the International Space Station at 1:23 p.m. EST after six hours and nine minutes.",
-      "date": "2026-12-27T18:56:46.000Z",
+      "id": "nasa-1kfroy2",
+      "title": "Spacewalkers Prepare to Exit Station and Complete Thermal Maintenance",
+      "lead": "NASA is streaming live coverage as two astronauts prepare for the third in a series of U.S. spacewalks to restore functionality to one of the International Space Station’s two external cooling loops.",
+      "date": "2026-12-29T11:02:32.000Z",
       "category": "misja",
-      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/27/spacewalkers-successfully-install-spare-pump-module/",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/29/spacewalkers-prepare-to-exit-station-and-complete-thermal-maintenance/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/blog-menon-useva-103-122726b.jpg?w=1200&fit=clip",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/10/preview-menon-kutryk-102926c.jpg?w=1200&fit=clip",
       "body": ""
     },
     {
-      "id": "nasa-1ym5ry5",
-      "title": "Second Spacewalk Begins to Replace Failed Pump Module",
-      "lead": "NASA astronaut Anil Menon and CSA (Canadian Space Agency) astronaut Joshua Kutryk began a spacewalk at 7:14 a.m. EST outside the International Space Station. During U.S.",
-      "date": "2026-12-27T12:21:42.000Z",
+      "id": "astronet-1n7h6av",
+      "title": "BepiColombo na orbicie Merkurego",
+      "lead": "Po ośmiu latach podróży europejsko-japońska sonda BepiColombo dotarła na orbitę Merkurego i osiągnęła wszystkie cele zaplanowane na 2026 rok.",
+      "date": "2026-12-29T06:00:06.000Z",
       "category": "misja",
-      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/27/second-spacewalk-begins-to-replace-failed-pump-module/",
+      "source": "https://astronet.pl/astronautyka/bepicolombo-na-orbicie-merkurego/?utm_source=rss&utm_medium=rss&utm_campaign=bepicolombo-na-orbicie-merkurego",
+      "sourceLabel": "AstroNET",
+      "language": "pl"
+    },
+    {
+      "id": "nasa-3mpe3w",
+      "title": "Artemis III SLS Short Stack Arrives at Pad for Tanking Test",
+      "lead": "At approximately 4 p.m. EST on Monday, Dec. 28, NASA’s Artemis III SLS (Space Launch System) short stack rocket arrived at Launch Pad 39B after an 10-hour journey from the Vehicle Assembly Building at the agency’s Kennedy Space Center in Fl...",
+      "date": "2026-12-28T22:54:45.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-arrives-at-pad-for-tanking-test/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/blog-kutryk-useva-102-122726c.jpg?w=1200&fit=clip",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/ksc-20261228-mh-jls01-artemis-iii-short-stack-rollout-vab-to-lc39b-won-m28755-00-01-10-12-still002-1.png?w=1200&fit=clip",
       "body": ""
     },
     {
-      "id": "nasa-fvdqfs",
-      "title": "Astronauts Prep for Spacewalk to Continue Thermal Repairs",
-      "lead": "NASA is streaming live coverage as two astronauts prepare for the second in a series of U.S. spacewalks to restore functionality to one of the International Space Station’s two external cooling loops.",
-      "date": "2026-12-27T11:03:52.000Z",
+      "id": "nasa-h4vos0",
+      "title": "NASA, Artemis Accords Partners Build Momentum for Lunar Exploration",
+      "lead": "NASA will head into 2027 with 40% of the world’s nations working with the agency through the Artemis Accords to advance transparent, peaceful, responsible, and safe space exploration.",
+      "date": "2026-12-28T20:58:44.000Z",
       "category": "misja",
-      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/27/astronauts-prep-for-spacewalk-to-continue-thermal-repairs/",
+      "source": "https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/10/preview-menon-kutryk-102926a.jpg?w=1200&fit=clip",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/hua5pxixmaarj-g.jpg?w=1200&fit=clip",
       "body": ""
+    },
+    {
+      "id": "astronet-1vdxvmw",
+      "title": "DESI 1917: odkryto gwiazdę, która psuje modele powstawania pierwiastków",
+      "lead": "Obrazek wyróżniający: DESI Naukowcy w opublikowanym 18 grudnia badaniu opowiadają o odkryciu niespotykanego obiektu. Gwiazda DESI 1917 w swoim składzie chemicznym ma wyjątkowo niską zawartość żelaza.",
+      "date": "2026-12-28T17:07:54.000Z",
+      "category": "odkrycie",
+      "source": "https://astronet.pl/astronomia/desi-1917-odkryto-gwiazde-ktora-psuje-modele-powstawania-pierwiastkow/?utm_source=rss&utm_medium=rss&utm_campaign=desi-1917-odkryto-gwiazde-ktora-psuje-modele-powstawania-pierwiastkow",
+      "sourceLabel": "AstroNET",
+      "language": "pl"
     },
     {
       "id": "astronet-i904sn",
@@ -137,26 +157,6 @@
       "date": "2026-12-08T12:32:05.000Z",
       "category": "misja",
       "source": "https://astronet.pl/astronomia/sonda-lucy-dociera-do-okolic-planetoid-trojanskich-po-5-latach-podrozy/?utm_source=rss&utm_medium=rss&utm_campaign=sonda-lucy-dociera-do-okolic-planetoid-trojanskich-po-5-latach-podrozy",
-      "sourceLabel": "AstroNET",
-      "language": "pl"
-    },
-    {
-      "id": "astronet-2aicku",
-      "title": "Pierwsze zdjęcia teleskopu Nancy Grace Roman",
-      "lead": "7 grudnia 2026 r. o godzinie 21:30 czasu polskiego (15:30 czasu wschodnioamerykańskiego) NASA opublikowała pierwsze zdjęcia nowego teleskopu kosmicznego Nancy Grace Roman.",
-      "date": "2026-12-08T11:40:02.000Z",
-      "category": "teleskop",
-      "source": "https://astronet.pl/astronomia/pierwsze-zdjecia-teleskopu-nancy-grace-roman/?utm_source=rss&utm_medium=rss&utm_campaign=pierwsze-zdjecia-teleskopu-nancy-grace-roman",
-      "sourceLabel": "AstroNET",
-      "language": "pl"
-    },
-    {
-      "id": "astronet-7l85sr",
-      "title": "Poradnik OA. Fotometria 2: Obserwacje przez atmosferę. Jej przepuszczalność i perturbacje",
-      "lead": "[latexpage] W poprzednim artykule omówiliśmy sposób w jaki astronomowie mierzą ilość docierającego do nas światła. Światło pokonuje długą drogę zanim jesteśmy w stanie je zaobserwować.",
-      "date": "2026-12-06T15:09:27.000Z",
-      "category": "wydarzenie",
-      "source": "https://astronet.pl/oa/poradnik-oa-fotometria-2-obserwacje-przez-atmosfere-jej-przepuszczalnosc-i-perturbacje/?utm_source=rss&utm_medium=rss&utm_campaign=poradnik-oa-fotometria-2-obserwacje-przez-atmosfere-jej-przepuszczalnosc-i-perturbacje",
       "sourceLabel": "AstroNET",
       "language": "pl"
     }
