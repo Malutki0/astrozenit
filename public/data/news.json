@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T12:55:48.005Z",
+  "updated": "2026-12-31T13:13:45.630Z",
   "sources": [
     {
       "label": "NASA Science",
@@ -19,85 +19,71 @@
   ],
   "posts": [
     {
-      "id": "nasa-14qxfrb",
-      "title": "Roverscape",
-      "lead": "Roverscape at NASA Ames Research Center is a 100m x 80m (football field-sized) outdoor research and development facility supporting robotic mobility, autonomous navigation, perception, excavation, drilling, and surface operations technologi...",
-      "date": "2026-12-29T22:35:31.000Z",
+      "id": "nasa-1sswsj7",
+      "title": "Cosmic Origins at AAS 249, Jan 2026",
+      "lead": "The 249th AAS meeting (joint with the Historical Astronomy Division) will be held 10–14 January 2027 in Salt Lake City at the Salt Palace Convention Center.",
+      "date": "2026-12-31T12:07:07.000Z",
+      "category": "odkrycie",
+      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/cosmic-origins-at-aas-249-jan-2026/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/astro/programs/physics-of-the-cosmos/events/2026/aas_jan2026/NASA_Science5.png?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-gt7wt2",
+      "title": "Fornax Initiative at AAS 249, January 2027",
+      "lead": "Cloud-Based Workflows for NASA Astrophysics Data. This Splinter will introduce astronomers to cloud-based workflows for discovering, accessing, visualizing, and analyzing NASA Astrophysics Data.",
+      "date": "2026-12-31T12:06:56.000Z",
+      "category": "odkrycie",
+      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/fornax-initiative-at-aas-249-january-2027/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JNP8W5NRMR5WD6MR37F9GEGK.png?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "astronet-22mca9",
+      "title": "Podsumowanie roku 2026 w astronautyce",
+      "lead": "Od powrotu ludzi w okolice Księżyca do rewolucji w kwestii odzyskiwalności rakiet orbitalnych, rok 2026 zdecydowanie zapisze się w historii astronautyki jako jeden z najważniejszych w XXI wieku.",
+      "date": "2026-12-31T10:48:50.000Z",
       "category": "misja",
-      "source": "https://www.nasa.gov/roverscape/",
+      "source": "https://astronet.pl/astronautyka/podsumowanie-roku-2026-w-astronautyce/?utm_source=rss&utm_medium=rss&utm_campaign=podsumowanie-roku-2026-w-astronautyce",
+      "sourceLabel": "AstroNET",
+      "language": "pl"
+    },
+    {
+      "id": "astronet-tbnjwv",
+      "title": "Niebo w styczniu 2027 roku",
+      "lead": "Styczeń wkracza z pełnią mroźnej, noworocznej aury; choć po przesileniu zimowym dni zaczynają powoli się wydłużać, noc wciąż króluje, oferując miłośnikom astronomii długie godziny spektaklu.",
+      "date": "2026-12-31T06:00:24.000Z",
+      "category": "wydarzenie",
+      "source": "https://astronet.pl/obserwacje/na-niebie/niebo-w-styczniu-2027-roku/?utm_source=rss&utm_medium=rss&utm_campaign=niebo-w-styczniu-2027-roku",
+      "sourceLabel": "AstroNET",
+      "language": "pl"
+    },
+    {
+      "id": "nasa-tmcuwk",
+      "title": "Announcement of Collaborative Opportunity project with Lunar Outpost (ACO-LO)",
+      "lead": "Find out more about the Announcement of Collaborative Opportunity award funded between Lunar Outpost LLC and NASA Ames Research Center’s Distributed Spacecraft Autonomy (DSA) group, known as ACO-LO.",
+      "date": "2026-12-30T23:54:09.000Z",
+      "category": "odkrycie",
+      "source": "https://www.nasa.gov/ames/intelligent-systems/distributed-spacecraft-autonomy/aco-lo/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2021/05/acd20-0069-038.jpg?w=1200&fit=clip",
+      "image": "https://www.nasa.gov/wp-content/uploads/2023/03/main-lunar-outpost.jpeg?w=1200&fit=clip",
       "body": ""
     },
     {
-      "id": "nasa-1oy4j4s",
-      "title": "2023 Astrophysics Probe Community Announcements",
-      "lead": "2023 Astrophysics Probe Community Announcements SOMA Director, Acting: Elisabeth L. Morse NASA Official: Washito Sasamoto Site Curation: SOMA Web Support",
-      "date": "2026-12-29T22:23:26.000Z",
+      "id": "nasa-1hwlbkh",
+      "title": "Cislunar Autonomy Platform Software, Distributed Spacecraft Autonomy (CAPS-DSA)",
+      "lead": "The CAPS-DSA, or Cislunar Autonomy Platform Software, Distributed Spacecraft Autonomy, is the Announcement of Collaborative Opportunity (ACO) award funded between Advanced Space LLC and NASA Ames Research Center’s DSA group.",
+      "date": "2026-12-30T23:53:16.000Z",
       "category": "odkrycie",
-      "source": "https://science.nasa.gov/researchers/soma/2023-ap-probe/community-announcements/",
+      "source": "https://www.nasa.gov/ames/intelligent-systems/distributed-spacecraft-autonomy/caps-dsa/",
       "sourceLabel": "NASA Science",
       "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/soma/2023approbe/Astroprobe2023.jpg?w=1200&fit=clip"
-    },
-    {
-      "id": "nasa-1duu81o",
-      "title": "2023 Astrophysics Probe Concept Study Kickoff & PI Masters Forum",
-      "lead": "2023 Astrophysics Probe (APEX) 2023 Astrophysics Probe Explorer Concept Study Kick-Off and PI Masters ForumNovember 14-15, 2024 Time(EDT)PresentationPresenterConcept Study Kickoff November 14, 20241:00 PMPHASE A KICK-OFF BEGINS1:00 PMWelcom...",
-      "date": "2026-12-29T22:23:19.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/researchers/soma/2023-ap-probe/concept-study-kickoff-pi-masters-forum/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/soma/2023approbe/Astroprobe2023.jpg?w=1200&fit=clip"
-    },
-    {
-      "id": "nasa-i7dm7c",
-      "title": "2023 Astrophysics Probe Teaming Interest",
-      "lead": "Teaming Interest The following list of organizations have expressed an interest in teaming with other organizations on Astrophysics Probe proposals.",
-      "date": "2026-12-29T22:22:32.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/researchers/soma/2023-ap-probe/teaming-interest/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/soma/2023approbe/Astroprobe2023.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-1p0f7pu",
-      "title": "2023 Astrophysics Probe Program Library",
-      "lead": "2023 Astrophysics Probe PROGRAM LIBRARY Last Updated: 1/14/2026 (View Change Log) Strategic Documents Program Specific Documents Documents to assist CSR submissions (NOTE: Step-2 addition) NASA and Federal Documents Additional NASA and Fede...",
-      "date": "2026-12-29T22:21:39.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/researchers/soma/2023-ap-probe/program-library/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/soma/2023approbe/Astroprobe2023.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-1gsk5w5",
-      "title": "2023 Astrophysics Probe",
-      "lead": "Introduction „The Astrophysics Probe solicitation responds to a recommendation of the National Academies’ 2020 Decadal Survey in Astronomy and Astrophysics, Pathways to Discovery in Astronomy and Astrophysics for the 2020s, for competed mis...",
-      "date": "2026-12-29T22:07:27.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/researchers/soma/2023-ap-probe/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/soma/2023approbe/Astroprobe2023.jpg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-uaxzjd",
-      "title": "Second NASA Balloon Ready for Antarctica Flight",
-      "lead": "NASA’s ADAPT (Antarctic Demonstrator for the Advanced Particle-astrophysics Telescope) scientific balloon payload passed its readiness review ahead of an anticipated multiday flight from the South Pole.",
-      "date": "2026-12-29T21:17:46.000Z",
-      "category": "odkrycie",
-      "source": "https://www.nasa.gov/blogs/scientific-balloons/2026/12/29/second-nasa-balloon-ready-for-antarctica-flight/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/pc012742.jpg?w=1200&fit=clip",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/07/capstone2-1.jpg?w=1200&fit=clip",
       "body": ""
     },
     {
@@ -157,16 +143,6 @@
       "date": "2026-12-12T19:35:21.000Z",
       "category": "odkrycie",
       "source": "https://astronet.pl/astrobio/skladniki-zycia-odnalezione-na-planetoidzie-bennu/?utm_source=rss&utm_medium=rss&utm_campaign=skladniki-zycia-odnalezione-na-planetoidzie-bennu",
-      "sourceLabel": "AstroNET",
-      "language": "pl"
-    },
-    {
-      "id": "astronet-15bw83y",
-      "title": "Sonda Lucy dociera do okolic planetoid trojańskich po 5 latach podróży",
-      "lead": "Grupa asteroid trojańskich, odkrytych przez Maxa Wolfa, w końcu zostanie zbadana. Sonda wystrzelona 16 października 2021 roku właśnie zbliża się w obszar punktu Lagrange'a Jowisza(L4).",
-      "date": "2026-12-08T12:32:05.000Z",
-      "category": "misja",
-      "source": "https://astronet.pl/astronomia/sonda-lucy-dociera-do-okolic-planetoid-trojanskich-po-5-latach-podrozy/?utm_source=rss&utm_medium=rss&utm_campaign=sonda-lucy-dociera-do-okolic-planetoid-trojanskich-po-5-latach-podrozy",
       "sourceLabel": "AstroNET",
       "language": "pl"
     }
