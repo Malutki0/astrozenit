@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T13:13:45.630Z",
+  "updated": "2027-01-01T13:45:24.779Z",
   "sources": [
     {
       "label": "NASA Science",
@@ -19,6 +19,75 @@
   ],
   "posts": [
     {
+      "id": "nasa-1elq52b",
+      "title": "APOD, 2027 January 1: An Atlas of the Southern Summer Sky",
+      "lead": "APOD Science APOD APOD, 2027 January 1: An… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating...",
+      "date": "2027-01-01T05:05:00.000Z",
+      "category": "wydarzenie",
+      "source": "https://science.nasa.gov/image-article/apod-2027-january-1-an-atlas-of-the-southern-summer-sky/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2027/january/atlas1.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-11umyr8",
+      "title": "NASA Applauds President Trump Signing Bipartisan 2026 Authorization Act",
+      "lead": "On Dec. 30 President Donald J. Trump signed the bipartisan NASA Authorization Act of 2026 into law, providing legislative direction and authorizing funding levels for the agency for fiscal year 2027.",
+      "date": "2027-01-01T03:02:03.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/news-release/nasa/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "body": ""
+    },
+    {
+      "id": "astronet-1s67vix",
+      "title": "Podsumowanie roku 2026 w astronomii",
+      "lead": "Wraz ze zbliżającym się nowym rokiem przychodzi pora na podsumowanie wydarzeń astronomicznych, o których mogliśmy usłyszeć w tym roku. W poniższym artykule przedstawiamy jedne z ważniejszych odkryć i ogłoszeń 2026 roku.",
+      "date": "2026-12-31T22:49:17.000Z",
+      "category": "wydarzenie",
+      "source": "https://astronet.pl/astronautyka/podsumowania/podsumowanie-roku-2026-w-astronomii/?utm_source=rss&utm_medium=rss&utm_campaign=podsumowanie-roku-2026-w-astronomii",
+      "sourceLabel": "AstroNET",
+      "language": "pl"
+    },
+    {
+      "id": "nasa-1vbhqa8",
+      "title": "What’s Up: January 2027 Skywatching Tips from NASA",
+      "lead": "A Supermoon, a Meteor Shower, and a Comet Find Venus near the crescent Moon, catch the Quadrantid meteor shower, and explore two craters on the year’s closest full Moon.",
+      "date": "2026-12-31T17:00:05.000Z",
+      "category": "wydarzenie",
+      "source": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar-system/skywatching/2027/january/Quadrantid%20fireball_New%20Mexico_20200103_Mike%20Lewinski%20via%20Flickr_CC%20BY.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-j209o0",
+      "title": "Artemis III SLS Short Stack Rolls Out",
+      "lead": "NASA’s Artemis III SLS (Space Launch System) rocket is seen in this Dec. 28, 2026, photo in its short stack configuration as it rolls out of the Vehicle Assembly Building to Launch Complex 39B at NASA’s Kennedy Space Center in Florida.",
+      "date": "2026-12-31T15:38:20.000Z",
+      "category": "misja",
+      "source": "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/nhq20261228-admin-0011orig.jpg?w=1200&fit=clip",
+      "body": ""
+    },
+    {
+      "id": "nasa-15nlnrh",
+      "title": "Most Notable 2027 Astronomical Events: Your Yearlong Guide to the Night Sky",
+      "lead": "The start of a new year is all about looking ahead, but we prefer looking up. In 2027, there’s plenty to enjoy for anyone willing to spend a little time under the stars.",
+      "date": "2026-12-31T15:00:00.000Z",
+      "category": "wydarzenie",
+      "source": "https://www.nasa.gov/blogs/watch-the-skies/2026/12/31/most-notable-2027-astronomical-events-your-yearlong-guide-to-the-night-sky/",
+      "sourceLabel": "NASA Science",
+      "language": "en",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/2027wts-header.png?w=1200&fit=clip",
+      "body": ""
+    },
+    {
       "id": "nasa-1sswsj7",
       "title": "Cosmic Origins at AAS 249, Jan 2026",
       "lead": "The 249th AAS meeting (joint with the Historical Astronomy Division) will be held 10–14 January 2027 in Salt Lake City at the Salt Palace Convention Center.",
@@ -28,18 +97,6 @@
       "sourceLabel": "NASA Science",
       "language": "en",
       "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/astro/programs/physics-of-the-cosmos/events/2026/aas_jan2026/NASA_Science5.png?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-gt7wt2",
-      "title": "Fornax Initiative at AAS 249, January 2027",
-      "lead": "Cloud-Based Workflows for NASA Astrophysics Data. This Splinter will introduce astronomers to cloud-based workflows for discovering, accessing, visualizing, and analyzing NASA Astrophysics Data.",
-      "date": "2026-12-31T12:06:56.000Z",
-      "category": "odkrycie",
-      "source": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/fornax-initiative-at-aas-249-january-2027/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JNP8W5NRMR5WD6MR37F9GEGK.png?w=1200&fit=clip",
       "body": ""
     },
     {
@@ -61,30 +118,6 @@
       "source": "https://astronet.pl/obserwacje/na-niebie/niebo-w-styczniu-2027-roku/?utm_source=rss&utm_medium=rss&utm_campaign=niebo-w-styczniu-2027-roku",
       "sourceLabel": "AstroNET",
       "language": "pl"
-    },
-    {
-      "id": "nasa-tmcuwk",
-      "title": "Announcement of Collaborative Opportunity project with Lunar Outpost (ACO-LO)",
-      "lead": "Find out more about the Announcement of Collaborative Opportunity award funded between Lunar Outpost LLC and NASA Ames Research Center’s Distributed Spacecraft Autonomy (DSA) group, known as ACO-LO.",
-      "date": "2026-12-30T23:54:09.000Z",
-      "category": "odkrycie",
-      "source": "https://www.nasa.gov/ames/intelligent-systems/distributed-spacecraft-autonomy/aco-lo/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2023/03/main-lunar-outpost.jpeg?w=1200&fit=clip",
-      "body": ""
-    },
-    {
-      "id": "nasa-1hwlbkh",
-      "title": "Cislunar Autonomy Platform Software, Distributed Spacecraft Autonomy (CAPS-DSA)",
-      "lead": "The CAPS-DSA, or Cislunar Autonomy Platform Software, Distributed Spacecraft Autonomy, is the Announcement of Collaborative Opportunity (ACO) award funded between Advanced Space LLC and NASA Ames Research Center’s DSA group.",
-      "date": "2026-12-30T23:53:16.000Z",
-      "category": "odkrycie",
-      "source": "https://www.nasa.gov/ames/intelligent-systems/distributed-spacecraft-autonomy/caps-dsa/",
-      "sourceLabel": "NASA Science",
-      "language": "en",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/07/capstone2-1.jpg?w=1200&fit=clip",
-      "body": ""
     },
     {
       "id": "astronet-1n7h6av",
